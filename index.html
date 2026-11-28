@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>LIGHTS OUT 4D // 2 Floors, 8 Rooms &amp; 4 Endings</title>
+  <title>LIGHTS OUT 4D // White Concrete, 3D Room Objects &amp; Escape Animations</title>
   <style>
     * {
       box-sizing: border-box;
@@ -111,6 +111,23 @@
       transform: translate(-50%, -50%);
       pointer-events: none;
       z-index: 4;
+    }
+    #object-tag {
+      position: absolute;
+      top: 43%;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(9, 13, 20, 0.86);
+      border: 1px solid rgba(45, 212, 191, 0.55);
+      color: #99f6e4;
+      padding: 3px 10px;
+      font-size: clamp(0.62rem, 1.7vw, 0.76rem);
+      letter-spacing: 1px;
+      border-radius: 4px;
+      pointer-events: none;
+      display: none;
+      z-index: 5;
+      white-space: nowrap;
     }
     #prompt {
       position: absolute;
@@ -302,7 +319,7 @@
       text-shadow: 0 0 22px rgba(45, 212, 191, 0.65);
     }
     #overlay p {
-      max-width: 690px;
+      max-width: 700px;
       line-height: 1.42;
       color: #cbd5e1;
       margin-bottom: 14px;
@@ -357,6 +374,7 @@
     <canvas id="game" width="960" height="540"></canvas>
     <div id="room-banner">1F MAIN CORRIDOR // ALPHA-W</div>
     <button id="touch-toggle" type="button">TOUCH UI</button>
+    <div id="object-tag">FLOOR LAMP</div>
     <div id="prompt">[R / CLICK] OPEN DOOR</div>
     <div id="toast">4D PHASE SHIFTED</div>
     <canvas id="radar" width="116" height="116"></canvas>
@@ -379,11 +397,12 @@
     <div id="overlay">
       <h1 id="ov-title">LIGHTS OUT 4D</h1>
       <p id="ov-desc">
-        Explore <b>2 Full Floors</b> with <b>8 Locked Rooms per Floor</b> across the <b>4th Dimension (W: -1.00 to +1.00)</b>.<br>
-        Find <b>Door Keys (D-KEYS)</b> in corridor lockers &amp; rooms to unlock doors, and use the <b>Stairwell</b> to go <b>UPSTAIRS (2F)</b> or <b>DOWNSTAIRS (1F)</b>.<br><br>
+        <b>White Concrete Floors</b> across <b>2 Floors &amp; 16 Furnished Rooms</b> with named 3D objects (Floor Lamp, Round Rug, Stool, Teddy Bear, Bed, Stove, Washer &amp; more).<br>
+        Battery lasts longer: <b>-20% every 2 minutes</b> while flashlight is on.<br><br>
         <b>4 Endings:</b><br>
-        • <b>1F Exit Gate:</b> Unlock the north gate with 3 Master Keys &nbsp;|&nbsp; • <b>1F Core Overload:</b> Fire <b>PULSE</b> at <b>W ≥ +0.85</b> inside a room<br>
-        • <b>2F Window Escape:</b> Find the <b>Crowbar</b> &amp; pry open the Upper Window &nbsp;|&nbsp; • <b>2F Helicopter:</b> Find the <b>Helipad Keycard</b> &amp; board the chopper!
+        • <b>1F Exit Gate:</b> 3 Master Keys &nbsp;|&nbsp; • <b>1F Core Overload:</b> <b>PULSE</b> at <b>W ≥ +0.85</b> in a room<br>
+        • <b>2F Window Escape:</b> Find <b>Crowbar</b> &amp; pry open window (with rappel animation)<br>
+        • <b>2F Helicopter:</b> Find <b>Helipad Keycard</b> &amp; board chopper (with liftoff animation)
       </p>
       <button id="start-btn" type="button">ENTER FACILITY (1F)</button>
     </div>
@@ -402,6 +421,7 @@
     const ovTitle = document.getElementById("ov-title");
     const ovDesc = document.getElementById("ov-desc");
     const startBtn = document.getElementById("start-btn");
+    const objectTagEl = document.getElementById("object-tag");
     const promptEl = document.getElementById("prompt");
     const toastEl = document.getElementById("toast");
     const roomBannerEl = document.getElementById("room-banner");
@@ -655,7 +675,7 @@
       [48, 55, 92, 138, 220, 440].forEach(f => playTone(f, "sawtooth", 1.1, 0.28));
     }
 
-    // --- High-Detail Architectural Textures (512x512) ---
+    // --- Architectural Wall & Door Textures (512x512) ---
     const TEX_SIZE = 512;
 
     function createTextureCanvas(drawFn) {
@@ -666,45 +686,21 @@
       return c;
     }
 
-    // Upgraded Corridor Wall Texture: ribbed steel cladding, recessed panel bevels, cyan light strip, caution molding
     const hallWallTex = createTextureCanvas(g => {
       const grad = g.createLinearGradient(0, 0, 0, TEX_SIZE);
-      grad.addColorStop(0.0, "#0f131b");
-      grad.addColorStop(0.16, "#232a38");
-      grad.addColorStop(0.5, "#313b4d");
-      grad.addColorStop(0.84, "#1e2531");
-      grad.addColorStop(1.0, "#0c0f16");
+      grad.addColorStop(0.0, "#141923");
+      grad.addColorStop(0.18, "#283142");
+      grad.addColorStop(0.5, "#364257");
+      grad.addColorStop(0.84, "#222938");
+      grad.addColorStop(1.0, "#0e121a");
       g.fillStyle = grad;
       g.fillRect(0, 0, TEX_SIZE, TEX_SIZE);
 
-      // Subtle brushed metal micro-grain
-      for (let i = 0; i < 2400; i++) {
-        const gx = (i * 73) % TEX_SIZE;
-        const gy = (i * 137) % TEX_SIZE;
-        g.fillStyle = i % 2 === 0 ? "rgba(255,255,255,0.03)" : "rgba(0,0,0,0.06)";
-        g.fillRect(gx, gy, 3, 1);
-      }
-
-      // Recessed architectural wall panels
       g.strokeStyle = "rgba(8, 10, 15, 0.85)";
       g.lineWidth = 4;
       g.strokeRect(20, 48, 218, TEX_SIZE - 128);
       g.strokeRect(274, 48, 218, TEX_SIZE - 128);
-      g.strokeStyle = "rgba(148, 163, 184, 0.14)";
-      g.lineWidth = 2;
-      g.strokeRect(24, 52, 210, TEX_SIZE - 136);
-      g.strokeRect(278, 52, 210, TEX_SIZE - 136);
 
-      // Metallic rivets along panel corners
-      g.fillStyle = "#64748b";
-      [[32, 60], [226, 60], [32, TEX_SIZE - 90], [226, TEX_SIZE - 90],
-       [286, 60], [480, 60], [286, TEX_SIZE - 90], [480, TEX_SIZE - 90]].forEach(([rx, ry]) => {
-        g.beginPath();
-        g.arc(rx, ry, 3, 0, Math.PI * 2);
-        g.fill();
-      });
-
-      // Glowing 4D cyan guide strip
       const neonGrad = g.createLinearGradient(0, 92, 0, 114);
       neonGrad.addColorStop(0, "#0f172a");
       neonGrad.addColorStop(0.5, "#2dd4bf");
@@ -712,7 +708,6 @@
       g.fillStyle = neonGrad;
       g.fillRect(14, 96, TEX_SIZE - 28, 10);
 
-      // Industrial hazard baseboard stripe
       g.fillStyle = "#d97706";
       g.fillRect(18, TEX_SIZE - 78, TEX_SIZE - 36, 12);
       g.fillStyle = "#090d14";
@@ -720,125 +715,68 @@
         g.fillRect(sx, TEX_SIZE - 78, 14, 12);
       }
 
-      g.fillStyle = "#0a0d13";
+      g.fillStyle = "#0b0e14";
       g.fillRect(0, TEX_SIZE - 56, TEX_SIZE, 56);
     });
 
-    // Upgraded Room Interior Wall Texture: crown molding, wallpaper stripe, framed artwork, carved oak wainscoting
+    // Cozy room wall inspired by the cozy interior in your reference image (teal/sage stripes + trim)
     const roomWallTex = createTextureCanvas(g => {
-      const upper = g.createLinearGradient(0, 0, 0, 315);
-      upper.addColorStop(0, "#231f1c");
-      upper.addColorStop(0.5, "#47413b");
-      upper.addColorStop(1, "#332e29");
+      const upper = g.createLinearGradient(0, 0, 0, 320);
+      upper.addColorStop(0, "#1d3b38");
+      upper.addColorStop(0.5, "#2c5954");
+      upper.addColorStop(1, "#214340");
       g.fillStyle = upper;
-      g.fillRect(0, 0, TEX_SIZE, 315);
+      g.fillRect(0, 0, TEX_SIZE, 320);
 
-      // Subtle vertical wallpaper stripes
-      g.fillStyle = "rgba(255, 255, 255, 0.025)";
-      for (let wx = 0; wx < TEX_SIZE; wx += 32) {
-        g.fillRect(wx, 24, 12, 288);
+      // Warm cream/ochre vertical stripes like the reference room
+      g.fillStyle = "rgba(245, 222, 179, 0.14)";
+      for (let wx = 18; wx < TEX_SIZE; wx += 48) {
+        g.fillRect(wx, 24, 10, 294);
       }
 
-      // Crown molding
-      g.fillStyle = "#1c1713";
-      g.fillRect(0, 0, TEX_SIZE, 26);
-      g.fillStyle = "rgba(255,255,255,0.1)";
-      g.fillRect(0, 26, TEX_SIZE, 3);
+      // Crown molding & chair rail
+      g.fillStyle = "#3b2318";
+      g.fillRect(0, 0, TEX_SIZE, 24);
+      g.fillRect(0, 314, TEX_SIZE, 18);
+      g.fillStyle = "rgba(255, 237, 213, 0.22)";
+      g.fillRect(0, 314, TEX_SIZE, 3);
 
-      // Framed painting with depth shadow
-      g.fillStyle = "rgba(0,0,0,0.45)";
-      g.fillRect(166, 94, 192, 132);
-      g.fillStyle = "#1c1510";
-      g.fillRect(160, 88, 192, 132);
-      g.strokeStyle = "#b45309";
-      g.lineWidth = 4;
-      g.strokeRect(164, 92, 184, 124);
-      const artGrad = g.createLinearGradient(168, 96, 344, 212);
-      artGrad.addColorStop(0, "#1e293b");
-      artGrad.addColorStop(1, "#0f172a");
-      g.fillStyle = artGrad;
-      g.fillRect(168, 96, 176, 116);
-      g.fillStyle = "rgba(45, 212, 191, 0.28)";
-      g.beginPath();
-      g.arc(256, 154, 34, 0, Math.PI * 2);
-      g.fill();
-
-      // Chair rail
-      g.fillStyle = "#1c1714";
-      g.fillRect(0, 312, TEX_SIZE, 18);
-      g.fillStyle = "rgba(255,255,255,0.14)";
-      g.fillRect(0, 312, TEX_SIZE, 2);
-
-      // Carved wood wainscoting
-      const wood = g.createLinearGradient(0, 330, 0, TEX_SIZE);
-      wood.addColorStop(0, "#4d3321");
-      wood.addColorStop(1, "#24160d");
+      // Lower wood wainscot panel
+      const wood = g.createLinearGradient(0, 332, 0, TEX_SIZE);
+      wood.addColorStop(0, "#543322");
+      wood.addColorStop(1, "#2c1910");
       g.fillStyle = wood;
-      g.fillRect(0, 330, TEX_SIZE, TEX_SIZE - 330);
-
-      g.fillStyle = "rgba(0,0,0,0.42)";
-      for (let x = 64; x < TEX_SIZE; x += 64) {
-        g.fillRect(x, 332, 3, TEX_SIZE - 332);
-      }
-      g.strokeStyle = "rgba(255,255,255,0.09)";
-      g.lineWidth = 2;
-      g.strokeRect(22, 348, TEX_SIZE - 44, TEX_SIZE - 370);
+      g.fillRect(0, 332, TEX_SIZE, TEX_SIZE - 332);
     });
 
-    // Unlocked Wood/Glass Room Door Texture
     const doorUnlockedTex = createTextureCanvas(g => {
       g.fillStyle = "#16100c";
       g.fillRect(0, 0, TEX_SIZE, TEX_SIZE);
-
       const wood = g.createLinearGradient(28, 0, TEX_SIZE - 28, 0);
       wood.addColorStop(0, "#2e2018");
       wood.addColorStop(0.5, "#4c3629");
       wood.addColorStop(1, "#2a1d15");
       g.fillStyle = wood;
       g.fillRect(26, 20, TEX_SIZE - 52, TEX_SIZE - 20);
-
-      g.fillStyle = "#241811";
-      g.fillRect(62, 54, TEX_SIZE - 124, 175);
-      g.fillRect(62, 258, TEX_SIZE - 124, 210);
-
-      const glass = g.createLinearGradient(92, 74, TEX_SIZE - 92, 190);
-      glass.addColorStop(0, "#1e293b");
-      glass.addColorStop(0.5, "#38bdf8");
-      glass.addColorStop(1, "#0f172a");
-      g.fillStyle = glass;
-      g.fillRect(92, 74, TEX_SIZE - 184, 115);
-
-      // Green unlocked indicator & brass handle
       g.fillStyle = "#22c55e";
       g.fillRect(TEX_SIZE - 102, 216, 34, 14);
       g.fillStyle = "#eab308";
       g.fillRect(TEX_SIZE - 102, 244, 34, 24);
-      g.fillStyle = "#fef08a";
-      g.fillRect(TEX_SIZE - 98, 252, 28, 8);
     });
 
-    // Locked Room Door Texture (Reinforced Deadbolt + Red Keyhole Glow)
     const doorLockedTex = createTextureCanvas(g => {
       g.drawImage(doorUnlockedTex, 0, 0);
-      // Heavy steel security bar + red lock plate
       g.fillStyle = "#334155";
       g.fillRect(36, 226, TEX_SIZE - 72, 22);
       g.fillStyle = "#ef4444";
       g.fillRect(TEX_SIZE - 106, 212, 42, 20);
-      g.fillStyle = "#fef08a";
-      g.beginPath();
-      g.arc(TEX_SIZE - 85, 222, 4, 0, Math.PI * 2);
-      g.fill();
     });
 
-    // Exit Gate Textures (1F)
     const exitLockedTex = createTextureCanvas(g => {
       g.fillStyle = "#18181b";
       g.fillRect(0, 0, TEX_SIZE, TEX_SIZE);
       g.fillStyle = "#27272a";
       g.fillRect(24, 24, TEX_SIZE - 48, TEX_SIZE - 24);
-      g.fillStyle = "#7f1d1d";
-      g.fillRect(96, 80, TEX_SIZE - 192, 90);
       g.fillStyle = "#ef4444";
       g.fillRect(116, 102, TEX_SIZE - 232, 46);
     });
@@ -848,21 +786,16 @@
       g.fillRect(0, 0, TEX_SIZE, TEX_SIZE);
       g.fillStyle = "#14532d";
       g.fillRect(24, 24, TEX_SIZE - 48, TEX_SIZE - 24);
-      g.fillStyle = "#16a34a";
-      g.fillRect(96, 80, TEX_SIZE - 192, 90);
       g.fillStyle = "#4ade80";
       g.fillRect(116, 102, TEX_SIZE - 232, 46);
     });
 
-    // Stairwell Portal Texture (Upstairs / Downstairs)
     const stairTex = createTextureCanvas(g => {
       g.fillStyle = "#0f172a";
       g.fillRect(0, 0, TEX_SIZE, TEX_SIZE);
       g.strokeStyle = "#38bdf8";
       g.lineWidth = 8;
       g.strokeRect(22, 22, TEX_SIZE - 44, TEX_SIZE - 22);
-
-      // Perspective staircase steps drawn into wall
       for (let s = 0; s < 8; s++) {
         const y = 140 + s * 44;
         const inset = 48 + (7 - s) * 18;
@@ -871,8 +804,6 @@
         g.fillStyle = "#38bdf8";
         g.fillRect(inset, y, TEX_SIZE - inset * 2, 4);
       }
-
-      // Glowing directional sign
       g.fillStyle = "#0284c7";
       g.fillRect(116, 52, TEX_SIZE - 232, 62);
       g.fillStyle = "#e0f2fe";
@@ -884,38 +815,30 @@
       g.fill();
     });
 
-    // Floor 2 Reinforced Escape Window Texture
     const windowEscapeTex = createTextureCanvas(g => {
       g.drawImage(roomWallTex, 0, 0);
-      // Large panoramic glass window frame
-      g.fillStyle = "#0f172a";
-      g.fillRect(70, 56, TEX_SIZE - 140, 240);
+      g.fillStyle = "#f8fafc";
+      g.fillRect(66, 52, TEX_SIZE - 132, 248);
       const sky = g.createLinearGradient(0, 64, 0, 290);
       sky.addColorStop(0, "#020617");
-      sky.addColorStop(0.6, "#1e3a8a");
+      sky.addColorStop(0.65, "#1e3a8a");
       sky.addColorStop(1, "#38bdf8");
       g.fillStyle = sky;
       g.fillRect(82, 68, TEX_SIZE - 164, 216);
-
-      // Moon & stars visible outside window
       g.fillStyle = "#fef08a";
       g.beginPath();
       g.arc(165, 120, 22, 0, Math.PI * 2);
       g.fill();
-
-      // Window mullions & security bars
-      g.fillStyle = "#334155";
+      g.fillStyle = "#78350f";
       g.fillRect(250, 68, 12, 216);
       g.fillRect(82, 170, TEX_SIZE - 164, 12);
     });
 
-    // Floor 2 Roof Helipad Door Texture
     const helipadDoorTex = createTextureCanvas(g => {
       g.fillStyle = "#18181b";
       g.fillRect(0, 0, TEX_SIZE, TEX_SIZE);
       g.fillStyle = "#27272a";
       g.fillRect(24, 24, TEX_SIZE - 48, TEX_SIZE - 24);
-      // Helipad H emblem
       g.fillStyle = "#eab308";
       g.fillRect(120, 74, TEX_SIZE - 240, 120);
       g.fillStyle = "#09090b";
@@ -943,11 +866,28 @@
       return 0.0;
     }
 
-    // --- 2 Full Floors, Each with 8 Furnished Rooms Lining the Main Corridor ---
-    // Map cell codes:
-    // 0 = Corridor Floor, 1 = Outer/Corridor Wall, 2 = 1F Exit Gate, 3 = Room Door,
-    // 4 = Room Partition Wall, 5 = Room Interior Floor, 6 = Stairwell (Up/Down),
-    // 7 = 2F Escape Window, 8 = 2F Roof Helipad Door
+    const PROP_NAMES = {
+      floorLamp: "FLOOR LAMP",
+      roundRug: "ROUND RUG",
+      stool: "WOODEN STOOL",
+      teddyBear: "TEDDY BEAR",
+      bookshelf: "BOOKSHELF",
+      bed: "COZY BED",
+      nightstand: "NIGHTSTAND",
+      dresser: "DRESSER",
+      island: "KITCHEN ISLAND",
+      upperCabinet: "WALL CABINET",
+      stove: "STOVE",
+      fridge: "REFRIGERATOR",
+      sink: "SINK",
+      tub: "BATHTUB",
+      washer: "WASHING MACHINE",
+      dryer: "DRYER",
+      rack: "STORAGE RACK",
+      detergentShelf: "SUPPLY SHELF"
+    };
+
+    // --- 2 Full Floors, Each with 8 Furnished Rooms & Named 3D Room Objects ---
     const FLOOR_CONFIGS = [
       {
         id: 0,
@@ -955,72 +895,75 @@
         name: "FLOOR 1 // GROUND WING (8 ROOMS)",
         stairLabel: "TAKE STAIRS UP TO FLOOR 2",
         rooms: [
-          // Left Wing (4 Rooms)
           { name: "1F KITCHEN", type: "kitchen", x1: 1, y1: 1, x2: 6, y2: 4 },
           { name: "1F STUDY", type: "bedroom", x1: 1, y1: 6, x2: 6, y2: 9 },
           { name: "1F DINING ROOM", type: "kitchen", x1: 1, y1: 11, x2: 6, y2: 14 },
           { name: "1F BEDROOM", type: "bedroom", x1: 1, y1: 16, x2: 6, y2: 19 },
-          // Right Wing (4 Rooms)
           { name: "1F BATHROOM", type: "bathroom", x1: 15, y1: 1, x2: 20, y2: 4 },
           { name: "1F LAUNDRY", type: "laundry", x1: 15, y1: 6, x2: 20, y2: 9 },
           { name: "1F STORAGE", type: "laundry", x1: 15, y1: 11, x2: 20, y2: 14 },
           { name: "1F GUEST SUITE", type: "bedroom", x1: 15, y1: 16, x2: 20, y2: 19 }
         ],
-        // Which room doors start locked (require 1 D-KEY each to unlock)
         lockedDoors: [
           "6,7", "6,12", "6,17",
           "15,2", "15,7", "15,12", "15,17"
-          // Note: Left Room 1 door (6,2) is UNLOCKED at start so player can begin exploring!
         ],
         closets: [
-          // Corridor Lockers (give early Door Keys so player can unlock rooms!)
           { x: 8.5, y: 4.5, w: -1.0, loot: "doorKey", opened: false, taken: false },
           { x: 13.5, y: 9.5, w: -1.0, loot: "doorKey", opened: false, taken: false },
           { x: 8.5, y: 14.5, w: 0.9, loot: "doorKey", opened: false, taken: false },
           { x: 13.5, y: 17.5, w: -0.9, loot: "battery", opened: false, taken: false },
-          // Room 1 (Kitchen - unlocked start room)
           { x: 2.2, y: 1.6, w: -1.0, loot: "masterKey", opened: false, taken: false },
           { x: 4.8, y: 1.6, w: -0.9, loot: "doorKey", opened: false, taken: false },
-          // Room 2 (Study)
           { x: 2.2, y: 6.6, w: -1.0, loot: "doorKey", opened: false, taken: false },
           { x: 4.8, y: 8.4, w: -0.8, loot: "empty", opened: false, taken: false },
-          // Room 3 (Dining)
           { x: 2.2, y: 11.6, w: 0.9, loot: "masterKey", opened: false, taken: false },
           { x: 4.8, y: 13.4, w: 1.0, loot: "battery", opened: false, taken: false },
-          // Room 4 (Bedroom)
           { x: 2.2, y: 16.6, w: -0.9, loot: "doorKey", opened: false, taken: false },
           { x: 4.8, y: 18.4, w: -1.0, loot: "empty", opened: false, taken: false },
-          // Room 5 (Bathroom)
           { x: 19.2, y: 1.6, w: 1.0, loot: "doorKey", opened: false, taken: false },
           { x: 16.5, y: 3.8, w: 0.9, loot: "battery", opened: false, taken: false },
-          // Room 6 (Laundry)
           { x: 19.2, y: 6.6, w: -1.0, loot: "masterKey", opened: false, taken: false },
           { x: 16.5, y: 8.4, w: -0.9, loot: "empty", opened: false, taken: false },
-          // Room 7 (Storage)
           { x: 19.2, y: 11.6, w: 1.0, loot: "doorKey", opened: false, taken: false },
           { x: 16.5, y: 13.4, w: 0.85, loot: "empty", opened: false, taken: false },
-          // Room 8 (Guest Suite)
           { x: 19.2, y: 16.6, w: -0.85, loot: "doorKey", opened: false, taken: false },
           { x: 16.5, y: 18.4, w: 1.0, loot: "battery", opened: false, taken: false }
         ],
         props: [
-          { x: 3.6, y: 2.8, w: -1.0, kind: "island" },
+          // 1F Kitchen (Room 1)
+          { x: 3.8, y: 2.8, w: -1.0, kind: "island" },
           { x: 2.0, y: 3.6, w: -1.0, kind: "stove" },
           { x: 5.4, y: 2.0, w: -1.0, kind: "fridge" },
-          { x: 3.5, y: 7.5, w: -1.0, kind: "dresser" },
-          { x: 5.2, y: 6.8, w: -1.0, kind: "nightstand" },
-          { x: 3.6, y: 12.6, w: 0.9, kind: "island" },
-          { x: 2.0, y: 13.4, w: 0.9, kind: "upperCabinet" },
-          { x: 3.6, y: 17.6, w: -0.9, kind: "bed" },
-          { x: 5.2, y: 16.8, w: -0.9, kind: "nightstand" },
+          // 1F Study (Room 2) - Reference image objects
+          { x: 3.8, y: 7.5, w: -1.0, kind: "roundRug" },
+          { x: 2.1, y: 8.2, w: -1.0, kind: "floorLamp" },
+          { x: 4.6, y: 7.8, w: -1.0, kind: "stool" },
+          { x: 3.3, y: 7.1, w: -1.0, kind: "teddyBear" },
+          { x: 5.3, y: 6.7, w: -1.0, kind: "bookshelf" },
+          // 1F Dining Room (Room 3)
+          { x: 3.8, y: 12.6, w: 0.9, kind: "island" },
+          { x: 2.1, y: 13.3, w: 0.9, kind: "stool" },
+          { x: 5.2, y: 12.0, w: 0.9, kind: "bookshelf" },
+          // 1F Bedroom (Room 4) - Reference image layout
+          { x: 3.8, y: 17.6, w: -0.9, kind: "roundRug" },
+          { x: 2.2, y: 16.8, w: -0.9, kind: "bed" },
+          { x: 1.8, y: 18.4, w: -0.9, kind: "floorLamp" },
+          { x: 4.7, y: 18.0, w: -0.9, kind: "stool" },
+          { x: 3.4, y: 17.3, w: -0.9, kind: "teddyBear" },
+          // 1F Bathroom (Room 5)
           { x: 17.6, y: 2.0, w: 1.0, kind: "sink" },
           { x: 18.8, y: 3.8, w: 1.0, kind: "tub" },
+          // 1F Laundry (Room 6)
           { x: 17.5, y: 7.2, w: -1.0, kind: "washer" },
           { x: 18.8, y: 7.2, w: -1.0, kind: "dryer" },
+          // 1F Storage (Room 7)
           { x: 17.6, y: 12.5, w: 1.0, kind: "rack" },
           { x: 18.6, y: 13.6, w: 1.0, kind: "detergentShelf" },
-          { x: 17.6, y: 17.6, w: -0.85, kind: "bed" },
-          { x: 16.2, y: 16.8, w: -0.85, kind: "dresser" }
+          // 1F Guest Suite (Room 8)
+          { x: 17.8, y: 17.6, w: -0.85, kind: "roundRug" },
+          { x: 18.8, y: 16.8, w: -0.85, kind: "bed" },
+          { x: 16.3, y: 17.4, w: -0.85, kind: "teddyBear" }
         ],
         looseItems: [
           { x: 11.0, y: 10.0, w: 0.0, type: "battery", taken: false }
@@ -1055,12 +998,10 @@
         name: "FLOOR 2 // UPPER GALLERY & ROOF ACCESS (8 ROOMS)",
         stairLabel: "TAKE STAIRS DOWN TO FLOOR 1",
         rooms: [
-          // Left Wing (4 Rooms) - Room 1 has the Escape Window (cell 7 on west wall!)
           { name: "2F OBSERVATION LOUNGE", type: "bedroom", x1: 1, y1: 1, x2: 6, y2: 4 },
           { name: "2F TOOL WORKSHOP", type: "laundry", x1: 1, y1: 6, x2: 6, y2: 9 },
           { name: "2F PENTHOUSE KITCHEN", type: "kitchen", x1: 1, y1: 11, x2: 6, y2: 14 },
           { name: "2F MASTER SUITE", type: "bedroom", x1: 1, y1: 16, x2: 6, y2: 19 },
-          // Right Wing (4 Rooms)
           { name: "2F HELIPAD CONTROL", type: "laundry", x1: 15, y1: 1, x2: 20, y2: 4 },
           { name: "2F SPA BATHROOM", type: "bathroom", x1: 15, y1: 6, x2: 20, y2: 9 },
           { name: "2F ARCHIVE ROOM", type: "bedroom", x1: 15, y1: 11, x2: 20, y2: 14 },
@@ -1069,50 +1010,54 @@
         lockedDoors: [
           "6,2", "6,7", "6,12", "6,17",
           "15,2", "15,7", "15,12"
-          // Note: 2F Security Office (15,17) starts UNLOCKED when coming upstairs!
         ],
         closets: [
-          // 2F Corridor Lockers
           { x: 8.5, y: 5.5, w: -1.0, loot: "doorKey", opened: false, taken: false },
           { x: 13.5, y: 10.5, w: 1.0, loot: "doorKey", opened: false, taken: false },
           { x: 8.5, y: 15.5, w: -0.9, loot: "battery", opened: false, taken: false },
-          // 2F Room 1 (Observation Lounge - has Escape Window!)
           { x: 2.2, y: 1.6, w: -1.0, loot: "battery", opened: false, taken: false },
           { x: 4.8, y: 3.6, w: 0.9, loot: "empty", opened: false, taken: false },
-          // 2F Room 2 (Tool Workshop - holds the CROWBAR for Window Escape!)
           { x: 2.2, y: 7.5, w: -1.0, loot: "crowbar", opened: false, taken: false },
           { x: 4.8, y: 8.4, w: -0.9, loot: "doorKey", opened: false, taken: false },
-          // 2F Room 3 (Penthouse Kitchen)
           { x: 2.2, y: 11.6, w: 1.0, loot: "doorKey", opened: false, taken: false },
           { x: 4.8, y: 13.4, w: 0.9, loot: "empty", opened: false, taken: false },
-          // 2F Room 4 (Master Suite)
           { x: 2.2, y: 16.6, w: -0.9, loot: "doorKey", opened: false, taken: false },
-          // 2F Room 5 (Helipad Control - holds HELIPAD KEYCARD for Helicopter Escape!)
           { x: 19.2, y: 2.5, w: 1.0, loot: "helipadCard", opened: false, taken: false },
           { x: 16.5, y: 3.8, w: 0.9, loot: "battery", opened: false, taken: false },
-          // 2F Room 6 (Spa Bathroom)
           { x: 19.2, y: 6.6, w: -1.0, loot: "doorKey", opened: false, taken: false },
           { x: 16.5, y: 8.4, w: -0.9, loot: "empty", opened: false, taken: false },
-          // 2F Room 7 (Archive Room)
           { x: 19.2, y: 11.6, w: 1.0, loot: "doorKey", opened: false, taken: false },
-          // 2F Room 8 (Security Office - unlocked on 2F arrival)
           { x: 19.2, y: 17.5, w: -1.0, loot: "doorKey", opened: false, taken: false },
           { x: 16.5, y: 18.4, w: -0.9, loot: "battery", opened: false, taken: false }
         ],
         props: [
-          { x: 3.6, y: 3.2, w: -1.0, kind: "dresser" },
-          { x: 5.2, y: 1.8, w: -1.0, kind: "nightstand" },
-          { x: 3.6, y: 7.2, w: -1.0, kind: "rack" },
-          { x: 5.0, y: 6.8, w: -1.0, kind: "detergentShelf" },
-          { x: 3.6, y: 12.6, w: 1.0, kind: "island" },
+          // 2F Observation Lounge (Room 1)
+          { x: 3.8, y: 2.8, w: -1.0, kind: "roundRug" },
+          { x: 2.1, y: 3.5, w: -1.0, kind: "floorLamp" },
+          { x: 4.6, y: 3.2, w: -1.0, kind: "stool" },
+          // 2F Tool Workshop (Room 2)
+          { x: 3.8, y: 7.5, w: -1.0, kind: "rack" },
+          { x: 5.2, y: 6.8, w: -1.0, kind: "stool" },
+          // 2F Penthouse Kitchen (Room 3)
+          { x: 3.8, y: 12.6, w: 1.0, kind: "island" },
           { x: 2.0, y: 13.4, w: 1.0, kind: "stove" },
-          { x: 3.6, y: 17.6, w: -0.9, kind: "bed" },
-          { x: 17.6, y: 2.2, w: 1.0, kind: "detergentShelf" },
-          { x: 16.4, y: 1.8, w: 1.0, kind: "rack" },
+          // 2F Master Suite (Room 4)
+          { x: 3.8, y: 17.6, w: -0.9, kind: "roundRug" },
+          { x: 2.2, y: 16.8, w: -0.9, kind: "bed" },
+          { x: 3.3, y: 17.3, w: -0.9, kind: "teddyBear" },
+          { x: 4.8, y: 18.0, w: -0.9, kind: "floorLamp" },
+          // 2F Helipad Control (Room 5)
+          { x: 17.6, y: 2.4, w: 1.0, kind: "detergentShelf" },
+          { x: 16.4, y: 3.3, w: 1.0, kind: "stool" },
+          // 2F Spa Bathroom (Room 6)
           { x: 17.6, y: 7.2, w: -1.0, kind: "tub" },
           { x: 18.8, y: 8.2, w: -1.0, kind: "sink" },
-          { x: 17.6, y: 12.6, w: 1.0, kind: "dresser" },
-          { x: 17.6, y: 17.2, w: -1.0, kind: "washer" }
+          // 2F Archive Room (Room 7)
+          { x: 17.8, y: 12.6, w: 1.0, kind: "roundRug" },
+          { x: 18.8, y: 11.8, w: 1.0, kind: "bookshelf" },
+          // 2F Security Office (Room 8)
+          { x: 17.6, y: 17.2, w: -1.0, kind: "washer" },
+          { x: 16.4, y: 17.8, w: -1.0, kind: "floorLamp" }
         ],
         looseItems: [
           { x: 11.0, y: 6.0, w: 0.0, type: "battery", taken: false },
@@ -1153,6 +1098,7 @@
     let startingLock = false;
     let jumpscareTimer = 0;
     let pulseWaveTimer = 0;
+    let escapeAnim = null; // { type: "window" | "helicopter", timer: 0, duration: 2.4 }
     let keysDown = {};
 
     let player, monster;
@@ -1162,6 +1108,7 @@
     let hasHelipadCard = false;
     let isHiding = false, bobTimer = 0, footstepTimer = 0, monsterStepTimer = 0, wSoundTimer = 0;
     let activeInteraction = null;
+    let lookedPropName = null;
 
     function buildFloorState(cfg) {
       const grid = cfg.map.map(row => [...row]);
@@ -1210,7 +1157,10 @@
       pendingOverlayMode = null;
       jumpscareTimer = 0;
       pulseWaveTimer = 0;
+      escapeAnim = null;
       activeInteraction = null;
+      lookedPropName = null;
+      objectTagEl.style.display = "none";
       promptEl.style.display = "none";
 
       player = {
@@ -1253,7 +1203,6 @@
       activeInteraction = null;
       promptEl.style.display = "none";
 
-      // Monster follows you to the new floor after a short delay at the north end
       monster.floor = targetFloor;
       monster.x = 11.0;
       monster.y = 2.5;
@@ -1282,7 +1231,23 @@
       return `${rm ? rm.name : fl.shortLabel + " MAIN CORRIDOR"} // ${phaseLabel}`;
     }
 
-    // --- Ending 2: 4D Core Overload (W >= +0.85 + Pulse inside a Floor 1 Room) ---
+    function startEscapeAnimation(animType, endingMode) {
+      running = false;
+      promptEl.style.display = "none";
+      objectTagEl.style.display = "none";
+      resetTouchControls();
+      if (document.pointerLockElement && document.exitPointerLock) {
+        try { document.exitPointerLock(); } catch (_) {}
+      }
+      playVictoryFanfare();
+      escapeAnim = {
+        type: animType,
+        endingMode,
+        timer: 0,
+        duration: 2.5
+      };
+    }
+
     function triggerPulse() {
       if (!running || player.pulseCooldown > 0) return;
       player.pulseCooldown = 10;
@@ -1311,8 +1276,24 @@
       const fl = getActiveFloor();
       const cos = Math.cos(player.angle);
       const sin = Math.sin(player.angle);
+      lookedPropName = null;
 
-      // 1. Check nearby closets/lockers
+      // Detect named 3D room object in front of player
+      let bestPropDist = 2.6;
+      for (const pr of fl.props) {
+        if (getPhaseVisibility(pr.w, player.w) <= 0.15) continue;
+        const dx = pr.x - player.x;
+        const dy = pr.y - player.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < bestPropDist) {
+          const dot = (dx / dist) * cos + (dy / dist) * sin;
+          if (dot > 0.82) {
+            bestPropDist = dist;
+            lookedPropName = PROP_NAMES[pr.kind] || pr.kind.toUpperCase();
+          }
+        }
+      }
+
       for (const cl of fl.closets) {
         if (getPhaseVisibility(cl.w, player.w) <= 0.15) continue;
         const dx = cl.x - player.x;
@@ -1321,6 +1302,7 @@
         if (dist < 1.8) {
           const dot = (dx / dist) * cos + (dy / dist) * sin;
           if (dot > 0.72) {
+            lookedPropName = "CLOSET / LOCKER";
             if (!cl.opened) return { type: "closet", obj: cl, label: "OPEN LOCKER / CLOSET" };
             if (!cl.taken && cl.loot !== "empty") {
               const names = {
@@ -1339,7 +1321,6 @@
         }
       }
 
-      // 2. Check doors, stairs, escape window, and helipad door
       for (let step = 0.55; step <= 1.9; step += 0.2) {
         const tx = Math.floor(player.x + cos * step);
         const ty = Math.floor(player.y + sin * step);
@@ -1350,6 +1331,7 @@
           const dState = fl.doorStates[`${tx},${ty}`];
           if (!dState) continue;
           if (Math.floor(player.x) === tx && Math.floor(player.y) === ty) return null;
+          lookedPropName = dState.locked ? "LOCKED ROOM DOOR" : "ROOM DOOR";
           if (dState.locked) {
             return {
               type: "door",
@@ -1369,10 +1351,12 @@
         }
 
         if (cell === 6) {
+          lookedPropName = "STAIRWELL";
           return { type: "stairs", label: fl.stairLabel };
         }
 
         if (cell === 7 && currentFloor === 1) {
+          lookedPropName = "ESCAPE WINDOW";
           return {
             type: "windowEscape",
             label: hasCrowbar ? "PRY OPEN WINDOW & ESCAPE!" : "REINFORCED WINDOW (NEED CROWBAR)"
@@ -1380,6 +1364,7 @@
         }
 
         if (cell === 8 && currentFloor === 1) {
+          lookedPropName = "ROOF HELIPAD DOOR";
           return {
             type: "helipadEscape",
             label: hasHelipadCard ? "UNLOCK ROOF & BOARD HELICOPTER!" : "HELIPAD DOOR (NEED KEYCARD)"
@@ -1387,6 +1372,7 @@
         }
 
         if (cell === 2 && currentFloor === 0) {
+          lookedPropName = "MAIN EXIT GATE";
           return {
             type: "exitGate",
             label: masterKeys >= MASTER_KEYS_NEEDED
@@ -1428,16 +1414,14 @@
         switchFloor(currentFloor === 0 ? 1 : 0);
       } else if (activeInteraction.type === "windowEscape") {
         if (hasCrowbar) {
-          running = false;
-          pendingOverlayMode = "endingWindow";
+          startEscapeAnimation("window", "endingWindow");
         } else {
           playLockedSound();
           showToast("WINDOW SEALED! FIND THE CROWBAR ON 2F");
         }
       } else if (activeInteraction.type === "helipadEscape") {
         if (hasHelipadCard) {
-          running = false;
-          pendingOverlayMode = "endingHelicopter";
+          startEscapeAnimation("helicopter", "endingHelicopter");
         } else {
           playLockedSound();
           showToast("ACCESS DENIED! FIND THE HELIPAD KEYCARD ON 2F");
@@ -1593,6 +1577,8 @@
       if (levelFinished) return;
       levelFinished = true;
       running = false;
+      escapeAnim = null;
+      objectTagEl.style.display = "none";
       promptEl.style.display = "none";
       resetTouchControls();
       if (document.pointerLockElement && document.exitPointerLock) {
@@ -1612,25 +1598,159 @@
         ovDesc.innerHTML = "You detonated a <b>4D EMP Pulse</b> at <b>W ≥ +0.85</b> inside a Floor 1 room, collapsing the dimensional rift and sealing the stalker inside BETA-W!<br><br><b>Ending 2 of 4 Unlocked!</b>";
         startBtn.textContent = "PLAY AGAIN";
       } else if (mode === "endingWindow") {
-        playVictoryFanfare();
         ovTitle.textContent = "ENDING 3/4: UPPER WINDOW ESCAPE";
         ovTitle.style.color = "#facc15";
-        ovDesc.innerHTML = "On <b>Floor 2</b>, you recovered the heavy <b>Crowbar</b>, pried open the reinforced Observation Lounge window, and rappelled into the night!<br><br><b>Ending 3 of 4 Unlocked!</b>";
+        ovDesc.innerHTML = "On <b>Floor 2</b>, you pried open the reinforced window with your <b>Crowbar</b> and rappelled down the exterior wall into the night!<br><br><b>Ending 3 of 4 Unlocked!</b>";
         startBtn.textContent = "PLAY AGAIN";
       } else if (mode === "endingHelicopter") {
-        playVictoryFanfare();
         ovTitle.textContent = "ENDING 4/4: HELICOPTER EXTRACTION";
         ovTitle.style.color = "#c084fc";
-        ovDesc.innerHTML = "On <b>Floor 2</b>, you retrieved the <b>Helipad Keycard</b>, unlocked the roof access door, and lifted off aboard the rescue helicopter!<br><br><b>Ending 4 of 4 Unlocked!</b>";
+        ovDesc.innerHTML = "On <b>Floor 2</b>, you unlocked the roof helipad and lifted off aboard the rescue helicopter as the rotors roared overhead!<br><br><b>Ending 4 of 4 Unlocked!</b>";
         startBtn.textContent = "PLAY AGAIN";
       } else {
         ovTitle.textContent = "IT CAUGHT YOU";
         ovTitle.style.color = "#f87171";
-        ovDesc.innerHTML = "The 4D Stalker caught you.<br><br><b>Tips:</b> Open corridor lockers for <b>Door Keys</b>, shift <b>W</b> to phase past threats, and use the south stairwell to explore <b>Floor 1</b> and <b>Floor 2</b> for all 4 endings.";
+        ovDesc.innerHTML = "The 4D Stalker caught you.<br><br><b>Tips:</b> Open corridor lockers for <b>Door Keys</b>, shift <b>W</b> to phase past threats, and use the stairwell to explore <b>Floor 1</b> and <b>Floor 2</b> for all 4 endings.";
         startBtn.textContent = "TRY AGAIN";
       }
 
       overlay.style.display = "flex";
+    }
+
+    function renderEscapeCutscene() {
+      const W = canvas.width;
+      const H = canvas.height;
+      const p = Math.min(1, escapeAnim.timer / escapeAnim.duration);
+
+      if (escapeAnim.type === "window") {
+        // Night sky + building facade + rappelling player descending past window
+        const sky = ctx.createLinearGradient(0, 0, 0, H);
+        sky.addColorStop(0, "#030712");
+        sky.addColorStop(0.6, "#0f172a");
+        sky.addColorStop(1, "#1e293b");
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, W, H);
+
+        // Moon
+        ctx.fillStyle = "#fef08a";
+        ctx.beginPath();
+        ctx.arc(W * 0.78, H * 0.22, 34, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Building wall on left side
+        ctx.fillStyle = "#1e293b";
+        ctx.fillRect(0, 0, W * 0.36, H);
+        ctx.fillStyle = "#334155";
+        ctx.fillRect(W * 0.34, 0, 14, H);
+
+        // Open glowing window frame
+        ctx.strokeStyle = "#facc15";
+        ctx.lineWidth = 4;
+        ctx.strokeRect(W * 0.14, H * 0.16, 96, 130);
+        ctx.fillStyle = "rgba(56, 189, 248, 0.22)";
+        ctx.fillRect(W * 0.14 + 4, H * 0.16 + 4, 88, 122);
+
+        // Rope & rappelling climber descending
+        const climberY = H * 0.24 + p * (H * 0.56);
+        const climberX = W * 0.42 + Math.sin(p * 10) * 6;
+        ctx.strokeStyle = "#e2e8f0";
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(W * 0.22, H * 0.20);
+        ctx.lineTo(climberX, climberY);
+        ctx.stroke();
+
+        ctx.fillStyle = "#facc15";
+        ctx.beginPath();
+        ctx.arc(climberX, climberY, 12, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#09090b";
+        ctx.fillRect(climberX - 5, climberY + 12, 10, 22);
+
+        ctx.fillStyle = "#fef08a";
+        ctx.font = "bold 20px 'Courier New', monospace";
+        ctx.textAlign = "center";
+        ctx.fillText("PRYING WINDOW & RAPPELLING DOWN...", W * 0.58, H * 0.88);
+      } else {
+        // Helicopter extraction animation with spinning blades, searchlight & liftoff
+        const sky = ctx.createLinearGradient(0, 0, 0, H);
+        sky.addColorStop(0, "#040814");
+        sky.addColorStop(0.55, "#172554");
+        sky.addColorStop(1, "#0f172a");
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, W, H);
+
+        // Roof helipad deck at bottom
+        ctx.fillStyle = "#18181b";
+        ctx.fillRect(0, H * 0.78, W, H * 0.22);
+        ctx.strokeStyle = "#eab308";
+        ctx.lineWidth = 4;
+        ctx.strokeRect(W * 0.25, H * 0.81, W * 0.5, H * 0.14);
+
+        const liftY = H * 0.64 - Math.pow(p, 1.35) * (H * 0.42);
+        const heliX = W * 0.5 + Math.sin(p * 4) * 14;
+
+        // Searchlight beam downward
+        const beam = ctx.createLinearGradient(heliX, liftY + 24, heliX, H * 0.86);
+        beam.addColorStop(0, "rgba(254, 240, 138, 0.32)");
+        beam.addColorStop(1, "rgba(254, 240, 138, 0)");
+        ctx.fillStyle = beam;
+        ctx.beginPath();
+        ctx.moveTo(heliX - 18, liftY + 24);
+        ctx.lineTo(heliX + 18, liftY + 24);
+        ctx.lineTo(heliX + 120, H * 0.86);
+        ctx.lineTo(heliX - 120, H * 0.86);
+        ctx.closePath();
+        ctx.fill();
+
+        // Helicopter fuselage & tail boom
+        ctx.fillStyle = "#334155";
+        ctx.beginPath();
+        ctx.ellipse(heliX, liftY, 68, 28, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "#94a3b8";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // Cockpit glass
+        ctx.fillStyle = "#38bdf8";
+        ctx.beginPath();
+        ctx.ellipse(heliX + 34, liftY - 3, 22, 15, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Tail boom & tail rotor
+        ctx.fillStyle = "#475569";
+        ctx.fillRect(heliX - 122, liftY - 7, 62, 12);
+        ctx.fillRect(heliX - 128, liftY - 22, 10, 32);
+
+        // Skids
+        ctx.strokeStyle = "#cbd5e1";
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(heliX - 45, liftY + 34);
+        ctx.lineTo(heliX + 45, liftY + 34);
+        ctx.moveTo(heliX - 24, liftY + 24);
+        ctx.lineTo(heliX - 28, liftY + 34);
+        ctx.moveTo(heliX + 24, liftY + 24);
+        ctx.lineTo(heliX + 28, liftY + 34);
+        ctx.stroke();
+
+        // Spinning main rotor blades
+        const rotorSpan = Math.cos(escapeAnim.timer * 38) * 115;
+        ctx.fillStyle = "#e2e8f0";
+        ctx.fillRect(heliX - 6, liftY - 34, 12, 8);
+        ctx.strokeStyle = "#f8fafc";
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(heliX - rotorSpan, liftY - 34);
+        ctx.lineTo(heliX + rotorSpan, liftY - 34);
+        ctx.stroke();
+
+        ctx.fillStyle = "#e9d5ff";
+        ctx.font = "bold 20px 'Courier New', monospace";
+        ctx.textAlign = "center";
+        ctx.fillText("ROTOR ENGAGED // EXTRACTING FROM ROOF...", W * 0.5, H * 0.93);
+      }
     }
 
     function update(dt) {
@@ -1638,6 +1758,16 @@
         m.x = (m.x + m.vx * dt + 960) % 960;
         m.y = (m.y + m.vy * dt + 540) % 540;
         m.phase += dt * 2.5;
+      }
+
+      if (escapeAnim) {
+        escapeAnim.timer += dt;
+        if (escapeAnim.timer >= escapeAnim.duration) {
+          const nextMode = escapeAnim.endingMode;
+          escapeAnim = null;
+          openOverlay(nextMode);
+        }
+        return;
       }
 
       if (pendingOverlayMode) {
@@ -1732,8 +1862,9 @@
         bobTimer = 0;
       }
 
+      // Battery lasts longer: 20% every 2 minutes (120 seconds) => 20 / 120 = 1/6 % per second
       if (player.flashlight && player.battery > 0 && !isHiding) {
-        player.battery = Math.max(0, player.battery - dt * 1.8);
+        player.battery = Math.max(0, player.battery - dt * (20 / 120));
         if (player.battery === 0) player.flashlight = false;
       }
 
@@ -1748,6 +1879,14 @@
 
       roomBannerEl.textContent = getCurrentRoomName();
       activeInteraction = findLookTarget();
+
+      if (lookedPropName) {
+        objectTagEl.textContent = lookedPropName;
+        objectTagEl.style.display = "block";
+      } else {
+        objectTagEl.style.display = "none";
+      }
+
       if (activeInteraction) {
         const prefix = document.body.classList.contains("touch-mode") ? "[TAP] " : "[R / CLICK] ";
         promptEl.textContent = prefix + activeInteraction.label;
@@ -1756,7 +1895,6 @@
         promptEl.style.display = "none";
       }
 
-      // Check 1F Exit Gate walk-through when unlocked
       const gx = Math.floor(player.x);
       const gy = Math.floor(player.y);
       if (currentFloor === 0 && fl.mapGrid[gy] && fl.mapGrid[gy][gx] === 2 && masterKeys >= MASTER_KEYS_NEEDED) {
@@ -1765,7 +1903,6 @@
         return;
       }
 
-      // Monster AI on current floor
       const dist = Math.hypot(player.x - monster.x, player.y - monster.y);
       const wDiff = Math.abs(player.w - monster.w);
 
@@ -1921,7 +2058,7 @@
       rCtx.restore();
     }
 
-    // --- Perspective-Grounded 3D Furniture & Architectural Volumes ---
+    // --- Perspective-Grounded 3D Room Objects (Inspired by Reference Image) ---
     function renderProp3D(pr, screenX, dist, bobOffset, H, light) {
       const projH = Math.min(H * 3.2, H / Math.max(0.22, dist));
       const floorY = H / 2 + projH * 0.5 + bobOffset;
@@ -1940,7 +2077,7 @@
 
       const shW = wAt(0.46);
       const shH = Math.max(2, spanY * 0.045);
-      ctx.fillStyle = "rgba(0, 0, 0, 0.65)";
+      ctx.fillStyle = "rgba(0, 0, 0, 0.45)";
       ctx.beginPath();
       ctx.ellipse(screenX, floorY + shH * 0.35, shW, shH, 0, 0, Math.PI * 2);
       ctx.fill();
@@ -1981,27 +2118,81 @@
         return { lx, topPx, botPx, wPx, hPx };
       }
 
-      if (pr.kind === "bed") {
-        draw3DBox(screenX, 0.0, 0.58, 0.78, 0.14, "#4a2c18", "#2d1a0d", "#5e381f");
-        const m = draw3DBox(screenX, 0.06, 0.32, 0.76, 0.42, "#cbd5e1", "#94a3b8", "#f1f5f9");
-        ctx.fillStyle = "#334155";
-        ctx.fillRect(m.lx + 2, m.topPx + m.hPx * 0.48, m.wPx - 4, m.hPx * 0.24);
-        ctx.fillStyle = "#ffffff";
-        ctx.fillRect(m.lx + m.wPx * 0.12, m.topPx + 2, m.wPx * 0.28, m.hPx * 0.32);
-        ctx.fillRect(m.lx + m.wPx * 0.60, m.topPx + 2, m.wPx * 0.28, m.hPx * 0.32);
-      } else if (pr.kind === "nightstand") {
-        const n = draw3DBox(screenX, 0.0, 0.30, 0.26, 0.22, "#4a3020", "#2c1b11", "#63412b");
-        draw3DBox(screenX, 0.30, 0.42, 0.12, 0.12, "#eab308", "#a16207", "#fef08a");
-        const g = ctx.createRadialGradient(screenX, yAt(0.42), 1, screenX, yAt(0.42), n.wPx * 0.95);
-        g.addColorStop(0, "rgba(251, 191, 36, 0.7)");
-        g.addColorStop(1, "rgba(251, 191, 36, 0)");
-        ctx.fillStyle = g;
+      if (pr.kind === "roundRug") {
+        // Purple & gold patterned circular rug on the floor like the reference picture
+        const rx = wAt(0.54);
+        const ry = Math.max(3, spanY * 0.065);
+        ctx.fillStyle = "#7e22ce";
         ctx.beginPath();
-        ctx.arc(screenX, yAt(0.42), n.wPx * 0.95, 0, Math.PI * 2);
+        ctx.ellipse(screenX, floorY, rx, ry, 0, 0, Math.PI * 2);
         ctx.fill();
+        ctx.strokeStyle = "#f59e0b";
+        ctx.lineWidth = Math.max(1.5, rx * 0.06);
+        ctx.stroke();
+        ctx.strokeStyle = "#eab308";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.ellipse(screenX, floorY, rx * 0.55, ry * 0.55, 0, 0, Math.PI * 2);
+        ctx.stroke();
+      } else if (pr.kind === "floorLamp") {
+        // Brass base + tall stand + pleated shade like the reference picture
+        draw3DBox(screenX, 0.0, 0.04, 0.24, 0.22, "#d97706", "#92400e", "#fbbf24");
+        draw3DBox(screenX, 0.04, 0.56, 0.04, 0.04, "#eab308", "#a16207", "#fef08a");
+        const shadeTop = yAt(0.76);
+        const shadeBot = yAt(0.54);
+        const topW = wAt(0.18);
+        const botW = wAt(0.32);
+        ctx.fillStyle = "#fef3c7";
+        ctx.beginPath();
+        ctx.moveTo(screenX - topW / 2, shadeTop);
+        ctx.lineTo(screenX + topW / 2, shadeTop);
+        ctx.lineTo(screenX + botW / 2, shadeBot);
+        ctx.lineTo(screenX - botW / 2, shadeBot);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = "#b45309";
+        ctx.stroke();
+      } else if (pr.kind === "stool") {
+        // Wooden legs + teal cushioned seat with gold trim like the reference picture
+        draw3DBox(screenX, 0.0, 0.22, 0.28, 0.24, "#78350f", "#451a03", "#92400e");
+        draw3DBox(screenX, 0.22, 0.30, 0.32, 0.28, "#0d9488", "#0f766e", "#2dd4bf");
+        ctx.fillStyle = "#f59e0b";
+        ctx.fillRect(screenX - wAt(0.16), yAt(0.24), wAt(0.32), Math.max(2, spanY * 0.02));
+      } else if (pr.kind === "teddyBear") {
+        // Brown teddy bear with red heart on the floor like the reference picture
+        draw3DBox(screenX, 0.0, 0.16, 0.18, 0.16, "#b45309", "#78350f", "#d97706");
+        const headY = yAt(0.22);
+        const headR = Math.max(3, wAt(0.08));
+        ctx.fillStyle = "#d97706";
+        ctx.beginPath();
+        ctx.arc(screenX, headY, headR, 0, Math.PI * 2);
+        ctx.arc(screenX - headR * 0.85, headY - headR * 0.85, headR * 0.45, 0, Math.PI * 2);
+        ctx.arc(screenX + headR * 0.85, headY - headR * 0.85, headR * 0.45, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#ef4444";
+        ctx.beginPath();
+        ctx.arc(screenX, yAt(0.12), Math.max(2, headR * 0.45), 0, Math.PI * 2);
+        ctx.fill();
+      } else if (pr.kind === "bookshelf") {
+        const bs = draw3DBox(screenX, 0.28, 0.72, 0.44, 0.20, "#6b3e26", "#3f2314", "#854d2e");
+        const bookCols = ["#ef4444", "#38bdf8", "#4ade80", "#facc15"];
+        for (let b = 0; b < 4; b++) {
+          ctx.fillStyle = bookCols[b];
+          ctx.fillRect(bs.lx + 4 + b * (bs.wPx * 0.2), bs.topPx + 4, Math.max(2, bs.wPx * 0.14), bs.hPx * 0.45);
+        }
+      } else if (pr.kind === "bed") {
+        draw3DBox(screenX, 0.0, 0.56, 0.74, 0.14, "#6b3e26", "#3f2314", "#854d2e");
+        const m = draw3DBox(screenX, 0.06, 0.30, 0.72, 0.40, "#0284c7", "#0369a1", "#0ea5e9");
+        ctx.fillStyle = "#f97316";
+        ctx.fillRect(m.lx + 2, m.topPx + m.hPx * 0.45, m.wPx - 4, m.hPx * 0.22);
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(m.lx + m.wPx * 0.12, m.topPx + 2, m.wPx * 0.28, m.hPx * 0.30);
+        ctx.fillRect(m.lx + m.wPx * 0.60, m.topPx + 2, m.wPx * 0.28, m.hPx * 0.30);
+      } else if (pr.kind === "nightstand") {
+        draw3DBox(screenX, 0.0, 0.30, 0.26, 0.22, "#6b3e26", "#3f2314", "#854d2e");
       } else if (pr.kind === "dresser") {
-        const dr = draw3DBox(screenX, 0.0, 0.46, 0.56, 0.24, "#4a2f1d", "#29180e", "#613e26");
-        ctx.strokeStyle = "#1c110a";
+        const dr = draw3DBox(screenX, 0.0, 0.46, 0.56, 0.24, "#6b3e26", "#3f2314", "#854d2e");
+        ctx.strokeStyle = "#2c1910";
         for (let r = 1; r <= 2; r++) {
           const ly = dr.topPx + (dr.hPx / 3) * r;
           ctx.beginPath();
@@ -2018,19 +2209,10 @@
         const st = draw3DBox(screenX, 0.0, 0.44, 0.54, 0.30, "#e4e4e7", "#71717a", "#27272a");
         ctx.fillStyle = "#18181b";
         ctx.fillRect(st.lx + 3, st.topPx + st.hPx * 0.35, st.wPx - 6, st.hPx * 0.52);
-        ctx.fillStyle = "#f97316";
-        ctx.fillRect(st.lx + st.wPx * 0.18, st.topPx + 2, Math.max(3, st.wPx * 0.16), 3);
-        ctx.fillRect(st.lx + st.wPx * 0.66, st.topPx + 2, Math.max(3, st.wPx * 0.16), 3);
       } else if (pr.kind === "fridge") {
-        const fr = draw3DBox(screenX, 0.0, 0.86, 0.46, 0.34, "#cbd5e1", "#64748b", "#e2e8f0");
-        ctx.strokeStyle = "#334155";
-        ctx.beginPath();
-        ctx.moveTo(fr.lx, fr.topPx + fr.hPx * 0.3);
-        ctx.lineTo(fr.lx + fr.wPx, fr.topPx + fr.hPx * 0.3);
-        ctx.stroke();
+        draw3DBox(screenX, 0.0, 0.86, 0.46, 0.34, "#cbd5e1", "#64748b", "#e2e8f0");
       } else if (pr.kind === "sink") {
         draw3DBox(screenX, 0.0, 0.38, 0.50, 0.26, "#e2e8f0", "#64748b", "#f8fafc");
-        draw3DBox(screenX, 0.46, 0.78, 0.42, 0.08, "#38bdf8", "#0284c7", "#bae6fd");
       } else if (pr.kind === "tub") {
         const tb = draw3DBox(screenX, 0.0, 0.34, 0.76, 0.36, "#f1f5f9", "#94a3b8", "#ffffff");
         ctx.fillStyle = "#0284c7";
@@ -2042,18 +2224,14 @@
         ctx.beginPath();
         ctx.arc(screenX, bx.topPx + bx.hPx * 0.56, Math.max(2.5, bx.wPx * 0.22), 0, Math.PI * 2);
         ctx.fill();
-        ctx.strokeStyle = isW ? "#0284c7" : "#475569";
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
       } else if (pr.kind === "rack") {
         draw3DBox(screenX, 0.35, 0.40, 0.52, 0.22, "#78350f", "#451a03", "#92400e");
         draw3DBox(screenX, 0.58, 0.63, 0.52, 0.22, "#78350f", "#451a03", "#92400e");
       } else {
         draw3DBox(screenX, 0.58, 0.63, 0.46, 0.18, "#cbd5e1", "#64748b", "#e2e8f0");
-        draw3DBox(screenX - wAt(0.12), 0.63, 0.75, 0.10, 0.12, "#38bdf8", "#0284c7", "#7dd3fc");
       }
 
-      const darkness = Math.max(0, Math.min(0.94, 1 - light * 1.18));
+      const darkness = Math.max(0, Math.min(0.92, 1 - light * 1.2));
       ctx.fillStyle = `rgba(3, 4, 7, ${darkness})`;
       ctx.fillRect(screenX - wAt(0.45), ceilY, wAt(0.9), spanY);
     }
@@ -2062,6 +2240,11 @@
       const fl = getActiveFloor();
       const W = canvas.width;
       const H = canvas.height;
+
+      if (escapeAnim) {
+        renderEscapeCutscene();
+        return;
+      }
 
       if (jumpscareTimer > 0) {
         ctx.fillStyle = Math.random() < 0.5 ? "#7f1d1d" : "#09090b";
@@ -2087,56 +2270,35 @@
 
       const bobOffset = Math.sin(bobTimer) * 8;
       const horizonY = H / 2 + bobOffset;
-      const curRoom = getCurrentRoom();
 
       const flicker = player.flashlight && player.battery > 0 && !isHiding
         ? (player.battery < 18 && Math.random() < 0.25 ? 0.45 : 1)
         : 0;
 
-      // Ceiling with recessed fluorescent panel lines
+      // Ceiling
       const roofGrad = ctx.createLinearGradient(0, 0, 0, horizonY);
       roofGrad.addColorStop(0, flicker > 0 ? "#1b2e38" : "#07090e");
       roofGrad.addColorStop(1, "#020204");
       ctx.fillStyle = roofGrad;
       ctx.fillRect(0, 0, W, horizonY);
 
-      if (horizonY > 12) {
-        ctx.strokeStyle = "rgba(56, 189, 248, 0.08)";
-        ctx.lineWidth = 1;
-        for (let r = 1; r <= 5; r++) {
-          const cy = horizonY - Math.pow(r / 5, 1.55) * horizonY;
-          ctx.beginPath();
-          ctx.moveTo(0, cy);
-          ctx.lineTo(W, cy);
-          ctx.stroke();
-        }
-      }
-
-      // Floor with polished tile reflection & room-specific materials
-      const floorGrad = ctx.createLinearGradient(0, horizonY, 0, H);
-      if (curRoom && curRoom.type === "kitchen") {
-        floorGrad.addColorStop(0, "#0e1014");
-        floorGrad.addColorStop(1, flicker > 0 ? "#363e4a" : "#111419");
-      } else if (curRoom && curRoom.type === "bedroom") {
-        floorGrad.addColorStop(0, "#140d09");
-        floorGrad.addColorStop(1, flicker > 0 ? "#4a3020" : "#1c120b");
-      } else if (curRoom && curRoom.type === "bathroom") {
-        floorGrad.addColorStop(0, "#0b141a");
-        floorGrad.addColorStop(1, flicker > 0 ? "#284757" : "#0d1a20");
-      } else if (curRoom && curRoom.type === "laundry") {
-        floorGrad.addColorStop(0, "#101216");
-        floorGrad.addColorStop(1, flicker > 0 ? "#2f3642" : "#12151a");
+      // White concrete floor across all of Floor 1 and Floor 2
+      const concreteGrad = ctx.createLinearGradient(0, horizonY, 0, H);
+      if (flicker > 0) {
+        concreteGrad.addColorStop(0, "#cbd5e1");
+        concreteGrad.addColorStop(0.55, "#f1f5f9");
+        concreteGrad.addColorStop(1, "#ffffff");
       } else {
-        floorGrad.addColorStop(0, "#05070a");
-        floorGrad.addColorStop(1, flicker > 0 ? "#1f323b" : "#090b10");
+        concreteGrad.addColorStop(0, "#334155");
+        concreteGrad.addColorStop(0.55, "#64748b");
+        concreteGrad.addColorStop(1, "#94a3b8");
       }
-      ctx.fillStyle = floorGrad;
+      ctx.fillStyle = concreteGrad;
       ctx.fillRect(0, horizonY, W, H - horizonY);
 
+      // Concrete expansion joints / slab lines
       if (horizonY < H - 4) {
-        ctx.strokeStyle = curRoom && curRoom.type === "bedroom"
-          ? "rgba(0, 0, 0, 0.38)"
-          : "rgba(255, 255, 255, 0.065)";
+        ctx.strokeStyle = "rgba(15, 23, 42, 0.24)";
         ctx.lineWidth = 1;
         for (let row = 1; row <= 8; row++) {
           const fy = horizonY + Math.pow(row / 8, 1.6) * (H - horizonY);
@@ -2264,7 +2426,6 @@
           i * stripW, drawStart, stripW + 0.65, lineHeight
         );
 
-        // Ceiling & floor ambient occlusion contact shadows
         const aoH = Math.min(lineHeight * 0.14, 24);
         ctx.fillStyle = "rgba(0, 0, 0, 0.44)";
         ctx.fillRect(i * stripW, drawStart, stripW + 0.65, aoH);
@@ -2339,7 +2500,7 @@
           const leftX = screenX - cW / 2;
           const topY = floorY - cH;
 
-          ctx.fillStyle = "rgba(0, 0, 0, 0.58)";
+          ctx.fillStyle = "rgba(0, 0, 0, 0.55)";
           ctx.beginPath();
           ctx.ellipse(screenX, floorY + 2, cW * 0.56, Math.max(2, projH * 0.045), 0, 0, Math.PI * 2);
           ctx.fill();
@@ -2364,14 +2525,6 @@
           } else {
             ctx.fillStyle = "#090605";
             ctx.fillRect(leftX + 5, topY + 5, cW - 10, cH - 10);
-            ctx.fillStyle = "#2b1d14";
-            ctx.fillRect(leftX + 5, topY + cH * 0.56, cW - 10, 4);
-
-            const doorLeafW = cW * 0.14;
-            ctx.fillStyle = "#3a271b";
-            ctx.fillRect(leftX - doorLeafW, topY + 2, doorLeafW, cH - 4);
-            ctx.fillRect(leftX + cW, topY + 2, doorLeafW, cH - 4);
-
             if (!cl.taken && cl.loot !== "empty") {
               const itemR = Math.max(5, spriteSize * 0.11);
               const itemY = topY + cH * 0.46;
@@ -2398,7 +2551,7 @@
             }
           }
 
-          const darkness = Math.max(0, Math.min(0.94, 1 - light * 1.18));
+          const darkness = Math.max(0, Math.min(0.92, 1 - light * 1.2));
           ctx.fillStyle = `rgba(3, 4, 7, ${darkness})`;
           ctx.fillRect(leftX - cW * 0.15, topY, cW * 1.3, cH);
 
@@ -2409,14 +2562,6 @@
           const mW = spriteSize * 0.56;
           const mH = spriteSize * 0.9;
           const topY = H / 2 - mH * 0.42 + bobOffset;
-
-          const aura = ctx.createRadialGradient(screenX, topY + mH * 0.45, mW * 0.1, screenX, topY + mH * 0.45, mW * 0.85);
-          aura.addColorStop(0, monster.stunTimer > 0 ? "rgba(56, 189, 248, 0.35)" : "rgba(239, 68, 68, 0.25)");
-          aura.addColorStop(1, "rgba(0, 0, 0, 0)");
-          ctx.fillStyle = aura;
-          ctx.beginPath();
-          ctx.arc(screenX, topY + mH * 0.45, mW * 0.85, 0, Math.PI * 2);
-          ctx.fill();
 
           ctx.fillStyle = monster.stunTimer > 0
             ? `rgba(30, 58, 138, ${Math.max(0.55, light)})`
@@ -2436,14 +2581,6 @@
         } else {
           const itemR = Math.max(4, spriteSize * 0.14);
           const itemY = H / 2 + spriteSize * 0.22 + bobOffset + Math.sin(performance.now() * 0.005) * 6;
-          const glow = ctx.createRadialGradient(screenX, itemY, 1, screenX, itemY, itemR * 2.5);
-          glow.addColorStop(0, "rgba(56, 189, 248, 0.85)");
-          glow.addColorStop(1, "rgba(0, 0, 0, 0)");
-          ctx.fillStyle = glow;
-          ctx.beginPath();
-          ctx.arc(screenX, itemY, itemR * 2.5, 0, Math.PI * 2);
-          ctx.fill();
-
           ctx.fillStyle = "#7dd3fc";
           ctx.beginPath();
           ctx.arc(screenX, itemY, itemR, 0, Math.PI * 2);
@@ -2475,7 +2612,7 @@
 
       const vig = ctx.createRadialGradient(W / 2, H / 2, W * 0.28, W / 2, H / 2, W * 0.65);
       vig.addColorStop(0, "rgba(0, 0, 0, 0)");
-      vig.addColorStop(1, "rgba(0, 0, 0, 0.56)");
+      vig.addColorStop(1, "rgba(0, 0, 0, 0.52)");
       ctx.fillStyle = vig;
       ctx.fillRect(0, 0, W, H);
 
@@ -2538,7 +2675,7 @@
       lastTime = performance.now();
       overlay.style.display = "none";
       running = true;
-      showToast("FLOOR 1 // 8 ROOMS & 4 ENDINGS");
+      showToast("FLOOR 1 // WHITE CONCRETE & 8 ROOMS");
 
       if (!document.body.classList.contains("touch-mode") && canvas.requestPointerLock) {
         try {
