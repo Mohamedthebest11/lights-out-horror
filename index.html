@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>LIGHTS OUT 4D // White Concrete, 3D Room Objects &amp; Escape Animations</title>
+  <title>LIGHTS OUT 6D // Grey Concrete, Realistic Cutscenes &amp; Layered Objects</title>
   <style>
     * {
       box-sizing: border-box;
@@ -16,7 +16,7 @@
     html, body {
       width: 100%;
       height: 100%;
-      background: radial-gradient(circle at center, #090b10 0%, #020204 100%);
+      background: radial-gradient(circle at center, #080a0f 0%, #010203 100%);
       color: #e4e4e7;
       font-family: 'Courier New', Courier, monospace;
       overflow: hidden;
@@ -43,7 +43,7 @@
       align-items: center;
       gap: 4px 10px;
       padding: 8px 14px;
-      background: linear-gradient(180deg, rgba(16, 19, 28, 0.96), rgba(9, 11, 16, 0.98));
+      background: linear-gradient(180deg, rgba(16, 20, 29, 0.97), rgba(8, 10, 15, 0.99));
       border: 1px solid rgba(255, 255, 255, 0.14);
       border-bottom: none;
       border-radius: 6px 6px 0 0;
@@ -78,7 +78,7 @@
       max-height: calc(100dvh - 76px);
       border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 0 0 6px 6px;
-      box-shadow: 0 18px 65px rgba(0, 0, 0, 0.98), 0 0 32px rgba(45, 212, 191, 0.1);
+      box-shadow: 0 18px 65px rgba(0, 0, 0, 0.98), 0 0 32px rgba(45, 212, 191, 0.12);
       overflow: hidden;
       background: #000;
     }
@@ -105,7 +105,7 @@
       left: 50%;
       width: 8px;
       height: 8px;
-      border: 1.5px solid rgba(255, 255, 255, 0.72);
+      border: 1.5px solid rgba(255, 255, 255, 0.75);
       box-shadow: 0 0 6px rgba(0, 0, 0, 0.95);
       border-radius: 50%;
       transform: translate(-50%, -50%);
@@ -117,8 +117,8 @@
       top: 43%;
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(9, 13, 20, 0.86);
-      border: 1px solid rgba(45, 212, 191, 0.55);
+      background: rgba(9, 13, 20, 0.88);
+      border: 1px solid rgba(45, 212, 191, 0.6);
       color: #99f6e4;
       padding: 3px 10px;
       font-size: clamp(0.62rem, 1.7vw, 0.76rem);
@@ -171,7 +171,7 @@
       position: absolute;
       top: 10px;
       left: 12px;
-      background: rgba(10, 12, 18, 0.85);
+      background: rgba(10, 12, 18, 0.86);
       backdrop-filter: blur(4px);
       border-left: 3px solid #2dd4bf;
       padding: 4px 10px;
@@ -223,7 +223,6 @@
       height: 60px;
     }
 
-    /* --- Mobile Touch Controls --- */
     #mobile-controls {
       position: absolute;
       inset: 0;
@@ -298,7 +297,6 @@
     #btn-pulse { border-color: rgba(56, 189, 248, 0.7); color: #7dd3fc; }
     .w-btn { border-color: rgba(45, 212, 191, 0.7); color: #5eead4; }
 
-    /* --- Overlay & Large Green Start Button --- */
     #overlay {
       position: absolute;
       inset: 0;
@@ -360,7 +358,7 @@
 <body>
   <div id="hud">
     <div>FLR: <span id="flr-ui" class="sector-tag">1F</span></div>
-    <div>4D-W: <span id="w-ui" class="w-tag">-1.00</span></div>
+    <div>6D-W: <span id="w-ui" class="w-tag">-1.00</span></div>
     <div>D-KEYS: <span id="dkeys-ui" class="warn">1</span></div>
     <div>M-KEYS: <span id="mkeys-ui" class="warn">0/3</span></div>
     <div>GEAR: <span id="gear-ui" class="gear-tag">NONE</span></div>
@@ -376,7 +374,7 @@
     <button id="touch-toggle" type="button">TOUCH UI</button>
     <div id="object-tag">FLOOR LAMP</div>
     <div id="prompt">[R / CLICK] OPEN DOOR</div>
-    <div id="toast">4D PHASE SHIFTED</div>
+    <div id="toast">PHASE SHIFTED</div>
     <canvas id="radar" width="116" height="116"></canvas>
     <div id="crosshair"></div>
 
@@ -395,20 +393,19 @@
     </div>
 
     <div id="overlay">
-      <h1 id="ov-title">LIGHTS OUT 4D</h1>
+      <h1 id="ov-title">LIGHTS OUT 6D</h1>
       <p id="ov-desc">
-        <b>White Concrete Floors</b> across <b>2 Floors &amp; 16 Furnished Rooms</b> with named 3D objects (Floor Lamp, Round Rug, Stool, Teddy Bear, Bed, Stove, Washer &amp; more).<br>
+        <b>Grey Concrete Floors</b> across <b>2 Floors &amp; 16 Furnished Rooms</b> with layered 3D/6D room objects and realistic escape animations.<br>
         Battery lasts longer: <b>-20% every 2 minutes</b> while flashlight is on.<br><br>
-        <b>4 Endings:</b><br>
-        • <b>1F Exit Gate:</b> 3 Master Keys &nbsp;|&nbsp; • <b>1F Core Overload:</b> <b>PULSE</b> at <b>W ≥ +0.85</b> in a room<br>
-        • <b>2F Window Escape:</b> Find <b>Crowbar</b> &amp; pry open window (with rappel animation)<br>
-        • <b>2F Helicopter:</b> Find <b>Helipad Keycard</b> &amp; board chopper (with liftoff animation)
+        <b>4 Animated Endings:</b><br>
+        • <b>1F Exit Gate:</b> 3 Master Keys &nbsp;|&nbsp; • <b>1F Core Overload:</b> <b>PULSE</b> at <b>W ≥ +0.85</b> in a room (Absolute Cinema / Samrtness)<br>
+        • <b>2F Window Escape:</b> Find <b>Crowbar</b> &amp; pry open window &nbsp;|&nbsp; • <b>2F Helicopter:</b> Find <b>Helipad Keycard</b> &amp; board chopper
       </p>
       <button id="start-btn" type="button">ENTER FACILITY (1F)</button>
     </div>
   </div>
 
-  <div id="controls">MOVE: WASD &nbsp;|&nbsp; LOOK: Mouse &nbsp;|&nbsp; 4D PHASE: Z / X &nbsp;|&nbsp; OPEN / TAKE / STAIRS: R or Click &nbsp;|&nbsp; SPRINT: Shift &nbsp;|&nbsp; PULSE: E &nbsp;|&nbsp; LIGHT: F</div>
+  <div id="controls">MOVE: WASD &nbsp;|&nbsp; LOOK: Mouse &nbsp;|&nbsp; PHASE: Z / X &nbsp;|&nbsp; OPEN / TAKE / STAIRS: R or Click &nbsp;|&nbsp; SPRINT: Shift &nbsp;|&nbsp; PULSE: E &nbsp;|&nbsp; LIGHT: F</div>
 
   <script>
     const canvas = document.getElementById("game");
@@ -688,15 +685,15 @@
 
     const hallWallTex = createTextureCanvas(g => {
       const grad = g.createLinearGradient(0, 0, 0, TEX_SIZE);
-      grad.addColorStop(0.0, "#141923");
-      grad.addColorStop(0.18, "#283142");
-      grad.addColorStop(0.5, "#364257");
-      grad.addColorStop(0.84, "#222938");
-      grad.addColorStop(1.0, "#0e121a");
+      grad.addColorStop(0.0, "#121722");
+      grad.addColorStop(0.2, "#252f42");
+      grad.addColorStop(0.5, "#37445c");
+      grad.addColorStop(0.84, "#202736");
+      grad.addColorStop(1.0, "#0c1018");
       g.fillStyle = grad;
       g.fillRect(0, 0, TEX_SIZE, TEX_SIZE);
 
-      g.strokeStyle = "rgba(8, 10, 15, 0.85)";
+      g.strokeStyle = "rgba(8, 10, 15, 0.88)";
       g.lineWidth = 4;
       g.strokeRect(20, 48, 218, TEX_SIZE - 128);
       g.strokeRect(274, 48, 218, TEX_SIZE - 128);
@@ -719,29 +716,25 @@
       g.fillRect(0, TEX_SIZE - 56, TEX_SIZE, 56);
     });
 
-    // Cozy room wall inspired by the cozy interior in your reference image (teal/sage stripes + trim)
     const roomWallTex = createTextureCanvas(g => {
       const upper = g.createLinearGradient(0, 0, 0, 320);
-      upper.addColorStop(0, "#1d3b38");
-      upper.addColorStop(0.5, "#2c5954");
-      upper.addColorStop(1, "#214340");
+      upper.addColorStop(0, "#1b3634");
+      upper.addColorStop(0.5, "#2b5652");
+      upper.addColorStop(1, "#1e3f3c");
       g.fillStyle = upper;
       g.fillRect(0, 0, TEX_SIZE, 320);
 
-      // Warm cream/ochre vertical stripes like the reference room
       g.fillStyle = "rgba(245, 222, 179, 0.14)";
       for (let wx = 18; wx < TEX_SIZE; wx += 48) {
         g.fillRect(wx, 24, 10, 294);
       }
 
-      // Crown molding & chair rail
       g.fillStyle = "#3b2318";
       g.fillRect(0, 0, TEX_SIZE, 24);
       g.fillRect(0, 314, TEX_SIZE, 18);
       g.fillStyle = "rgba(255, 237, 213, 0.22)";
       g.fillRect(0, 314, TEX_SIZE, 3);
 
-      // Lower wood wainscot panel
       const wood = g.createLinearGradient(0, 332, 0, TEX_SIZE);
       wood.addColorStop(0, "#543322");
       wood.addColorStop(1, "#2c1910");
@@ -817,7 +810,7 @@
 
     const windowEscapeTex = createTextureCanvas(g => {
       g.drawImage(roomWallTex, 0, 0);
-      g.fillStyle = "#f8fafc";
+      g.fillStyle = "#cbd5e1";
       g.fillRect(66, 52, TEX_SIZE - 132, 248);
       const sky = g.createLinearGradient(0, 64, 0, 290);
       sky.addColorStop(0, "#020617");
@@ -847,10 +840,10 @@
       g.fillRect(190, 124, 132, 22);
     });
 
-    const dustMotes = Array.from({ length: 42 }, () => ({
+    const dustMotes = Array.from({ length: 48 }, () => ({
       x: Math.random() * 960,
       y: Math.random() * 540,
-      r: 0.8 + Math.random() * 1.9,
+      r: 0.8 + Math.random() * 2.0,
       vx: (Math.random() - 0.5) * 14,
       vy: -4 - Math.random() * 10,
       phase: Math.random() * Math.PI * 2
@@ -867,32 +860,32 @@
     }
 
     const PROP_NAMES = {
-      floorLamp: "FLOOR LAMP",
-      roundRug: "ROUND RUG",
-      stool: "WOODEN STOOL",
-      teddyBear: "TEDDY BEAR",
-      bookshelf: "BOOKSHELF",
-      bed: "COZY BED",
-      nightstand: "NIGHTSTAND",
-      dresser: "DRESSER",
-      island: "KITCHEN ISLAND",
-      upperCabinet: "WALL CABINET",
-      stove: "STOVE",
-      fridge: "REFRIGERATOR",
-      sink: "SINK",
-      tub: "BATHTUB",
-      washer: "WASHING MACHINE",
-      dryer: "DRYER",
-      rack: "STORAGE RACK",
-      detergentShelf: "SUPPLY SHELF"
+      floorLamp: "6D FLOOR LAMP",
+      roundRug: "6D FLOOR RUG",
+      stool: "6D STOOL",
+      teddyBear: "6D TEDDY BEAR",
+      bookshelf: "6D BOOKSHELF",
+      bed: "6D BED",
+      nightstand: "6D NIGHTSTAND",
+      dresser: "6D DRESSER",
+      island: "6D KITCHEN ISLAND",
+      upperCabinet: "6D WALL CABINET",
+      stove: "6D STOVE",
+      fridge: "6D REFRIGERATOR",
+      sink: "6D SINK",
+      tub: "6D BATHTUB",
+      washer: "6D WASHING MACHINE",
+      dryer: "6D DRYER",
+      rack: "6D STORAGE RACK",
+      detergentShelf: "6D SUPPLY SHELF"
     };
 
-    // --- 2 Full Floors, Each with 8 Furnished Rooms & Named 3D Room Objects ---
+    // --- 2 Full Floors, Each with 8 Furnished Rooms & Layered 3D/6D Room Objects ---
     const FLOOR_CONFIGS = [
       {
         id: 0,
         shortLabel: "1F",
-        name: "FLOOR 1 // GROUND WING (8 ROOMS)",
+        name: "FLOOR 1 // GREY CONCRETE WING (8 ROOMS)",
         stairLabel: "TAKE STAIRS UP TO FLOOR 2",
         rooms: [
           { name: "1F KITCHEN", type: "kitchen", x1: 1, y1: 1, x2: 6, y2: 4 },
@@ -931,36 +924,28 @@
           { x: 16.5, y: 18.4, w: 1.0, loot: "battery", opened: false, taken: false }
         ],
         props: [
-          // 1F Kitchen (Room 1)
           { x: 3.8, y: 2.8, w: -1.0, kind: "island" },
           { x: 2.0, y: 3.6, w: -1.0, kind: "stove" },
           { x: 5.4, y: 2.0, w: -1.0, kind: "fridge" },
-          // 1F Study (Room 2) - Reference image objects
           { x: 3.8, y: 7.5, w: -1.0, kind: "roundRug" },
           { x: 2.1, y: 8.2, w: -1.0, kind: "floorLamp" },
           { x: 4.6, y: 7.8, w: -1.0, kind: "stool" },
           { x: 3.3, y: 7.1, w: -1.0, kind: "teddyBear" },
           { x: 5.3, y: 6.7, w: -1.0, kind: "bookshelf" },
-          // 1F Dining Room (Room 3)
           { x: 3.8, y: 12.6, w: 0.9, kind: "island" },
           { x: 2.1, y: 13.3, w: 0.9, kind: "stool" },
           { x: 5.2, y: 12.0, w: 0.9, kind: "bookshelf" },
-          // 1F Bedroom (Room 4) - Reference image layout
           { x: 3.8, y: 17.6, w: -0.9, kind: "roundRug" },
           { x: 2.2, y: 16.8, w: -0.9, kind: "bed" },
           { x: 1.8, y: 18.4, w: -0.9, kind: "floorLamp" },
           { x: 4.7, y: 18.0, w: -0.9, kind: "stool" },
           { x: 3.4, y: 17.3, w: -0.9, kind: "teddyBear" },
-          // 1F Bathroom (Room 5)
           { x: 17.6, y: 2.0, w: 1.0, kind: "sink" },
           { x: 18.8, y: 3.8, w: 1.0, kind: "tub" },
-          // 1F Laundry (Room 6)
           { x: 17.5, y: 7.2, w: -1.0, kind: "washer" },
           { x: 18.8, y: 7.2, w: -1.0, kind: "dryer" },
-          // 1F Storage (Room 7)
           { x: 17.6, y: 12.5, w: 1.0, kind: "rack" },
           { x: 18.6, y: 13.6, w: 1.0, kind: "detergentShelf" },
-          // 1F Guest Suite (Room 8)
           { x: 17.8, y: 17.6, w: -0.85, kind: "roundRug" },
           { x: 18.8, y: 16.8, w: -0.85, kind: "bed" },
           { x: 16.3, y: 17.4, w: -0.85, kind: "teddyBear" }
@@ -1031,31 +1016,23 @@
           { x: 16.5, y: 18.4, w: -0.9, loot: "battery", opened: false, taken: false }
         ],
         props: [
-          // 2F Observation Lounge (Room 1)
           { x: 3.8, y: 2.8, w: -1.0, kind: "roundRug" },
           { x: 2.1, y: 3.5, w: -1.0, kind: "floorLamp" },
           { x: 4.6, y: 3.2, w: -1.0, kind: "stool" },
-          // 2F Tool Workshop (Room 2)
           { x: 3.8, y: 7.5, w: -1.0, kind: "rack" },
           { x: 5.2, y: 6.8, w: -1.0, kind: "stool" },
-          // 2F Penthouse Kitchen (Room 3)
           { x: 3.8, y: 12.6, w: 1.0, kind: "island" },
           { x: 2.0, y: 13.4, w: 1.0, kind: "stove" },
-          // 2F Master Suite (Room 4)
           { x: 3.8, y: 17.6, w: -0.9, kind: "roundRug" },
           { x: 2.2, y: 16.8, w: -0.9, kind: "bed" },
           { x: 3.3, y: 17.3, w: -0.9, kind: "teddyBear" },
           { x: 4.8, y: 18.0, w: -0.9, kind: "floorLamp" },
-          // 2F Helipad Control (Room 5)
           { x: 17.6, y: 2.4, w: 1.0, kind: "detergentShelf" },
           { x: 16.4, y: 3.3, w: 1.0, kind: "stool" },
-          // 2F Spa Bathroom (Room 6)
           { x: 17.6, y: 7.2, w: -1.0, kind: "tub" },
           { x: 18.8, y: 8.2, w: -1.0, kind: "sink" },
-          // 2F Archive Room (Room 7)
           { x: 17.8, y: 12.6, w: 1.0, kind: "roundRug" },
           { x: 18.8, y: 11.8, w: 1.0, kind: "bookshelf" },
-          // 2F Security Office (Room 8)
           { x: 17.6, y: 17.2, w: -1.0, kind: "washer" },
           { x: 16.4, y: 17.8, w: -1.0, kind: "floorLamp" }
         ],
@@ -1098,7 +1075,7 @@
     let startingLock = false;
     let jumpscareTimer = 0;
     let pulseWaveTimer = 0;
-    let escapeAnim = null; // { type: "window" | "helicopter", timer: 0, duration: 2.4 }
+    let escapeAnim = null; // { type: "exitGate" | "coreOverload" | "window" | "helicopter", endingMode, timer, duration }
     let keysDown = {};
 
     let player, monster;
@@ -1212,7 +1189,7 @@
       monster.targetY = 10.0;
 
       playStairSound(targetFloor === 1);
-      showToast(targetFloor === 1 ? "ARRIVED AT FLOOR 2 (UPPER LEVEL)" : "RETURNED TO FLOOR 1 (GROUND)");
+      showToast(targetFloor === 1 ? "ARRIVED AT FLOOR 2 (UPPER LEVEL)" : "RETURNED TO FLOOR 1 (GREY CONCRETE)");
       updateHUD();
     }
 
@@ -1227,7 +1204,7 @@
     function getCurrentRoomName() {
       const fl = getActiveFloor();
       const rm = getCurrentRoom();
-      const phaseLabel = player.w < -0.35 ? "ALPHA-W" : (player.w > 0.35 ? "BETA-W" : "BRIDGE-W");
+      const phaseLabel = player.w < -0.35 ? "ALPHA-6D" : (player.w > 0.35 ? "BETA-6D" : "BRIDGE-6D");
       return `${rm ? rm.name : fl.shortLabel + " MAIN CORRIDOR"} // ${phaseLabel}`;
     }
 
@@ -1239,12 +1216,16 @@
       if (document.pointerLockElement && document.exitPointerLock) {
         try { document.exitPointerLock(); } catch (_) {}
       }
-      playVictoryFanfare();
+      if (animType === "coreOverload") {
+        playCoreOverloadSound();
+      } else {
+        playVictoryFanfare();
+      }
       escapeAnim = {
         type: animType,
         endingMode,
         timer: 0,
-        duration: 2.5
+        duration: 2.7
       };
     }
 
@@ -1255,19 +1236,18 @@
       playPulseSound();
 
       if (currentFloor === 0 && getCurrentRoom() && player.w >= 0.85) {
-        running = false;
-        pendingOverlayMode = "endingCoreOverload";
+        startEscapeAnimation("coreOverload", "endingCoreOverload");
         return;
       }
 
-      showToast("4D EMP PULSE FIRED!");
+      showToast("6D EMP PULSE FIRED!");
       const dist = Math.hypot(player.x - monster.x, player.y - monster.y);
       const wDiff = Math.abs(player.w - monster.w);
       if (monster.floor === currentFloor && dist < 6.8 && wDiff < 1.2) {
         monster.stunTimer = 2.8;
         monster.chasing = false;
         monster.memoryTimer = 0;
-        showToast("4D ENTITY STUNNED!");
+        showToast("6D ENTITY STUNNED!");
       }
       updateHUD();
     }
@@ -1278,7 +1258,6 @@
       const sin = Math.sin(player.angle);
       lookedPropName = null;
 
-      // Detect named 3D room object in front of player
       let bestPropDist = 2.6;
       for (const pr of fl.props) {
         if (getPhaseVisibility(pr.w, player.w) <= 0.15) continue;
@@ -1302,7 +1281,7 @@
         if (dist < 1.8) {
           const dot = (dx / dist) * cos + (dy / dist) * sin;
           if (dot > 0.72) {
-            lookedPropName = "CLOSET / LOCKER";
+            lookedPropName = "6D CLOSET / LOCKER";
             if (!cl.opened) return { type: "closet", obj: cl, label: "OPEN LOCKER / CLOSET" };
             if (!cl.taken && cl.loot !== "empty") {
               const names = {
@@ -1428,8 +1407,7 @@
         }
       } else if (activeInteraction.type === "exitGate") {
         if (masterKeys >= MASTER_KEYS_NEEDED) {
-          running = false;
-          pendingOverlayMode = "endingExitGate";
+          startEscapeAnimation("exitGate", "endingExitGate");
         } else {
           playLockedSound();
           showToast(`NEED ${MASTER_KEYS_NEEDED} MASTER EXIT KEYS!`);
@@ -1586,31 +1564,29 @@
       }
 
       if (mode === "endingExitGate") {
-        playVictoryFanfare();
         ovTitle.textContent = "ENDING 1/4: MAIN GATE ESCAPE";
         ovTitle.style.color = "#4ade80";
-        ovDesc.innerHTML = "You unlocked all 3 Master Exit Keys across Floor 1 and escaped through the ground-level blast gate!<br><br><b>Ending 1 of 4 Unlocked!</b>";
+        ovDesc.innerHTML = "You unlocked all 3 Master Exit Keys across the grey-concrete facility and burst out through the main blast gate!<br><br><b>Ending 1 of 4 Unlocked!</b>";
         startBtn.textContent = "PLAY AGAIN";
       } else if (mode === "endingCoreOverload") {
-        playCoreOverloadSound();
-        ovTitle.textContent = "ENDING 2/4: 4D CORE OVERLOAD";
+        ovTitle.textContent = "ENDING 2/4: Samrtness — ABSOLUTE CINEMA";
         ovTitle.style.color = "#38bdf8";
-        ovDesc.innerHTML = "You detonated a <b>4D EMP Pulse</b> at <b>W ≥ +0.85</b> inside a Floor 1 room, collapsing the dimensional rift and sealing the stalker inside BETA-W!<br><br><b>Ending 2 of 4 Unlocked!</b>";
+        ovDesc.innerHTML = "<b>Samrtness</b> // You triggered a 6D Core Overload at <b>W ≥ +0.85</b> inside a room and sealed the dimensional rift!<br><br><b>ABSOLUTE CINEMA</b>";
         startBtn.textContent = "PLAY AGAIN";
       } else if (mode === "endingWindow") {
         ovTitle.textContent = "ENDING 3/4: UPPER WINDOW ESCAPE";
         ovTitle.style.color = "#facc15";
-        ovDesc.innerHTML = "On <b>Floor 2</b>, you pried open the reinforced window with your <b>Crowbar</b> and rappelled down the exterior wall into the night!<br><br><b>Ending 3 of 4 Unlocked!</b>";
+        ovDesc.innerHTML = "On <b>Floor 2</b>, you pried open the reinforced window with your <b>Crowbar</b> and rappelled down into the night!<br><br><b>Ending 3 of 4 Unlocked!</b>";
         startBtn.textContent = "PLAY AGAIN";
       } else if (mode === "endingHelicopter") {
         ovTitle.textContent = "ENDING 4/4: HELICOPTER EXTRACTION";
         ovTitle.style.color = "#c084fc";
-        ovDesc.innerHTML = "On <b>Floor 2</b>, you unlocked the roof helipad and lifted off aboard the rescue helicopter as the rotors roared overhead!<br><br><b>Ending 4 of 4 Unlocked!</b>";
+        ovDesc.innerHTML = "On <b>Floor 2</b>, you unlocked the roof helipad and lifted off aboard the rescue helicopter!<br><br><b>Ending 4 of 4 Unlocked!</b>";
         startBtn.textContent = "PLAY AGAIN";
       } else {
         ovTitle.textContent = "IT CAUGHT YOU";
         ovTitle.style.color = "#f87171";
-        ovDesc.innerHTML = "The 4D Stalker caught you.<br><br><b>Tips:</b> Open corridor lockers for <b>Door Keys</b>, shift <b>W</b> to phase past threats, and use the stairwell to explore <b>Floor 1</b> and <b>Floor 2</b> for all 4 endings.";
+        ovDesc.innerHTML = "The 6D Stalker caught you.<br><br><b>Tips:</b> Open corridor lockers for <b>Door Keys</b>, shift <b>W</b> to phase past threats, and use the stairwell to explore <b>Floor 1</b> and <b>Floor 2</b>.";
         startBtn.textContent = "TRY AGAIN";
       }
 
@@ -1620,136 +1596,284 @@
     function renderEscapeCutscene() {
       const W = canvas.width;
       const H = canvas.height;
-      const p = Math.min(1, escapeAnim.timer / escapeAnim.duration);
+      const t = escapeAnim.timer;
+      const p = Math.min(1, t / escapeAnim.duration);
+      const ease = p * p * (3 - 2 * p);
 
-      if (escapeAnim.type === "window") {
-        // Night sky + building facade + rappelling player descending past window
+      if (escapeAnim.type === "coreOverload") {
+        // Ending 2: Realistic dimensional implosion + drawn "ABSOLUTE CINEMA" pose + "Samrtness"
+        const shake = Math.sin(t * 48) * (1 - p) * 14;
+        const bg = ctx.createRadialGradient(W * 0.5 + shake, H * 0.45, 20, W * 0.5, H * 0.45, W * 0.65);
+        bg.addColorStop(0, "#38bdf8");
+        bg.addColorStop(0.45, "#0f172a");
+        bg.addColorStop(1, "#020617");
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+
+        // Shockwave rings
+        ctx.strokeStyle = `rgba(125, 211, 252, ${Math.max(0.15, 1 - p * 0.7)})`;
+        ctx.lineWidth = 3;
+        for (let r = 1; r <= 3; r++) {
+          const rad = ((p * 260 + r * 65) % 340) + 25;
+          ctx.beginPath();
+          ctx.arc(W * 0.5 + shake, H * 0.42, rad, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        // Stylized "Absolute Cinema" silhouette raising both arms
+        const cx = W * 0.5 + shake;
+        const cy = H * 0.44 + Math.sin(t * 8) * 3;
+        ctx.strokeStyle = "#f8fafc";
+        ctx.fillStyle = "#f8fafc";
+        ctx.lineWidth = 6;
+        ctx.lineCap = "round";
+
+        // Head & torso
+        ctx.beginPath();
+        ctx.arc(cx, cy - 42, 18, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(cx, cy - 24);
+        ctx.lineTo(cx, cy + 28);
+        ctx.stroke();
+
+        // Both arms raised outward ("Absolute Cinema" gesture)
+        const armWave = Math.sin(t * 10) * 6;
+        ctx.beginPath();
+        ctx.moveTo(cx - 4, cy - 12);
+        ctx.lineTo(cx - 72, cy - 52 + armWave);
+        ctx.moveTo(cx + 4, cy - 12);
+        ctx.lineTo(cx + 72, cy - 52 - armWave);
+        ctx.stroke();
+
+        // Legs
+        ctx.beginPath();
+        ctx.moveTo(cx, cy + 28);
+        ctx.lineTo(cx - 24, cy + 68);
+        ctx.moveTo(cx, cy + 28);
+        ctx.lineTo(cx + 24, cy + 68);
+        ctx.stroke();
+
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#fef08a";
+        ctx.font = "900 28px 'Courier New', monospace";
+        ctx.fillText("ABSOLUTE CINEMA", W * 0.5, H * 0.80);
+
+        ctx.fillStyle = "#38bdf8";
+        ctx.font = "bold 22px 'Courier New', monospace";
+        ctx.fillText("Samrtness", W * 0.5, H * 0.88);
+
+      } else if (escapeAnim.type === "exitGate") {
+        // Ending 1: Realistic heavy blast gate opening into dawn daylight & escape road
         const sky = ctx.createLinearGradient(0, 0, 0, H);
-        sky.addColorStop(0, "#030712");
-        sky.addColorStop(0.6, "#0f172a");
+        sky.addColorStop(0, "#0f172a");
+        sky.addColorStop(0.55, "#334155");
+        sky.addColorStop(1, "#64748b");
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, W, H);
+
+        // Grey concrete road leading out
+        ctx.fillStyle = "#64748b";
+        ctx.beginPath();
+        ctx.moveTo(W * 0.42, H * 0.55);
+        ctx.lineTo(W * 0.58, H * 0.55);
+        ctx.lineTo(W * 0.92, H);
+        ctx.lineTo(W * 0.08, H);
+        ctx.closePath();
+        ctx.fill();
+
+        // Sliding blast gate doors opening apart
+        const slideOffset = ease * 155;
+        ctx.fillStyle = "#1e293b";
+        ctx.fillRect(W * 0.5 - 170 - slideOffset, H * 0.22, 170, H * 0.58);
+        ctx.fillRect(W * 0.5 + slideOffset, H * 0.22, 170, H * 0.58);
+
+        ctx.strokeStyle = "#4ade80";
+        ctx.lineWidth = 3;
+        ctx.strokeRect(W * 0.5 - 170 - slideOffset + 6, H * 0.22 + 6, 158, H * 0.58 - 12);
+        ctx.strokeRect(W * 0.5 + slideOffset + 6, H * 0.22 + 6, 158, H * 0.58 - 12);
+
+        // Runner sprinting forward through the open gate
+        const runCycle = Math.sin(t * 18);
+        const runnerX = W * 0.5 + Math.sin(t * 2.5) * 8;
+        const runnerY = H * 0.82 - ease * 85 + Math.abs(runCycle) * 5;
+        ctx.strokeStyle = "#4ade80";
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.arc(runnerX, runnerY - 26, 8, 0, Math.PI * 2);
+        ctx.moveTo(runnerX, runnerY - 18);
+        ctx.lineTo(runnerX, runnerY);
+        ctx.moveTo(runnerX, runnerY);
+        ctx.lineTo(runnerX - 10 * runCycle, runnerY + 16);
+        ctx.moveTo(runnerX, runnerY);
+        ctx.lineTo(runnerX + 10 * runCycle, runnerY + 16);
+        ctx.stroke();
+
+        ctx.fillStyle = "#4ade80";
+        ctx.font = "bold 20px 'Courier New', monospace";
+        ctx.textAlign = "center";
+        ctx.fillText("BLAST GATE OPEN // SPRINTING TO FREEDOM...", W * 0.5, H * 0.92);
+
+      } else if (escapeAnim.type === "window") {
+        // Ending 3: Realistic night rappel with wind sway, rope tension & moonlit facade
+        const sky = ctx.createLinearGradient(0, 0, 0, H);
+        sky.addColorStop(0, "#020617");
+        sky.addColorStop(0.55, "#0f172a");
         sky.addColorStop(1, "#1e293b");
         ctx.fillStyle = sky;
         ctx.fillRect(0, 0, W, H);
 
-        // Moon
         ctx.fillStyle = "#fef08a";
         ctx.beginPath();
-        ctx.arc(W * 0.78, H * 0.22, 34, 0, Math.PI * 2);
+        ctx.arc(W * 0.78, H * 0.2, 32, 0, Math.PI * 2);
         ctx.fill();
 
-        // Building wall on left side
-        ctx.fillStyle = "#1e293b";
-        ctx.fillRect(0, 0, W * 0.36, H);
+        // Grey concrete building wall with depth
         ctx.fillStyle = "#334155";
-        ctx.fillRect(W * 0.34, 0, 14, H);
+        ctx.fillRect(0, 0, W * 0.35, H);
+        ctx.fillStyle = "#475569";
+        ctx.fillRect(W * 0.33, 0, 14, H);
 
-        // Open glowing window frame
+        // Open window frame & warm interior glow
         ctx.strokeStyle = "#facc15";
         ctx.lineWidth = 4;
-        ctx.strokeRect(W * 0.14, H * 0.16, 96, 130);
-        ctx.fillStyle = "rgba(56, 189, 248, 0.22)";
-        ctx.fillRect(W * 0.14 + 4, H * 0.16 + 4, 88, 122);
+        ctx.strokeRect(W * 0.13, H * 0.16, 98, 128);
+        ctx.fillStyle = "rgba(250, 204, 21, 0.16)";
+        ctx.fillRect(W * 0.13 + 4, H * 0.16 + 4, 90, 120);
 
-        // Rope & rappelling climber descending
-        const climberY = H * 0.24 + p * (H * 0.56);
-        const climberX = W * 0.42 + Math.sin(p * 10) * 6;
+        const sway = Math.sin(t * 6.5) * 14 * (1 - p * 0.4);
+        const climberY = H * 0.25 + ease * (H * 0.55);
+        const climberX = W * 0.43 + sway;
+
+        // Rope from window anchor to rappeller
         ctx.strokeStyle = "#e2e8f0";
         ctx.lineWidth = 2.5;
         ctx.beginPath();
-        ctx.moveTo(W * 0.22, H * 0.20);
+        ctx.moveTo(W * 0.21, H * 0.20);
         ctx.lineTo(climberX, climberY);
         ctx.stroke();
 
+        // Rappeller body & swinging legs
+        const legSwing = Math.sin(t * 11) * 7;
         ctx.fillStyle = "#facc15";
         ctx.beginPath();
-        ctx.arc(climberX, climberY, 12, 0, Math.PI * 2);
+        ctx.arc(climberX, climberY, 10, 0, Math.PI * 2);
         ctx.fill();
-        ctx.fillStyle = "#09090b";
-        ctx.fillRect(climberX - 5, climberY + 12, 10, 22);
+        ctx.strokeStyle = "#fef08a";
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(climberX, climberY + 10);
+        ctx.lineTo(climberX - 3, climberY + 30);
+        ctx.lineTo(climberX - 9 + legSwing, climberY + 46);
+        ctx.moveTo(climberX - 3, climberY + 30);
+        ctx.lineTo(climberX + 8 - legSwing, climberY + 46);
+        ctx.stroke();
 
         ctx.fillStyle = "#fef08a";
         ctx.font = "bold 20px 'Courier New', monospace";
         ctx.textAlign = "center";
-        ctx.fillText("PRYING WINDOW & RAPPELLING DOWN...", W * 0.58, H * 0.88);
+        ctx.fillText("RAPPELLING DOWN THE FACADE...", W * 0.58, H * 0.90);
+
       } else {
-        // Helicopter extraction animation with spinning blades, searchlight & liftoff
+        // Ending 4: Realistic helicopter extraction with rotor wash, beacon & climb
         const sky = ctx.createLinearGradient(0, 0, 0, H);
-        sky.addColorStop(0, "#040814");
-        sky.addColorStop(0.55, "#172554");
+        sky.addColorStop(0, "#030712");
+        sky.addColorStop(0.55, "#1e293b");
         sky.addColorStop(1, "#0f172a");
         ctx.fillStyle = sky;
         ctx.fillRect(0, 0, W, H);
 
-        // Roof helipad deck at bottom
-        ctx.fillStyle = "#18181b";
+        // Grey concrete roof helipad deck
+        ctx.fillStyle = "#475569";
         ctx.fillRect(0, H * 0.78, W, H * 0.22);
         ctx.strokeStyle = "#eab308";
         ctx.lineWidth = 4;
-        ctx.strokeRect(W * 0.25, H * 0.81, W * 0.5, H * 0.14);
+        ctx.strokeRect(W * 0.24, H * 0.81, W * 0.52, H * 0.14);
 
-        const liftY = H * 0.64 - Math.pow(p, 1.35) * (H * 0.42);
-        const heliX = W * 0.5 + Math.sin(p * 4) * 14;
+        const liftY = H * 0.65 - Math.pow(ease, 1.35) * (H * 0.44);
+        const heliX = W * 0.5 + Math.sin(t * 3.8) * 16;
+        const pitch = -0.06 * ease;
 
-        // Searchlight beam downward
+        // Downwash dust/air lines on helipad
+        ctx.strokeStyle = `rgba(226, 232, 240, ${Math.max(0.08, (1 - p) * 0.45)})`;
+        ctx.lineWidth = 2;
+        for (let wLine = -3; wLine <= 3; wLine++) {
+          const wx = heliX + wLine * 32 + Math.sin(t * 20 + wLine) * 8;
+          ctx.beginPath();
+          ctx.moveTo(wx, liftY + 34);
+          ctx.lineTo(wx + wLine * 12, H * 0.82);
+          ctx.stroke();
+        }
+
+        // Searchlight cone
         const beam = ctx.createLinearGradient(heliX, liftY + 24, heliX, H * 0.86);
-        beam.addColorStop(0, "rgba(254, 240, 138, 0.32)");
+        beam.addColorStop(0, "rgba(254, 240, 138, 0.28)");
         beam.addColorStop(1, "rgba(254, 240, 138, 0)");
         ctx.fillStyle = beam;
         ctx.beginPath();
         ctx.moveTo(heliX - 18, liftY + 24);
         ctx.lineTo(heliX + 18, liftY + 24);
-        ctx.lineTo(heliX + 120, H * 0.86);
-        ctx.lineTo(heliX - 120, H * 0.86);
+        ctx.lineTo(heliX + 125, H * 0.86);
+        ctx.lineTo(heliX - 125, H * 0.86);
         ctx.closePath();
         ctx.fill();
 
-        // Helicopter fuselage & tail boom
+        ctx.save();
+        ctx.translate(heliX, liftY);
+        ctx.rotate(pitch);
+
         ctx.fillStyle = "#334155";
         ctx.beginPath();
-        ctx.ellipse(heliX, liftY, 68, 28, 0, 0, Math.PI * 2);
+        ctx.ellipse(0, 0, 68, 28, 0, 0, Math.PI * 2);
         ctx.fill();
         ctx.strokeStyle = "#94a3b8";
         ctx.lineWidth = 2;
         ctx.stroke();
 
-        // Cockpit glass
         ctx.fillStyle = "#38bdf8";
         ctx.beginPath();
-        ctx.ellipse(heliX + 34, liftY - 3, 22, 15, 0, 0, Math.PI * 2);
+        ctx.ellipse(34, -3, 22, 15, 0, 0, Math.PI * 2);
         ctx.fill();
 
-        // Tail boom & tail rotor
         ctx.fillStyle = "#475569";
-        ctx.fillRect(heliX - 122, liftY - 7, 62, 12);
-        ctx.fillRect(heliX - 128, liftY - 22, 10, 32);
+        ctx.fillRect(-122, -7, 62, 12);
+        ctx.fillRect(-128, -22, 10, 32);
 
-        // Skids
+        // Blinking tail/roof beacon
+        if (Math.sin(t * 16) > 0) {
+          ctx.fillStyle = "#ef4444";
+          ctx.beginPath();
+          ctx.arc(-4, -29, 5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
         ctx.strokeStyle = "#cbd5e1";
         ctx.lineWidth = 3;
         ctx.beginPath();
-        ctx.moveTo(heliX - 45, liftY + 34);
-        ctx.lineTo(heliX + 45, liftY + 34);
-        ctx.moveTo(heliX - 24, liftY + 24);
-        ctx.lineTo(heliX - 28, liftY + 34);
-        ctx.moveTo(heliX + 24, liftY + 24);
-        ctx.lineTo(heliX + 28, liftY + 34);
+        ctx.moveTo(-45, 34);
+        ctx.lineTo(45, 34);
+        ctx.moveTo(-24, 24);
+        ctx.lineTo(-28, 34);
+        ctx.moveTo(24, 24);
+        ctx.lineTo(28, 34);
         ctx.stroke();
 
-        // Spinning main rotor blades
-        const rotorSpan = Math.cos(escapeAnim.timer * 38) * 115;
+        const rotorSpan = Math.cos(t * 42) * 118;
         ctx.fillStyle = "#e2e8f0";
-        ctx.fillRect(heliX - 6, liftY - 34, 12, 8);
+        ctx.fillRect(-6, -34, 12, 8);
         ctx.strokeStyle = "#f8fafc";
         ctx.lineWidth = 4;
         ctx.beginPath();
-        ctx.moveTo(heliX - rotorSpan, liftY - 34);
-        ctx.lineTo(heliX + rotorSpan, liftY - 34);
+        ctx.moveTo(-rotorSpan, -34);
+        ctx.lineTo(rotorSpan, -34);
         ctx.stroke();
+
+        ctx.restore();
 
         ctx.fillStyle = "#e9d5ff";
         ctx.font = "bold 20px 'Courier New', monospace";
         ctx.textAlign = "center";
-        ctx.fillText("ROTOR ENGAGED // EXTRACTING FROM ROOF...", W * 0.5, H * 0.93);
+        ctx.fillText("ROTOR WASH ENGAGED // LIFTING OFF ROOF...", W * 0.5, H * 0.92);
       }
     }
 
@@ -1862,7 +1986,7 @@
         bobTimer = 0;
       }
 
-      // Battery lasts longer: 20% every 2 minutes (120 seconds) => 20 / 120 = 1/6 % per second
+      // Battery lasts longer: 20% every 2 minutes (120 seconds)
       if (player.flashlight && player.battery > 0 && !isHiding) {
         player.battery = Math.max(0, player.battery - dt * (20 / 120));
         if (player.battery === 0) player.flashlight = false;
@@ -1898,8 +2022,7 @@
       const gx = Math.floor(player.x);
       const gy = Math.floor(player.y);
       if (currentFloor === 0 && fl.mapGrid[gy] && fl.mapGrid[gy][gx] === 2 && masterKeys >= MASTER_KEYS_NEEDED) {
-        running = false;
-        pendingOverlayMode = "endingExitGate";
+        startEscapeAnimation("exitGate", "endingExitGate");
         return;
       }
 
@@ -2058,12 +2181,13 @@
       rCtx.restore();
     }
 
-    // --- Perspective-Grounded 3D Room Objects (Inspired by Reference Image) ---
+    // --- Layered 3D/6D Perspective Room Objects (No Flat 2D Image Overlay) ---
     function renderProp3D(pr, screenX, dist, bobOffset, H, light) {
       const projH = Math.min(H * 3.2, H / Math.max(0.22, dist));
       const floorY = H / 2 + projH * 0.5 + bobOffset;
       const ceilY = H / 2 - projH * 0.5 + bobOffset;
       const spanY = floorY - ceilY;
+      const phaseOffset = Math.sin(performance.now() * 0.002 + pr.x * 2) * (0.5 - Math.abs(player.w) * 0.35);
 
       function yAt(hRatio) { return floorY - hRatio * spanY; }
       function wAt(wRatio) { return Math.max(3, projH * wRatio); }
@@ -2075,9 +2199,10 @@
         return `rgb(${r},${g},${b})`;
       }
 
-      const shW = wAt(0.46);
-      const shH = Math.max(2, spanY * 0.045);
-      ctx.fillStyle = "rgba(0, 0, 0, 0.45)";
+      // Ground contact shadow
+      const shW = wAt(0.48);
+      const shH = Math.max(2, spanY * 0.048);
+      ctx.fillStyle = "rgba(0, 0, 0, 0.48)";
       ctx.beginPath();
       ctx.ellipse(screenX, floorY + shH * 0.35, shW, shH, 0, 0, Math.PI * 2);
       ctx.fill();
@@ -2087,55 +2212,57 @@
         const botPx = yAt(hBot);
         const hPx = Math.max(2, botPx - topPx);
         const wPx = wAt(widthRatio);
-        const dShift = wAt(depthRatio) * 0.35;
+        const dShift = wAt(depthRatio) * 0.38;
         const lx = cx - wPx / 2;
 
-        ctx.fillStyle = shadeHex(sideHex, 0.85);
+        // Right/side 3D face
+        ctx.fillStyle = shadeHex(sideHex, 0.82);
         ctx.beginPath();
         ctx.moveTo(lx + wPx, topPx);
-        ctx.lineTo(lx + wPx + dShift, topPx - dShift * 0.55);
-        ctx.lineTo(lx + wPx + dShift, botPx - dShift * 0.55);
+        ctx.lineTo(lx + wPx + dShift, topPx - dShift * 0.58);
+        ctx.lineTo(lx + wPx + dShift, botPx - dShift * 0.58);
         ctx.lineTo(lx + wPx, botPx);
         ctx.closePath();
         ctx.fill();
 
+        // Top 3D face
         if (topHex) {
-          ctx.fillStyle = shadeHex(topHex, 1.08);
+          ctx.fillStyle = shadeHex(topHex, 1.12);
           ctx.beginPath();
           ctx.moveTo(lx, topPx);
-          ctx.lineTo(lx + dShift, topPx - dShift * 0.55);
-          ctx.lineTo(lx + wPx + dShift, topPx - dShift * 0.55);
+          ctx.lineTo(lx + dShift, topPx - dShift * 0.58);
+          ctx.lineTo(lx + wPx + dShift, topPx - dShift * 0.58);
           ctx.lineTo(lx + wPx, topPx);
           ctx.closePath();
           ctx.fill();
         }
 
+        // Front 3D face
         ctx.fillStyle = faceHex;
         ctx.fillRect(lx, topPx, wPx, hPx);
-        ctx.strokeStyle = "rgba(0,0,0,0.45)";
+        ctx.strokeStyle = "rgba(15, 23, 42, 0.55)";
         ctx.lineWidth = 1;
         ctx.strokeRect(lx, topPx, wPx, hPx);
+
+        // Subtle 6D hyper-edge accent when shifting w
+        if (Math.abs(phaseOffset) > 0.05) {
+          ctx.strokeStyle = "rgba(45, 212, 191, 0.35)";
+          ctx.strokeRect(lx - phaseOffset * 4, topPx - phaseOffset * 3, wPx, hPx);
+        }
         return { lx, topPx, botPx, wPx, hPx };
       }
 
       if (pr.kind === "roundRug") {
-        // Purple & gold patterned circular rug on the floor like the reference picture
-        const rx = wAt(0.54);
-        const ry = Math.max(3, spanY * 0.065);
-        ctx.fillStyle = "#7e22ce";
+        const rx = wAt(0.56);
+        const ry = Math.max(3, spanY * 0.068);
+        ctx.fillStyle = "#6b21a8";
         ctx.beginPath();
         ctx.ellipse(screenX, floorY, rx, ry, 0, 0, Math.PI * 2);
         ctx.fill();
         ctx.strokeStyle = "#f59e0b";
         ctx.lineWidth = Math.max(1.5, rx * 0.06);
         ctx.stroke();
-        ctx.strokeStyle = "#eab308";
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.ellipse(screenX, floorY, rx * 0.55, ry * 0.55, 0, 0, Math.PI * 2);
-        ctx.stroke();
       } else if (pr.kind === "floorLamp") {
-        // Brass base + tall stand + pleated shade like the reference picture
         draw3DBox(screenX, 0.0, 0.04, 0.24, 0.22, "#d97706", "#92400e", "#fbbf24");
         draw3DBox(screenX, 0.04, 0.56, 0.04, 0.04, "#eab308", "#a16207", "#fef08a");
         const shadeTop = yAt(0.76);
@@ -2153,66 +2280,43 @@
         ctx.strokeStyle = "#b45309";
         ctx.stroke();
       } else if (pr.kind === "stool") {
-        // Wooden legs + teal cushioned seat with gold trim like the reference picture
         draw3DBox(screenX, 0.0, 0.22, 0.28, 0.24, "#78350f", "#451a03", "#92400e");
         draw3DBox(screenX, 0.22, 0.30, 0.32, 0.28, "#0d9488", "#0f766e", "#2dd4bf");
-        ctx.fillStyle = "#f59e0b";
-        ctx.fillRect(screenX - wAt(0.16), yAt(0.24), wAt(0.32), Math.max(2, spanY * 0.02));
       } else if (pr.kind === "teddyBear") {
-        // Brown teddy bear with red heart on the floor like the reference picture
         draw3DBox(screenX, 0.0, 0.16, 0.18, 0.16, "#b45309", "#78350f", "#d97706");
         const headY = yAt(0.22);
         const headR = Math.max(3, wAt(0.08));
         ctx.fillStyle = "#d97706";
         ctx.beginPath();
         ctx.arc(screenX, headY, headR, 0, Math.PI * 2);
-        ctx.arc(screenX - headR * 0.85, headY - headR * 0.85, headR * 0.45, 0, Math.PI * 2);
-        ctx.arc(screenX + headR * 0.85, headY - headR * 0.85, headR * 0.45, 0, Math.PI * 2);
         ctx.fill();
         ctx.fillStyle = "#ef4444";
         ctx.beginPath();
         ctx.arc(screenX, yAt(0.12), Math.max(2, headR * 0.45), 0, Math.PI * 2);
         ctx.fill();
       } else if (pr.kind === "bookshelf") {
-        const bs = draw3DBox(screenX, 0.28, 0.72, 0.44, 0.20, "#6b3e26", "#3f2314", "#854d2e");
+        const bs = draw3DBox(screenX, 0.28, 0.72, 0.44, 0.22, "#6b3e26", "#3f2314", "#854d2e");
         const bookCols = ["#ef4444", "#38bdf8", "#4ade80", "#facc15"];
         for (let b = 0; b < 4; b++) {
           ctx.fillStyle = bookCols[b];
           ctx.fillRect(bs.lx + 4 + b * (bs.wPx * 0.2), bs.topPx + 4, Math.max(2, bs.wPx * 0.14), bs.hPx * 0.45);
         }
       } else if (pr.kind === "bed") {
-        draw3DBox(screenX, 0.0, 0.56, 0.74, 0.14, "#6b3e26", "#3f2314", "#854d2e");
-        const m = draw3DBox(screenX, 0.06, 0.30, 0.72, 0.40, "#0284c7", "#0369a1", "#0ea5e9");
+        draw3DBox(screenX, 0.0, 0.56, 0.74, 0.16, "#6b3e26", "#3f2314", "#854d2e");
+        const m = draw3DBox(screenX, 0.06, 0.30, 0.72, 0.42, "#0284c7", "#0369a1", "#0ea5e9");
         ctx.fillStyle = "#f97316";
         ctx.fillRect(m.lx + 2, m.topPx + m.hPx * 0.45, m.wPx - 4, m.hPx * 0.22);
-        ctx.fillStyle = "#ffffff";
-        ctx.fillRect(m.lx + m.wPx * 0.12, m.topPx + 2, m.wPx * 0.28, m.hPx * 0.30);
-        ctx.fillRect(m.lx + m.wPx * 0.60, m.topPx + 2, m.wPx * 0.28, m.hPx * 0.30);
-      } else if (pr.kind === "nightstand") {
-        draw3DBox(screenX, 0.0, 0.30, 0.26, 0.22, "#6b3e26", "#3f2314", "#854d2e");
-      } else if (pr.kind === "dresser") {
-        const dr = draw3DBox(screenX, 0.0, 0.46, 0.56, 0.24, "#6b3e26", "#3f2314", "#854d2e");
-        ctx.strokeStyle = "#2c1910";
-        for (let r = 1; r <= 2; r++) {
-          const ly = dr.topPx + (dr.hPx / 3) * r;
-          ctx.beginPath();
-          ctx.moveTo(dr.lx + 2, ly);
-          ctx.lineTo(dr.lx + dr.wPx - 2, ly);
-          ctx.stroke();
-        }
       } else if (pr.kind === "island") {
-        draw3DBox(screenX, 0.0, 0.40, 0.74, 0.34, "#d4d4d8", "#71717a", "#a1a1aa");
-        draw3DBox(screenX, 0.40, 0.44, 0.78, 0.36, "#52525b", "#3f3f46", "#71717a");
-      } else if (pr.kind === "upperCabinet") {
-        draw3DBox(screenX, 0.62, 0.88, 0.60, 0.22, "#cbd5e1", "#64748b", "#e2e8f0");
+        draw3DBox(screenX, 0.0, 0.40, 0.74, 0.36, "#cbd5e1", "#64748b", "#e2e8f0");
+        draw3DBox(screenX, 0.40, 0.44, 0.78, 0.38, "#475569", "#334155", "#64748b");
       } else if (pr.kind === "stove") {
-        const st = draw3DBox(screenX, 0.0, 0.44, 0.54, 0.30, "#e4e4e7", "#71717a", "#27272a");
-        ctx.fillStyle = "#18181b";
+        const st = draw3DBox(screenX, 0.0, 0.44, 0.54, 0.32, "#e2e8f0", "#64748b", "#1e293b");
+        ctx.fillStyle = "#0f172a";
         ctx.fillRect(st.lx + 3, st.topPx + st.hPx * 0.35, st.wPx - 6, st.hPx * 0.52);
       } else if (pr.kind === "fridge") {
         draw3DBox(screenX, 0.0, 0.86, 0.46, 0.34, "#cbd5e1", "#64748b", "#e2e8f0");
       } else if (pr.kind === "sink") {
-        draw3DBox(screenX, 0.0, 0.38, 0.50, 0.26, "#e2e8f0", "#64748b", "#f8fafc");
+        draw3DBox(screenX, 0.0, 0.38, 0.50, 0.28, "#e2e8f0", "#64748b", "#f8fafc");
       } else if (pr.kind === "tub") {
         const tb = draw3DBox(screenX, 0.0, 0.34, 0.76, 0.36, "#f1f5f9", "#94a3b8", "#ffffff");
         ctx.fillStyle = "#0284c7";
@@ -2225,10 +2329,10 @@
         ctx.arc(screenX, bx.topPx + bx.hPx * 0.56, Math.max(2.5, bx.wPx * 0.22), 0, Math.PI * 2);
         ctx.fill();
       } else if (pr.kind === "rack") {
-        draw3DBox(screenX, 0.35, 0.40, 0.52, 0.22, "#78350f", "#451a03", "#92400e");
-        draw3DBox(screenX, 0.58, 0.63, 0.52, 0.22, "#78350f", "#451a03", "#92400e");
+        draw3DBox(screenX, 0.35, 0.40, 0.52, 0.24, "#78350f", "#451a03", "#92400e");
+        draw3DBox(screenX, 0.58, 0.63, 0.52, 0.24, "#78350f", "#451a03", "#92400e");
       } else {
-        draw3DBox(screenX, 0.58, 0.63, 0.46, 0.18, "#cbd5e1", "#64748b", "#e2e8f0");
+        draw3DBox(screenX, 0.58, 0.63, 0.46, 0.20, "#cbd5e1", "#64748b", "#e2e8f0");
       }
 
       const darkness = Math.max(0, Math.min(0.92, 1 - light * 1.2));
@@ -2249,8 +2353,8 @@
       if (jumpscareTimer > 0) {
         ctx.fillStyle = Math.random() < 0.5 ? "#7f1d1d" : "#09090b";
         ctx.fillRect(0, 0, W, H);
-        const shakeX = (Math.random() - 0.5) * 40;
-        const shakeY = (Math.random() - 0.5) * 40;
+        const shakeX = (Math.random() - 0.5) * 44;
+        const shakeY = (Math.random() - 0.5) * 44;
 
         ctx.fillStyle = "#000";
         ctx.beginPath();
@@ -2277,28 +2381,28 @@
 
       // Ceiling
       const roofGrad = ctx.createLinearGradient(0, 0, 0, horizonY);
-      roofGrad.addColorStop(0, flicker > 0 ? "#1b2e38" : "#07090e");
+      roofGrad.addColorStop(0, flicker > 0 ? "#182430" : "#07090e");
       roofGrad.addColorStop(1, "#020204");
       ctx.fillStyle = roofGrad;
       ctx.fillRect(0, 0, W, horizonY);
 
-      // White concrete floor across all of Floor 1 and Floor 2
+      // Grey concrete floor across Floor 1 and Floor 2
       const concreteGrad = ctx.createLinearGradient(0, horizonY, 0, H);
       if (flicker > 0) {
-        concreteGrad.addColorStop(0, "#cbd5e1");
-        concreteGrad.addColorStop(0.55, "#f1f5f9");
-        concreteGrad.addColorStop(1, "#ffffff");
-      } else {
-        concreteGrad.addColorStop(0, "#334155");
+        concreteGrad.addColorStop(0, "#475569");
         concreteGrad.addColorStop(0.55, "#64748b");
-        concreteGrad.addColorStop(1, "#94a3b8");
+        concreteGrad.addColorStop(1, "#788598");
+      } else {
+        concreteGrad.addColorStop(0, "#1e293b");
+        concreteGrad.addColorStop(0.55, "#334155");
+        concreteGrad.addColorStop(1, "#475569");
       }
       ctx.fillStyle = concreteGrad;
       ctx.fillRect(0, horizonY, W, H - horizonY);
 
-      // Concrete expansion joints / slab lines
+      // Concrete slab joints & subtle aggregate grain
       if (horizonY < H - 4) {
-        ctx.strokeStyle = "rgba(15, 23, 42, 0.24)";
+        ctx.strokeStyle = "rgba(15, 23, 42, 0.35)";
         ctx.lineWidth = 1;
         for (let row = 1; row <= 8; row++) {
           const fy = horizonY + Math.pow(row / 8, 1.6) * (H - horizonY);
@@ -2398,8 +2502,8 @@
         const drawStart = (H - lineHeight) / 2 + bobOffset;
 
         const centerFocus = Math.max(0, 1 - Math.abs(rayScreenPos) * 2.0);
-        const beamLight = flicker * Math.pow(centerFocus, 1.12) * Math.max(0, 1 - safeDist / 8.2);
-        const ambientLight = (hit === 6 || hit === 7 || hit === 8) ? 0.55 : Math.max(0, 0.27 - safeDist * 0.072);
+        const beamLight = flicker * Math.pow(centerFocus, 1.12) * Math.max(0, 1 - safeDist / 8.4);
+        const ambientLight = (hit === 6 || hit === 7 || hit === 8) ? 0.55 : Math.max(0, 0.28 - safeDist * 0.07);
         const light = Math.min(1, beamLight + ambientLight) * (side === 1 ? 0.82 : 1);
 
         let texSource;
@@ -2427,7 +2531,7 @@
         );
 
         const aoH = Math.min(lineHeight * 0.14, 24);
-        ctx.fillStyle = "rgba(0, 0, 0, 0.44)";
+        ctx.fillStyle = "rgba(0, 0, 0, 0.45)";
         ctx.fillRect(i * stripW, drawStart, stripW + 0.65, aoH);
         ctx.fillRect(i * stripW, drawStart + lineHeight - aoH, stripW + 0.65, aoH);
 
@@ -2485,7 +2589,7 @@
 
         const normScreen = (screenX / W) - 0.5;
         const centerFocus = Math.max(0, 1 - Math.abs(normScreen) * 2.0);
-        const light = Math.min(1, flicker * centerFocus * Math.max(0, 1 - transformY / 8.0) + Math.max(0, 0.27 - transformY * 0.075));
+        const light = Math.min(1, flicker * centerFocus * Math.max(0, 1 - transformY / 8.0) + Math.max(0, 0.28 - transformY * 0.072));
 
         ctx.save();
         ctx.globalAlpha = Math.min(1, obj.phaseVis ?? 1);
@@ -2675,7 +2779,7 @@
       lastTime = performance.now();
       overlay.style.display = "none";
       running = true;
-      showToast("FLOOR 1 // WHITE CONCRETE & 8 ROOMS");
+      showToast("FLOOR 1 // GREY CONCRETE & 8 ROOMS");
 
       if (!document.body.classList.contains("touch-mode") && canvas.requestPointerLock) {
         try {
