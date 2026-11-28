@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>LIGHTS OUT 4D // Fullscreen &amp; 3D Objects Edition</title>
+  <title>LIGHTS OUT 4D // 2 Floors, 8 Rooms &amp; 4 Endings</title>
   <style>
     * {
       box-sizing: border-box;
@@ -36,20 +36,20 @@
       justify-content: flex-start;
     }
     #hud {
-      width: min(920px, 100%);
+      width: min(960px, 100%);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 6px 12px;
-      padding: 9px 16px;
-      background: linear-gradient(180deg, rgba(18, 20, 28, 0.96), rgba(10, 11, 16, 0.98));
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      gap: 4px 10px;
+      padding: 8px 14px;
+      background: linear-gradient(180deg, rgba(16, 19, 28, 0.96), rgba(9, 11, 16, 0.98));
+      border: 1px solid rgba(255, 255, 255, 0.14);
       border-bottom: none;
       border-radius: 6px 6px 0 0;
-      font-size: clamp(0.68rem, 1.9vw, 0.86rem);
-      letter-spacing: 0.6px;
-      box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.6);
+      font-size: clamp(0.64rem, 1.7vw, 0.82rem);
+      letter-spacing: 0.5px;
+      box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.65);
       z-index: 10;
     }
     body.touch-mode #hud {
@@ -58,26 +58,27 @@
       border-left: none;
       border-right: none;
       border-top: none;
-      padding: 5px 10px;
-      gap: 4px 8px;
-      font-size: 0.64rem;
+      padding: 4px 8px;
+      gap: 3px 6px;
+      font-size: 0.58rem;
     }
-    .danger { color: #f87171; font-weight: bold; text-shadow: 0 0 8px rgba(239, 68, 68, 0.5); }
-    .good { color: #4ade80; text-shadow: 0 0 6px rgba(34, 197, 94, 0.35); }
-    .warn { color: #facc15; text-shadow: 0 0 6px rgba(234, 179, 8, 0.35); }
+    .danger { color: #f87171; font-weight: bold; text-shadow: 0 0 8px rgba(239, 68, 68, 0.55); }
+    .good { color: #4ade80; text-shadow: 0 0 6px rgba(34, 197, 94, 0.4); }
+    .warn { color: #facc15; text-shadow: 0 0 6px rgba(234, 179, 8, 0.4); }
     .sector-tag { color: #c084fc; font-weight: bold; }
-    .pulse-ready { color: #38bdf8; font-weight: bold; text-shadow: 0 0 8px rgba(56, 189, 248, 0.45); }
+    .pulse-ready { color: #38bdf8; font-weight: bold; text-shadow: 0 0 8px rgba(56, 189, 248, 0.5); }
     .hide-tag { color: #a78bfa; font-weight: bold; }
-    .w-tag { color: #2dd4bf; font-weight: bold; text-shadow: 0 0 8px rgba(45, 212, 191, 0.45); }
+    .w-tag { color: #2dd4bf; font-weight: bold; text-shadow: 0 0 8px rgba(45, 212, 191, 0.5); }
+    .gear-tag { color: #fb923c; font-weight: bold; }
 
     #wrap {
       position: relative;
-      width: min(920px, 100%);
-      aspect-ratio: 920 / 540;
+      width: min(960px, 100%);
+      aspect-ratio: 960 / 540;
       max-height: calc(100dvh - 76px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 0 0 6px 6px;
-      box-shadow: 0 18px 65px rgba(0, 0, 0, 0.98), 0 0 30px rgba(45, 212, 191, 0.08);
+      box-shadow: 0 18px 65px rgba(0, 0, 0, 0.98), 0 0 32px rgba(45, 212, 191, 0.1);
       overflow: hidden;
       background: #000;
     }
@@ -104,8 +105,8 @@
       left: 50%;
       width: 8px;
       height: 8px;
-      border: 1.5px solid rgba(255, 255, 255, 0.65);
-      box-shadow: 0 0 6px rgba(0, 0, 0, 0.9);
+      border: 1.5px solid rgba(255, 255, 255, 0.72);
+      box-shadow: 0 0 6px rgba(0, 0, 0, 0.95);
       border-radius: 50%;
       transform: translate(-50%, -50%);
       pointer-events: none;
@@ -116,14 +117,14 @@
       top: 57%;
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(10, 12, 18, 0.9);
+      background: rgba(10, 12, 18, 0.92);
       backdrop-filter: blur(4px);
-      border: 1px solid rgba(250, 204, 21, 0.55);
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.75);
+      border: 1px solid rgba(250, 204, 21, 0.65);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.85);
       color: #fef08a;
       padding: 6px 14px;
-      font-size: clamp(0.72rem, 2vw, 0.85rem);
-      letter-spacing: 1px;
+      font-size: clamp(0.7rem, 2vw, 0.84rem);
+      letter-spacing: 0.9px;
       border-radius: 4px;
       pointer-events: none;
       display: none;
@@ -135,13 +136,13 @@
       bottom: 14px;
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(12, 16, 24, 0.92);
+      background: rgba(12, 16, 24, 0.94);
       backdrop-filter: blur(4px);
-      border: 1px solid rgba(45, 212, 191, 0.55);
-      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.8);
+      border: 1px solid rgba(45, 212, 191, 0.6);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.85);
       color: #99f6e4;
       padding: 5px 14px;
-      font-size: clamp(0.68rem, 1.8vw, 0.8rem);
+      font-size: clamp(0.66rem, 1.8vw, 0.8rem);
       border-radius: 4px;
       pointer-events: none;
       opacity: 0;
@@ -153,13 +154,13 @@
       position: absolute;
       top: 10px;
       left: 12px;
-      background: rgba(10, 12, 18, 0.82);
+      background: rgba(10, 12, 18, 0.85);
       backdrop-filter: blur(4px);
       border-left: 3px solid #2dd4bf;
       padding: 4px 10px;
-      font-size: clamp(0.64rem, 1.8vw, 0.8rem);
+      font-size: clamp(0.62rem, 1.7vw, 0.78rem);
       color: #f4f4f5;
-      letter-spacing: 1.1px;
+      letter-spacing: 1px;
       border-radius: 0 4px 4px 0;
       pointer-events: none;
       z-index: 5;
@@ -168,12 +169,12 @@
       position: absolute;
       top: 10px;
       right: 12px;
-      background: rgba(16, 18, 26, 0.88);
+      background: rgba(16, 18, 26, 0.9);
       color: #a1a1aa;
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       padding: 4px 9px;
       font-family: inherit;
-      font-size: 0.66rem;
+      font-size: 0.64rem;
       letter-spacing: 1px;
       cursor: pointer;
       z-index: 8;
@@ -191,9 +192,9 @@
       width: clamp(86px, 13vw, 116px);
       height: clamp(86px, 13vw, 116px);
       border-radius: 50%;
-      background: rgba(6, 10, 12, 0.85);
-      border: 1.5px solid rgba(45, 212, 191, 0.5);
-      box-shadow: 0 0 22px rgba(0, 0, 0, 0.9), inset 0 0 14px rgba(45, 212, 191, 0.15);
+      background: rgba(6, 10, 14, 0.88);
+      border: 1.5px solid rgba(45, 212, 191, 0.55);
+      box-shadow: 0 0 22px rgba(0, 0, 0, 0.92), inset 0 0 14px rgba(45, 212, 191, 0.16);
       pointer-events: none;
       z-index: 5;
     }
@@ -201,11 +202,11 @@
       top: 36px;
       bottom: auto;
       right: 10px;
-      width: 62px;
-      height: 62px;
+      width: 60px;
+      height: 60px;
     }
 
-    /* --- Compact Mobile Touch Controls --- */
+    /* --- Mobile Touch Controls --- */
     #mobile-controls {
       position: absolute;
       inset: 0;
@@ -223,8 +224,8 @@
       width: 88px;
       height: 88px;
       border-radius: 50%;
-      background: rgba(20, 24, 34, 0.42);
-      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      background: rgba(20, 24, 34, 0.44);
+      border: 1.5px solid rgba(255, 255, 255, 0.24);
       box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.65);
       pointer-events: auto;
     }
@@ -237,8 +238,8 @@
       margin-left: -17px;
       margin-top: -17px;
       border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.9), rgba(148, 163, 184, 0.5));
-      border: 1px solid rgba(255, 255, 255, 0.75);
+      background: radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.92), rgba(148, 163, 184, 0.55));
+      border: 1px solid rgba(255, 255, 255, 0.8);
       box-shadow: 0 3px 10px rgba(0, 0, 0, 0.75);
       pointer-events: none;
     }
@@ -255,8 +256,8 @@
       width: 40px;
       height: 34px;
       border-radius: 7px;
-      background: rgba(16, 18, 26, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(16, 18, 26, 0.76);
+      border: 1px solid rgba(255, 255, 255, 0.26);
       color: #f4f4f5;
       font-family: inherit;
       font-size: 0.52rem;
@@ -276,15 +277,15 @@
       border-color: #ef4444;
       transform: scale(0.95);
     }
-    #btn-interact { border-color: rgba(250, 204, 21, 0.65); color: #fef08a; }
-    #btn-pulse { border-color: rgba(56, 189, 248, 0.65); color: #7dd3fc; }
-    .w-btn { border-color: rgba(45, 212, 191, 0.65); color: #5eead4; }
+    #btn-interact { border-color: rgba(250, 204, 21, 0.7); color: #fef08a; }
+    #btn-pulse { border-color: rgba(56, 189, 248, 0.7); color: #7dd3fc; }
+    .w-btn { border-color: rgba(45, 212, 191, 0.7); color: #5eead4; }
 
     /* --- Overlay & Large Green Start Button --- */
     #overlay {
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at center, rgba(10, 14, 20, 0.94), rgba(3, 4, 7, 0.98));
+      background: radial-gradient(circle at center, rgba(10, 14, 20, 0.95), rgba(3, 4, 7, 0.98));
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -294,18 +295,18 @@
       z-index: 20;
     }
     #overlay h1 {
-      font-size: clamp(1.35rem, 4.8vw, 2.45rem);
+      font-size: clamp(1.3rem, 4.6vw, 2.35rem);
       color: #2dd4bf;
-      letter-spacing: 4px;
+      letter-spacing: 3.5px;
       margin-bottom: 8px;
       text-shadow: 0 0 22px rgba(45, 212, 191, 0.65);
     }
     #overlay p {
-      max-width: 650px;
-      line-height: 1.45;
+      max-width: 690px;
+      line-height: 1.42;
       color: #cbd5e1;
-      margin-bottom: 16px;
-      font-size: clamp(0.7rem, 2.3vw, 0.9rem);
+      margin-bottom: 14px;
+      font-size: clamp(0.68rem, 2.1vw, 0.86rem);
     }
     #start-btn {
       flex-shrink: 0;
@@ -313,11 +314,11 @@
       background: linear-gradient(180deg, #4ade80, #16a34a);
       color: #03150a;
       border: 2px solid #bbf7d0;
-      padding: 16px 38px;
+      padding: 15px 36px;
       font-family: inherit;
       font-weight: 900;
-      font-size: clamp(1.05rem, 4.2vw, 1.35rem);
-      letter-spacing: 2.5px;
+      font-size: clamp(1rem, 4vw, 1.3rem);
+      letter-spacing: 2.2px;
       cursor: pointer;
       border-radius: 8px;
       touch-action: manipulation;
@@ -328,10 +329,10 @@
       transform: scale(1.03);
     }
     #controls {
-      width: min(920px, 100%);
+      width: min(960px, 100%);
       text-align: center;
       margin-top: 8px;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       color: #94a3b8;
     }
     body.touch-mode #controls {
@@ -341,9 +342,11 @@
 </head>
 <body>
   <div id="hud">
-    <div>SEC: <span id="sec-ui" class="sector-tag">1/3</span></div>
+    <div>FLR: <span id="flr-ui" class="sector-tag">1F</span></div>
     <div>4D-W: <span id="w-ui" class="w-tag">-1.00</span></div>
-    <div>KEYS: <span id="keys-ui" class="warn">0/3</span></div>
+    <div>D-KEYS: <span id="dkeys-ui" class="warn">1</span></div>
+    <div>M-KEYS: <span id="mkeys-ui" class="warn">0/3</span></div>
+    <div>GEAR: <span id="gear-ui" class="gear-tag">NONE</span></div>
     <div>BAT: <span id="bat-ui" class="good">100%</span></div>
     <div>STAM: <span id="stam-ui" class="good">100%</span></div>
     <div>PULSE: <span id="pulse-ui" class="pulse-ready">READY</span></div>
@@ -351,8 +354,8 @@
   </div>
 
   <div id="wrap">
-    <canvas id="game" width="920" height="540"></canvas>
-    <div id="room-banner">MAIN CORRIDOR // ALPHA-W</div>
+    <canvas id="game" width="960" height="540"></canvas>
+    <div id="room-banner">1F MAIN CORRIDOR // ALPHA-W</div>
     <button id="touch-toggle" type="button">TOUCH UI</button>
     <div id="prompt">[R / CLICK] OPEN DOOR</div>
     <div id="toast">4D PHASE SHIFTED</div>
@@ -376,15 +379,17 @@
     <div id="overlay">
       <h1 id="ov-title">LIGHTS OUT 4D</h1>
       <p id="ov-desc">
-        Explore 3D rooms across a <b>4th dimension (W axis)</b> from <b>-1.00</b> to <b>+1.00</b>.<br>
-        <b>Two Endings:</b> Escape through the exit gate with keys, <i>or</i> fire a <b>PULSE</b> at <b>W ≥ +0.85</b> inside a room to trigger a <b>4D Core Overload</b> ending!<br><br>
-        <b>Mobile:</b> Turn sideways for horizontal play, left stick move, drag right look, <b>W - / W +</b> shift phase.
+        Explore <b>2 Full Floors</b> with <b>8 Locked Rooms per Floor</b> across the <b>4th Dimension (W: -1.00 to +1.00)</b>.<br>
+        Find <b>Door Keys (D-KEYS)</b> in corridor lockers &amp; rooms to unlock doors, and use the <b>Stairwell</b> to go <b>UPSTAIRS (2F)</b> or <b>DOWNSTAIRS (1F)</b>.<br><br>
+        <b>4 Endings:</b><br>
+        • <b>1F Exit Gate:</b> Unlock the north gate with 3 Master Keys &nbsp;|&nbsp; • <b>1F Core Overload:</b> Fire <b>PULSE</b> at <b>W ≥ +0.85</b> inside a room<br>
+        • <b>2F Window Escape:</b> Find the <b>Crowbar</b> &amp; pry open the Upper Window &nbsp;|&nbsp; • <b>2F Helicopter:</b> Find the <b>Helipad Keycard</b> &amp; board the chopper!
       </p>
-      <button id="start-btn" type="button">START SECTOR 1</button>
+      <button id="start-btn" type="button">ENTER FACILITY (1F)</button>
     </div>
   </div>
 
-  <div id="controls">MOVE: WASD &nbsp;|&nbsp; LOOK: Mouse &nbsp;|&nbsp; 4D PHASE: Z / X &nbsp;|&nbsp; OPEN / TAKE: R or Click &nbsp;|&nbsp; SPRINT: Shift &nbsp;|&nbsp; PULSE: E &nbsp;|&nbsp; LIGHT: F</div>
+  <div id="controls">MOVE: WASD &nbsp;|&nbsp; LOOK: Mouse &nbsp;|&nbsp; 4D PHASE: Z / X &nbsp;|&nbsp; OPEN / TAKE / STAIRS: R or Click &nbsp;|&nbsp; SPRINT: Shift &nbsp;|&nbsp; PULSE: E &nbsp;|&nbsp; LIGHT: F</div>
 
   <script>
     const canvas = document.getElementById("game");
@@ -402,9 +407,11 @@
     const roomBannerEl = document.getElementById("room-banner");
     const touchToggleBtn = document.getElementById("touch-toggle");
 
-    const secUi = document.getElementById("sec-ui");
+    const flrUi = document.getElementById("flr-ui");
     const wUi = document.getElementById("w-ui");
-    const keysUi = document.getElementById("keys-ui");
+    const dkeysUi = document.getElementById("dkeys-ui");
+    const mkeysUi = document.getElementById("mkeys-ui");
+    const gearUi = document.getElementById("gear-ui");
     const batUi = document.getElementById("bat-ui");
     const stamUi = document.getElementById("stam-ui");
     const pulseUi = document.getElementById("pulse-ui");
@@ -417,10 +424,10 @@
       clearTimeout(toastTimeout);
       toastTimeout = setTimeout(() => {
         toastEl.style.opacity = "0";
-      }, 1700);
+      }, 1900);
     }
 
-    // --- Fullscreen Mobile Detection, Landscape Lock & Toggle ---
+    // --- Mobile Detection, Landscape Lock & Toggle ---
     const isTouchDevice = ("ontouchstart" in window) || (navigator.maxTouchPoints > 0);
     if (isTouchDevice) {
       document.body.classList.add("touch-mode");
@@ -449,7 +456,7 @@
       }
     });
 
-    // --- Virtual Joystick & Touch Look State ---
+    // --- Virtual Joystick & Touch Look ---
     const joyBase = document.getElementById("joy-base");
     const joyStick = document.getElementById("joy-stick");
     const joyState = { active: false, id: null, x: 0, y: 0 };
@@ -463,7 +470,6 @@
       const ang = Math.atan2(dy, dx);
       const kx = dist > 0 ? Math.cos(ang) * clamped : 0;
       const ky = dist > 0 ? Math.sin(ang) * clamped : 0;
-
       joyStick.style.transform = `translate(${kx}px, ${ky}px)`;
       joyState.x = kx / maxR;
       joyState.y = -ky / maxR;
@@ -616,8 +622,16 @@
 
     function playPhaseTick(wVal) { playTone(260 + (wVal + 1) * 190, "sine", 0.05, 0.06); }
     function playDoorSound(opening = true) {
-      playTone(opening ? 140 : 110, "sawtooth", 0.16, 0.12);
-      setTimeout(() => playTone(opening ? 190 : 85, "triangle", 0.18, 0.1), 70);
+      playTone(opening ? 145 : 105, "sawtooth", 0.16, 0.12);
+      setTimeout(() => playTone(opening ? 195 : 82, "triangle", 0.18, 0.1), 70);
+    }
+    function playLockedSound() {
+      playTone(95, "square", 0.1, 0.16);
+      setTimeout(() => playTone(75, "square", 0.14, 0.16), 90);
+    }
+    function playStairSound(goingUp) {
+      const notes = goingUp ? [260, 330, 440, 520] : [520, 440, 330, 260];
+      notes.forEach((f, idx) => setTimeout(() => playTone(f, "triangle", 0.14, 0.14), idx * 65));
     }
     function playClosetCreak() {
       playTone(230, "sawtooth", 0.14, 0.12);
@@ -631,8 +645,8 @@
       playTone(520, "sine", 0.18, 0.22);
       setTimeout(() => playTone(140, "square", 0.32, 0.2), 70);
     }
-    function playSectorClear() {
-      [330, 440, 554].forEach((f, idx) => setTimeout(() => playTone(f, "triangle", 0.25, 0.16), idx * 90));
+    function playVictoryFanfare() {
+      [330, 440, 554, 659].forEach((f, idx) => setTimeout(() => playTone(f, "triangle", 0.28, 0.17), idx * 90));
     }
     function playCoreOverloadSound() {
       [220, 330, 494, 660, 880].forEach((f, idx) => setTimeout(() => playTone(f, "sawtooth", 0.35, 0.18), idx * 75));
@@ -641,7 +655,7 @@
       [48, 55, 92, 138, 220, 440].forEach(f => playTone(f, "sawtooth", 1.1, 0.28));
     }
 
-    // --- Architectural Wall & Door Textures (512x512) ---
+    // --- High-Detail Architectural Textures (512x512) ---
     const TEX_SIZE = 512;
 
     function createTextureCanvas(drawFn) {
@@ -652,62 +666,91 @@
       return c;
     }
 
+    // Upgraded Corridor Wall Texture: ribbed steel cladding, recessed panel bevels, cyan light strip, caution molding
     const hallWallTex = createTextureCanvas(g => {
       const grad = g.createLinearGradient(0, 0, 0, TEX_SIZE);
-      grad.addColorStop(0.0, "#151922");
-      grad.addColorStop(0.18, "#29303d");
-      grad.addColorStop(0.5, "#363f4f");
-      grad.addColorStop(0.84, "#242a35");
-      grad.addColorStop(1.0, "#11141b");
+      grad.addColorStop(0.0, "#0f131b");
+      grad.addColorStop(0.16, "#232a38");
+      grad.addColorStop(0.5, "#313b4d");
+      grad.addColorStop(0.84, "#1e2531");
+      grad.addColorStop(1.0, "#0c0f16");
       g.fillStyle = grad;
       g.fillRect(0, 0, TEX_SIZE, TEX_SIZE);
 
-      for (let i = 0; i < 1600; i++) {
+      // Subtle brushed metal micro-grain
+      for (let i = 0; i < 2400; i++) {
         const gx = (i * 73) % TEX_SIZE;
         const gy = (i * 137) % TEX_SIZE;
-        g.fillStyle = i % 2 === 0 ? "rgba(255,255,255,0.025)" : "rgba(0,0,0,0.05)";
-        g.fillRect(gx, gy, 2, 2);
+        g.fillStyle = i % 2 === 0 ? "rgba(255,255,255,0.03)" : "rgba(0,0,0,0.06)";
+        g.fillRect(gx, gy, 3, 1);
       }
 
-      g.fillStyle = "rgba(8, 10, 14, 0.7)";
-      g.fillRect(0, 56, TEX_SIZE, 3);
-      g.fillRect(0, TEX_SIZE - 62, TEX_SIZE, 3);
-      g.fillRect(254, 56, 4, TEX_SIZE - 118);
+      // Recessed architectural wall panels
+      g.strokeStyle = "rgba(8, 10, 15, 0.85)";
+      g.lineWidth = 4;
+      g.strokeRect(20, 48, 218, TEX_SIZE - 128);
+      g.strokeRect(274, 48, 218, TEX_SIZE - 128);
+      g.strokeStyle = "rgba(148, 163, 184, 0.14)";
+      g.lineWidth = 2;
+      g.strokeRect(24, 52, 210, TEX_SIZE - 136);
+      g.strokeRect(278, 52, 210, TEX_SIZE - 136);
 
-      const trim = g.createLinearGradient(0, 96, 0, 118);
-      trim.addColorStop(0, "#0f1218");
-      trim.addColorStop(0.45, "#64748b");
-      trim.addColorStop(1, "#1e293b");
-      g.fillStyle = trim;
-      g.fillRect(18, 96, TEX_SIZE - 36, 18);
+      // Metallic rivets along panel corners
+      g.fillStyle = "#64748b";
+      [[32, 60], [226, 60], [32, TEX_SIZE - 90], [226, TEX_SIZE - 90],
+       [286, 60], [480, 60], [286, TEX_SIZE - 90], [480, TEX_SIZE - 90]].forEach(([rx, ry]) => {
+        g.beginPath();
+        g.arc(rx, ry, 3, 0, Math.PI * 2);
+        g.fill();
+      });
 
-      g.fillStyle = "#b45309";
-      g.fillRect(28, TEX_SIZE - 84, TEX_SIZE - 56, 8);
-      g.fillStyle = "#0f172a";
-      for (let sx = 28; sx < TEX_SIZE - 40; sx += 32) {
-        g.fillRect(sx, TEX_SIZE - 84, 14, 8);
+      // Glowing 4D cyan guide strip
+      const neonGrad = g.createLinearGradient(0, 92, 0, 114);
+      neonGrad.addColorStop(0, "#0f172a");
+      neonGrad.addColorStop(0.5, "#2dd4bf");
+      neonGrad.addColorStop(1, "#0f172a");
+      g.fillStyle = neonGrad;
+      g.fillRect(14, 96, TEX_SIZE - 28, 10);
+
+      // Industrial hazard baseboard stripe
+      g.fillStyle = "#d97706";
+      g.fillRect(18, TEX_SIZE - 78, TEX_SIZE - 36, 12);
+      g.fillStyle = "#090d14";
+      for (let sx = 18; sx < TEX_SIZE - 30; sx += 30) {
+        g.fillRect(sx, TEX_SIZE - 78, 14, 12);
       }
 
-      g.fillStyle = "#0e1117";
-      g.fillRect(0, TEX_SIZE - 58, TEX_SIZE, 58);
+      g.fillStyle = "#0a0d13";
+      g.fillRect(0, TEX_SIZE - 56, TEX_SIZE, 56);
     });
 
+    // Upgraded Room Interior Wall Texture: crown molding, wallpaper stripe, framed artwork, carved oak wainscoting
     const roomWallTex = createTextureCanvas(g => {
       const upper = g.createLinearGradient(0, 0, 0, 315);
-      upper.addColorStop(0, "#24211e");
-      upper.addColorStop(0.5, "#443f39");
+      upper.addColorStop(0, "#231f1c");
+      upper.addColorStop(0.5, "#47413b");
       upper.addColorStop(1, "#332e29");
       g.fillStyle = upper;
       g.fillRect(0, 0, TEX_SIZE, 315);
 
-      g.fillStyle = "#1f1a16";
-      g.fillRect(0, 0, TEX_SIZE, 24);
-      g.fillStyle = "rgba(255,255,255,0.08)";
-      g.fillRect(0, 24, TEX_SIZE, 3);
+      // Subtle vertical wallpaper stripes
+      g.fillStyle = "rgba(255, 255, 255, 0.025)";
+      for (let wx = 0; wx < TEX_SIZE; wx += 32) {
+        g.fillRect(wx, 24, 12, 288);
+      }
 
+      // Crown molding
+      g.fillStyle = "#1c1713";
+      g.fillRect(0, 0, TEX_SIZE, 26);
+      g.fillStyle = "rgba(255,255,255,0.1)";
+      g.fillRect(0, 26, TEX_SIZE, 3);
+
+      // Framed painting with depth shadow
+      g.fillStyle = "rgba(0,0,0,0.45)";
+      g.fillRect(166, 94, 192, 132);
       g.fillStyle = "#1c1510";
       g.fillRect(160, 88, 192, 132);
-      g.strokeStyle = "#854d0e";
+      g.strokeStyle = "#b45309";
       g.lineWidth = 4;
       g.strokeRect(164, 92, 184, 124);
       const artGrad = g.createLinearGradient(168, 96, 344, 212);
@@ -715,38 +758,41 @@
       artGrad.addColorStop(1, "#0f172a");
       g.fillStyle = artGrad;
       g.fillRect(168, 96, 176, 116);
-      g.fillStyle = "rgba(45, 212, 191, 0.22)";
+      g.fillStyle = "rgba(45, 212, 191, 0.28)";
       g.beginPath();
       g.arc(256, 154, 34, 0, Math.PI * 2);
       g.fill();
 
+      // Chair rail
       g.fillStyle = "#1c1714";
       g.fillRect(0, 312, TEX_SIZE, 18);
-      g.fillStyle = "rgba(255,255,255,0.12)";
+      g.fillStyle = "rgba(255,255,255,0.14)";
       g.fillRect(0, 312, TEX_SIZE, 2);
 
+      // Carved wood wainscoting
       const wood = g.createLinearGradient(0, 330, 0, TEX_SIZE);
-      wood.addColorStop(0, "#452e1e");
-      wood.addColorStop(1, "#21150d");
+      wood.addColorStop(0, "#4d3321");
+      wood.addColorStop(1, "#24160d");
       g.fillStyle = wood;
       g.fillRect(0, 330, TEX_SIZE, TEX_SIZE - 330);
 
-      g.fillStyle = "rgba(0,0,0,0.4)";
+      g.fillStyle = "rgba(0,0,0,0.42)";
       for (let x = 64; x < TEX_SIZE; x += 64) {
         g.fillRect(x, 332, 3, TEX_SIZE - 332);
       }
-      g.strokeStyle = "rgba(255,255,255,0.07)";
+      g.strokeStyle = "rgba(255,255,255,0.09)";
       g.lineWidth = 2;
       g.strokeRect(22, 348, TEX_SIZE - 44, TEX_SIZE - 370);
     });
 
-    const doorTex = createTextureCanvas(g => {
+    // Unlocked Wood/Glass Room Door Texture
+    const doorUnlockedTex = createTextureCanvas(g => {
       g.fillStyle = "#16100c";
       g.fillRect(0, 0, TEX_SIZE, TEX_SIZE);
 
       const wood = g.createLinearGradient(28, 0, TEX_SIZE - 28, 0);
       wood.addColorStop(0, "#2e2018");
-      wood.addColorStop(0.5, "#463125");
+      wood.addColorStop(0.5, "#4c3629");
       wood.addColorStop(1, "#2a1d15");
       g.fillStyle = wood;
       g.fillRect(26, 20, TEX_SIZE - 52, TEX_SIZE - 20);
@@ -762,12 +808,30 @@
       g.fillStyle = glass;
       g.fillRect(92, 74, TEX_SIZE - 184, 115);
 
+      // Green unlocked indicator & brass handle
+      g.fillStyle = "#22c55e";
+      g.fillRect(TEX_SIZE - 102, 216, 34, 14);
       g.fillStyle = "#eab308";
       g.fillRect(TEX_SIZE - 102, 244, 34, 24);
       g.fillStyle = "#fef08a";
       g.fillRect(TEX_SIZE - 98, 252, 28, 8);
     });
 
+    // Locked Room Door Texture (Reinforced Deadbolt + Red Keyhole Glow)
+    const doorLockedTex = createTextureCanvas(g => {
+      g.drawImage(doorUnlockedTex, 0, 0);
+      // Heavy steel security bar + red lock plate
+      g.fillStyle = "#334155";
+      g.fillRect(36, 226, TEX_SIZE - 72, 22);
+      g.fillStyle = "#ef4444";
+      g.fillRect(TEX_SIZE - 106, 212, 42, 20);
+      g.fillStyle = "#fef08a";
+      g.beginPath();
+      g.arc(TEX_SIZE - 85, 222, 4, 0, Math.PI * 2);
+      g.fill();
+    });
+
+    // Exit Gate Textures (1F)
     const exitLockedTex = createTextureCanvas(g => {
       g.fillStyle = "#18181b";
       g.fillRect(0, 0, TEX_SIZE, TEX_SIZE);
@@ -790,10 +854,80 @@
       g.fillRect(116, 102, TEX_SIZE - 232, 46);
     });
 
-    const dustMotes = Array.from({ length: 34 }, () => ({
-      x: Math.random() * 920,
+    // Stairwell Portal Texture (Upstairs / Downstairs)
+    const stairTex = createTextureCanvas(g => {
+      g.fillStyle = "#0f172a";
+      g.fillRect(0, 0, TEX_SIZE, TEX_SIZE);
+      g.strokeStyle = "#38bdf8";
+      g.lineWidth = 8;
+      g.strokeRect(22, 22, TEX_SIZE - 44, TEX_SIZE - 22);
+
+      // Perspective staircase steps drawn into wall
+      for (let s = 0; s < 8; s++) {
+        const y = 140 + s * 44;
+        const inset = 48 + (7 - s) * 18;
+        g.fillStyle = s % 2 === 0 ? "#1e293b" : "#334155";
+        g.fillRect(inset, y, TEX_SIZE - inset * 2, 42);
+        g.fillStyle = "#38bdf8";
+        g.fillRect(inset, y, TEX_SIZE - inset * 2, 4);
+      }
+
+      // Glowing directional sign
+      g.fillStyle = "#0284c7";
+      g.fillRect(116, 52, TEX_SIZE - 232, 62);
+      g.fillStyle = "#e0f2fe";
+      g.beginPath();
+      g.moveTo(256, 62);
+      g.lineTo(296, 102);
+      g.lineTo(216, 102);
+      g.closePath();
+      g.fill();
+    });
+
+    // Floor 2 Reinforced Escape Window Texture
+    const windowEscapeTex = createTextureCanvas(g => {
+      g.drawImage(roomWallTex, 0, 0);
+      // Large panoramic glass window frame
+      g.fillStyle = "#0f172a";
+      g.fillRect(70, 56, TEX_SIZE - 140, 240);
+      const sky = g.createLinearGradient(0, 64, 0, 290);
+      sky.addColorStop(0, "#020617");
+      sky.addColorStop(0.6, "#1e3a8a");
+      sky.addColorStop(1, "#38bdf8");
+      g.fillStyle = sky;
+      g.fillRect(82, 68, TEX_SIZE - 164, 216);
+
+      // Moon & stars visible outside window
+      g.fillStyle = "#fef08a";
+      g.beginPath();
+      g.arc(165, 120, 22, 0, Math.PI * 2);
+      g.fill();
+
+      // Window mullions & security bars
+      g.fillStyle = "#334155";
+      g.fillRect(250, 68, 12, 216);
+      g.fillRect(82, 170, TEX_SIZE - 164, 12);
+    });
+
+    // Floor 2 Roof Helipad Door Texture
+    const helipadDoorTex = createTextureCanvas(g => {
+      g.fillStyle = "#18181b";
+      g.fillRect(0, 0, TEX_SIZE, TEX_SIZE);
+      g.fillStyle = "#27272a";
+      g.fillRect(24, 24, TEX_SIZE - 48, TEX_SIZE - 24);
+      // Helipad H emblem
+      g.fillStyle = "#eab308";
+      g.fillRect(120, 74, TEX_SIZE - 240, 120);
+      g.fillStyle = "#09090b";
+      g.fillRect(190, 94, 28, 80);
+      g.fillRect(294, 94, 28, 80);
+      g.fillRect(190, 124, 132, 22);
+    });
+
+    const dustMotes = Array.from({ length: 42 }, () => ({
+      x: Math.random() * 960,
       y: Math.random() * 540,
-      r: 0.8 + Math.random() * 1.8,
+      r: 0.8 + Math.random() * 1.9,
       vx: (Math.random() - 0.5) * 14,
       vy: -4 - Math.random() * 10,
       phase: Math.random() * Math.PI * 2
@@ -809,190 +943,210 @@
       return 0.0;
     }
 
-    const SECTORS = [
+    // --- 2 Full Floors, Each with 8 Furnished Rooms Lining the Main Corridor ---
+    // Map cell codes:
+    // 0 = Corridor Floor, 1 = Outer/Corridor Wall, 2 = 1F Exit Gate, 3 = Room Door,
+    // 4 = Room Partition Wall, 5 = Room Interior Floor, 6 = Stairwell (Up/Down),
+    // 7 = 2F Escape Window, 8 = 2F Roof Helipad Door
+    const FLOOR_CONFIGS = [
       {
-        name: "SECTOR 1 // RESIDENTIAL WING",
-        keysNeeded: 3,
-        playerStart: { x: 11.0, y: 13.5, angle: -Math.PI / 2, w: -1.0 },
-        monsterStart: { x: 11.0, y: 2.5, w: -0.8 },
-        chaseSpeed: 3.15,
-        patrolSpeed: 1.4,
+        id: 0,
+        shortLabel: "1F",
+        name: "FLOOR 1 // GROUND WING (8 ROOMS)",
+        stairLabel: "TAKE STAIRS UP TO FLOOR 2",
         rooms: [
-          { name: "KITCHEN", type: "kitchen", x1: 1, y1: 1, x2: 6, y2: 5 },
-          { name: "BATHROOM", type: "bathroom", x1: 15, y1: 1, x2: 20, y2: 5 },
-          { name: "BEDROOM", type: "bedroom", x1: 1, y1: 9, x2: 6, y2: 13 },
-          { name: "LAUNDRY ROOM", type: "laundry", x1: 15, y1: 9, x2: 20, y2: 13 }
+          // Left Wing (4 Rooms)
+          { name: "1F KITCHEN", type: "kitchen", x1: 1, y1: 1, x2: 6, y2: 4 },
+          { name: "1F STUDY", type: "bedroom", x1: 1, y1: 6, x2: 6, y2: 9 },
+          { name: "1F DINING ROOM", type: "kitchen", x1: 1, y1: 11, x2: 6, y2: 14 },
+          { name: "1F BEDROOM", type: "bedroom", x1: 1, y1: 16, x2: 6, y2: 19 },
+          // Right Wing (4 Rooms)
+          { name: "1F BATHROOM", type: "bathroom", x1: 15, y1: 1, x2: 20, y2: 4 },
+          { name: "1F LAUNDRY", type: "laundry", x1: 15, y1: 6, x2: 20, y2: 9 },
+          { name: "1F STORAGE", type: "laundry", x1: 15, y1: 11, x2: 20, y2: 14 },
+          { name: "1F GUEST SUITE", type: "bedroom", x1: 15, y1: 16, x2: 20, y2: 19 }
+        ],
+        // Which room doors start locked (require 1 D-KEY each to unlock)
+        lockedDoors: [
+          "6,7", "6,12", "6,17",
+          "15,2", "15,7", "15,12", "15,17"
+          // Note: Left Room 1 door (6,2) is UNLOCKED at start so player can begin exploring!
         ],
         closets: [
-          { x: 2.2, y: 1.6, w: -1.0, loot: "key", opened: false, taken: false },
-          { x: 4.8, y: 1.6, w: -0.9, loot: "empty", opened: false, taken: false },
-          { x: 16.5, y: 1.6, w: 0.9, loot: "battery", opened: false, taken: false },
-          { x: 19.2, y: 3.2, w: 1.0, loot: "key", opened: false, taken: false },
-          { x: 2.2, y: 12.2, w: -0.8, loot: "empty", opened: false, taken: false },
-          { x: 4.8, y: 12.2, w: 0.8, loot: "battery", opened: false, taken: false },
-          { x: 16.5, y: 12.2, w: 1.0, loot: "empty", opened: false, taken: false },
-          { x: 19.2, y: 10.5, w: -1.0, loot: "key", opened: false, taken: false }
+          // Corridor Lockers (give early Door Keys so player can unlock rooms!)
+          { x: 8.5, y: 4.5, w: -1.0, loot: "doorKey", opened: false, taken: false },
+          { x: 13.5, y: 9.5, w: -1.0, loot: "doorKey", opened: false, taken: false },
+          { x: 8.5, y: 14.5, w: 0.9, loot: "doorKey", opened: false, taken: false },
+          { x: 13.5, y: 17.5, w: -0.9, loot: "battery", opened: false, taken: false },
+          // Room 1 (Kitchen - unlocked start room)
+          { x: 2.2, y: 1.6, w: -1.0, loot: "masterKey", opened: false, taken: false },
+          { x: 4.8, y: 1.6, w: -0.9, loot: "doorKey", opened: false, taken: false },
+          // Room 2 (Study)
+          { x: 2.2, y: 6.6, w: -1.0, loot: "doorKey", opened: false, taken: false },
+          { x: 4.8, y: 8.4, w: -0.8, loot: "empty", opened: false, taken: false },
+          // Room 3 (Dining)
+          { x: 2.2, y: 11.6, w: 0.9, loot: "masterKey", opened: false, taken: false },
+          { x: 4.8, y: 13.4, w: 1.0, loot: "battery", opened: false, taken: false },
+          // Room 4 (Bedroom)
+          { x: 2.2, y: 16.6, w: -0.9, loot: "doorKey", opened: false, taken: false },
+          { x: 4.8, y: 18.4, w: -1.0, loot: "empty", opened: false, taken: false },
+          // Room 5 (Bathroom)
+          { x: 19.2, y: 1.6, w: 1.0, loot: "doorKey", opened: false, taken: false },
+          { x: 16.5, y: 3.8, w: 0.9, loot: "battery", opened: false, taken: false },
+          // Room 6 (Laundry)
+          { x: 19.2, y: 6.6, w: -1.0, loot: "masterKey", opened: false, taken: false },
+          { x: 16.5, y: 8.4, w: -0.9, loot: "empty", opened: false, taken: false },
+          // Room 7 (Storage)
+          { x: 19.2, y: 11.6, w: 1.0, loot: "doorKey", opened: false, taken: false },
+          { x: 16.5, y: 13.4, w: 0.85, loot: "empty", opened: false, taken: false },
+          // Room 8 (Guest Suite)
+          { x: 19.2, y: 16.6, w: -0.85, loot: "doorKey", opened: false, taken: false },
+          { x: 16.5, y: 18.4, w: 1.0, loot: "battery", opened: false, taken: false }
         ],
         props: [
-          { x: 3.8, y: 3.3, w: -1.0, kind: "island" },
-          { x: 2.0, y: 3.8, w: -1.0, kind: "stove" },
-          { x: 5.5, y: 2.0, w: -1.0, kind: "fridge" },
-          { x: 3.5, y: 1.4, w: -1.0, kind: "upperCabinet" },
-          { x: 17.8, y: 2.0, w: 1.0, kind: "sink" },
-          { x: 18.8, y: 4.2, w: 1.0, kind: "tub" },
-          { x: 16.0, y: 4.2, w: 1.0, kind: "towelBar" },
-          { x: 3.5, y: 10.5, w: -0.9, kind: "bed" },
-          { x: 5.2, y: 9.8, w: -0.9, kind: "nightstand" },
-          { x: 2.0, y: 9.8, w: -0.9, kind: "dresser" },
-          { x: 17.5, y: 10.2, w: 0.9, kind: "washer" },
-          { x: 18.8, y: 10.2, w: 0.9, kind: "dryer" },
-          { x: 16.4, y: 9.8, w: 0.9, kind: "rack" },
-          { x: 18.2, y: 12.4, w: 0.9, kind: "detergentShelf" }
+          { x: 3.6, y: 2.8, w: -1.0, kind: "island" },
+          { x: 2.0, y: 3.6, w: -1.0, kind: "stove" },
+          { x: 5.4, y: 2.0, w: -1.0, kind: "fridge" },
+          { x: 3.5, y: 7.5, w: -1.0, kind: "dresser" },
+          { x: 5.2, y: 6.8, w: -1.0, kind: "nightstand" },
+          { x: 3.6, y: 12.6, w: 0.9, kind: "island" },
+          { x: 2.0, y: 13.4, w: 0.9, kind: "upperCabinet" },
+          { x: 3.6, y: 17.6, w: -0.9, kind: "bed" },
+          { x: 5.2, y: 16.8, w: -0.9, kind: "nightstand" },
+          { x: 17.6, y: 2.0, w: 1.0, kind: "sink" },
+          { x: 18.8, y: 3.8, w: 1.0, kind: "tub" },
+          { x: 17.5, y: 7.2, w: -1.0, kind: "washer" },
+          { x: 18.8, y: 7.2, w: -1.0, kind: "dryer" },
+          { x: 17.6, y: 12.5, w: 1.0, kind: "rack" },
+          { x: 18.6, y: 13.6, w: 1.0, kind: "detergentShelf" },
+          { x: 17.6, y: 17.6, w: -0.85, kind: "bed" },
+          { x: 16.2, y: 16.8, w: -0.85, kind: "dresser" }
         ],
         looseItems: [
-          { x: 11.0, y: 7.5, w: 0.0, type: "battery", taken: false }
+          { x: 11.0, y: 10.0, w: 0.0, type: "battery", taken: false }
         ],
         map: [
           [1,1,1,1,1,1,1,1,1,1,1,2,1,1,1,1,1,1,1,1,1,1],
           [1,4,4,4,4,4,4,1,0,0,0,0,0,0,1,4,4,4,4,4,4,1],
-          [1,4,5,5,5,5,4,1,0,0,0,0,0,0,1,4,5,5,5,5,4,1],
-          [1,4,5,5,5,5,3,0,0,0,0,0,0,0,0,3,5,5,5,5,4,1],
-          [1,4,5,5,5,5,4,1,0,0,0,0,0,0,1,4,5,5,5,5,4,1],
-          [1,4,4,4,4,4,4,1,0,0,1,1,0,0,1,4,4,4,4,4,4,1],
-          [1,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,1],
-          [1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],
-          [1,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,1],
-          [1,4,4,4,4,4,4,1,0,0,1,1,0,0,1,4,4,4,4,4,4,1],
-          [1,4,5,5,5,5,4,1,0,0,0,0,0,0,1,4,5,5,5,5,4,1],
           [1,4,5,5,5,5,3,0,0,0,0,0,0,0,0,3,5,5,5,5,4,1],
           [1,4,5,5,5,5,4,1,0,0,0,0,0,0,1,4,5,5,5,5,4,1],
           [1,4,4,4,4,4,4,1,0,0,0,0,0,0,1,4,4,4,4,4,4,1],
-          [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+          [1,1,1,1,1,1,1,1,0,0,0,0,0,0,1,1,1,1,1,1,1,1],
+          [1,4,4,4,4,4,4,1,0,0,0,0,0,0,1,4,4,4,4,4,4,1],
+          [1,4,5,5,5,5,3,0,0,0,0,0,0,0,0,3,5,5,5,5,4,1],
+          [1,4,5,5,5,5,4,1,0,0,0,0,0,0,1,4,5,5,5,5,4,1],
+          [1,4,4,4,4,4,4,1,0,0,0,0,0,0,1,4,4,4,4,4,4,1],
+          [1,1,1,1,1,1,1,1,0,0,0,0,0,0,1,1,1,1,1,1,1,1],
+          [1,4,4,4,4,4,4,1,0,0,0,0,0,0,1,4,4,4,4,4,4,1],
+          [1,4,5,5,5,5,3,0,0,0,0,0,0,0,0,3,5,5,5,5,4,1],
+          [1,4,5,5,5,5,4,1,0,0,0,0,0,0,1,4,5,5,5,5,4,1],
+          [1,4,4,4,4,4,4,1,0,0,0,0,0,0,1,4,4,4,4,4,4,1],
+          [1,1,1,1,1,1,1,1,0,0,0,0,0,0,1,1,1,1,1,1,1,1],
+          [1,4,4,4,4,4,4,1,0,0,0,0,0,0,1,4,4,4,4,4,4,1],
+          [1,4,5,5,5,5,3,0,0,0,0,0,0,0,0,3,5,5,5,5,4,1],
+          [1,4,5,5,5,5,4,1,0,0,0,0,0,0,1,4,5,5,5,5,4,1],
+          [1,4,4,4,4,4,4,1,0,0,0,0,0,0,1,4,4,4,4,4,4,1],
+          [1,1,1,1,1,1,1,1,1,1,1,6,1,1,1,1,1,1,1,1,1,1]
         ]
       },
       {
-        name: "SECTOR 2 // GUEST SUITES",
-        keysNeeded: 4,
-        playerStart: { x: 11.0, y: 13.5, angle: -Math.PI / 2, w: -1.0 },
-        monsterStart: { x: 11.0, y: 2.0, w: 0.9 },
-        chaseSpeed: 3.4,
-        patrolSpeed: 1.55,
+        id: 1,
+        shortLabel: "2F",
+        name: "FLOOR 2 // UPPER GALLERY & ROOF ACCESS (8 ROOMS)",
+        stairLabel: "TAKE STAIRS DOWN TO FLOOR 1",
         rooms: [
-          { name: "MASTER BEDROOM", type: "bedroom", x1: 1, y1: 1, x2: 6, y2: 5 },
-          { name: "PANTRY KITCHEN", type: "kitchen", x1: 15, y1: 1, x2: 20, y2: 5 },
-          { name: "ENSUITE BATHROOM", type: "bathroom", x1: 1, y1: 9, x2: 6, y2: 13 },
-          { name: "LAUNDRY UTILITY", type: "laundry", x1: 15, y1: 9, x2: 20, y2: 13 }
+          // Left Wing (4 Rooms) - Room 1 has the Escape Window (cell 7 on west wall!)
+          { name: "2F OBSERVATION LOUNGE", type: "bedroom", x1: 1, y1: 1, x2: 6, y2: 4 },
+          { name: "2F TOOL WORKSHOP", type: "laundry", x1: 1, y1: 6, x2: 6, y2: 9 },
+          { name: "2F PENTHOUSE KITCHEN", type: "kitchen", x1: 1, y1: 11, x2: 6, y2: 14 },
+          { name: "2F MASTER SUITE", type: "bedroom", x1: 1, y1: 16, x2: 6, y2: 19 },
+          // Right Wing (4 Rooms)
+          { name: "2F HELIPAD CONTROL", type: "laundry", x1: 15, y1: 1, x2: 20, y2: 4 },
+          { name: "2F SPA BATHROOM", type: "bathroom", x1: 15, y1: 6, x2: 20, y2: 9 },
+          { name: "2F ARCHIVE ROOM", type: "bedroom", x1: 15, y1: 11, x2: 20, y2: 14 },
+          { name: "2F SECURITY OFFICE", type: "laundry", x1: 15, y1: 16, x2: 20, y2: 19 }
+        ],
+        lockedDoors: [
+          "6,2", "6,7", "6,12", "6,17",
+          "15,2", "15,7", "15,12"
+          // Note: 2F Security Office (15,17) starts UNLOCKED when coming upstairs!
         ],
         closets: [
-          { x: 2.2, y: 1.6, w: -1.0, loot: "key", opened: false, taken: false },
-          { x: 4.8, y: 1.6, w: 0.9, loot: "battery", opened: false, taken: false },
-          { x: 16.5, y: 1.6, w: 1.0, loot: "empty", opened: false, taken: false },
-          { x: 19.2, y: 3.2, w: 0.85, loot: "key", opened: false, taken: false },
-          { x: 2.2, y: 12.2, w: -0.9, loot: "key", opened: false, taken: false },
-          { x: 4.8, y: 12.2, w: -1.0, loot: "empty", opened: false, taken: false },
-          { x: 16.5, y: 12.2, w: 1.0, loot: "key", opened: false, taken: false },
-          { x: 19.2, y: 10.5, w: -0.8, loot: "battery", opened: false, taken: false }
+          // 2F Corridor Lockers
+          { x: 8.5, y: 5.5, w: -1.0, loot: "doorKey", opened: false, taken: false },
+          { x: 13.5, y: 10.5, w: 1.0, loot: "doorKey", opened: false, taken: false },
+          { x: 8.5, y: 15.5, w: -0.9, loot: "battery", opened: false, taken: false },
+          // 2F Room 1 (Observation Lounge - has Escape Window!)
+          { x: 2.2, y: 1.6, w: -1.0, loot: "battery", opened: false, taken: false },
+          { x: 4.8, y: 3.6, w: 0.9, loot: "empty", opened: false, taken: false },
+          // 2F Room 2 (Tool Workshop - holds the CROWBAR for Window Escape!)
+          { x: 2.2, y: 7.5, w: -1.0, loot: "crowbar", opened: false, taken: false },
+          { x: 4.8, y: 8.4, w: -0.9, loot: "doorKey", opened: false, taken: false },
+          // 2F Room 3 (Penthouse Kitchen)
+          { x: 2.2, y: 11.6, w: 1.0, loot: "doorKey", opened: false, taken: false },
+          { x: 4.8, y: 13.4, w: 0.9, loot: "empty", opened: false, taken: false },
+          // 2F Room 4 (Master Suite)
+          { x: 2.2, y: 16.6, w: -0.9, loot: "doorKey", opened: false, taken: false },
+          // 2F Room 5 (Helipad Control - holds HELIPAD KEYCARD for Helicopter Escape!)
+          { x: 19.2, y: 2.5, w: 1.0, loot: "helipadCard", opened: false, taken: false },
+          { x: 16.5, y: 3.8, w: 0.9, loot: "battery", opened: false, taken: false },
+          // 2F Room 6 (Spa Bathroom)
+          { x: 19.2, y: 6.6, w: -1.0, loot: "doorKey", opened: false, taken: false },
+          { x: 16.5, y: 8.4, w: -0.9, loot: "empty", opened: false, taken: false },
+          // 2F Room 7 (Archive Room)
+          { x: 19.2, y: 11.6, w: 1.0, loot: "doorKey", opened: false, taken: false },
+          // 2F Room 8 (Security Office - unlocked on 2F arrival)
+          { x: 19.2, y: 17.5, w: -1.0, loot: "doorKey", opened: false, taken: false },
+          { x: 16.5, y: 18.4, w: -0.9, loot: "battery", opened: false, taken: false }
         ],
         props: [
-          { x: 3.6, y: 3.2, w: -1.0, kind: "bed" },
-          { x: 5.3, y: 2.4, w: -1.0, kind: "nightstand" },
-          { x: 2.0, y: 4.2, w: -1.0, kind: "dresser" },
-          { x: 17.8, y: 3.3, w: 1.0, kind: "island" },
-          { x: 19.0, y: 2.0, w: 1.0, kind: "fridge" },
-          { x: 16.2, y: 3.8, w: 1.0, kind: "stove" },
-          { x: 3.5, y: 10.5, w: -0.9, kind: "tub" },
-          { x: 2.0, y: 9.8, w: -0.9, kind: "sink" },
-          { x: 5.2, y: 11.8, w: -0.9, kind: "towelBar" },
-          { x: 17.6, y: 10.2, w: 0.9, kind: "washer" },
-          { x: 18.8, y: 10.2, w: 0.9, kind: "dryer" },
-          { x: 16.4, y: 12.2, w: 0.9, kind: "detergentShelf" }
+          { x: 3.6, y: 3.2, w: -1.0, kind: "dresser" },
+          { x: 5.2, y: 1.8, w: -1.0, kind: "nightstand" },
+          { x: 3.6, y: 7.2, w: -1.0, kind: "rack" },
+          { x: 5.0, y: 6.8, w: -1.0, kind: "detergentShelf" },
+          { x: 3.6, y: 12.6, w: 1.0, kind: "island" },
+          { x: 2.0, y: 13.4, w: 1.0, kind: "stove" },
+          { x: 3.6, y: 17.6, w: -0.9, kind: "bed" },
+          { x: 17.6, y: 2.2, w: 1.0, kind: "detergentShelf" },
+          { x: 16.4, y: 1.8, w: 1.0, kind: "rack" },
+          { x: 17.6, y: 7.2, w: -1.0, kind: "tub" },
+          { x: 18.8, y: 8.2, w: -1.0, kind: "sink" },
+          { x: 17.6, y: 12.6, w: 1.0, kind: "dresser" },
+          { x: 17.6, y: 17.2, w: -1.0, kind: "washer" }
         ],
         looseItems: [
-          { x: 3.5, y: 7.0, w: 0.0, type: "battery", taken: false },
-          { x: 18.5, y: 7.0, w: 1.0, type: "battery", taken: false }
+          { x: 11.0, y: 6.0, w: 0.0, type: "battery", taken: false },
+          { x: 11.0, y: 14.0, w: 1.0, type: "battery", taken: false }
         ],
         map: [
-          [1,1,1,1,1,1,1,1,1,1,1,2,1,1,1,1,1,1,1,1,1,1],
+          [1,1,1,1,1,1,1,1,1,1,1,8,1,1,1,1,1,1,1,1,1,1],
           [1,4,4,4,4,4,4,1,0,0,0,0,0,0,1,4,4,4,4,4,4,1],
+          [7,4,5,5,5,5,3,0,0,0,0,0,0,0,0,3,5,5,5,5,4,1],
           [1,4,5,5,5,5,4,1,0,0,0,0,0,0,1,4,5,5,5,5,4,1],
-          [1,4,5,5,5,5,3,0,0,0,0,0,0,0,0,3,5,5,5,5,4,1],
-          [1,4,5,5,5,5,4,1,0,0,0,0,0,0,1,4,5,5,5,5,4,1],
-          [1,4,4,3,4,4,4,1,0,0,1,1,0,0,1,4,4,4,3,4,4,1],
-          [1,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,1],
-          [1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],
-          [1,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,1],
-          [1,4,4,3,4,4,4,1,0,0,1,1,0,0,1,4,4,4,3,4,4,1],
-          [1,4,5,5,5,5,4,1,0,0,0,0,0,0,1,4,5,5,5,5,4,1],
+          [1,4,4,4,4,4,4,1,0,0,0,0,0,0,1,4,4,4,4,4,4,1],
+          [1,1,1,1,1,1,1,1,0,0,0,0,0,0,1,1,1,1,1,1,1,1],
+          [1,4,4,4,4,4,4,1,0,0,0,0,0,0,1,4,4,4,4,4,4,1],
           [1,4,5,5,5,5,3,0,0,0,0,0,0,0,0,3,5,5,5,5,4,1],
           [1,4,5,5,5,5,4,1,0,0,0,0,0,0,1,4,5,5,5,5,4,1],
           [1,4,4,4,4,4,4,1,0,0,0,0,0,0,1,4,4,4,4,4,4,1],
-          [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
-        ]
-      },
-      {
-        name: "SECTOR 3 // PENTHOUSE QUARTERS",
-        keysNeeded: 5,
-        playerStart: { x: 11.0, y: 13.5, angle: -Math.PI / 2, w: -1.0 },
-        monsterStart: { x: 11.0, y: 2.0, w: 1.0 },
-        chaseSpeed: 3.6,
-        patrolSpeed: 1.7,
-        rooms: [
-          { name: "CHEF KITCHEN", type: "kitchen", x1: 1, y1: 1, x2: 6, y2: 5 },
-          { name: "SPA BATHROOM", type: "bathroom", x1: 15, y1: 1, x2: 20, y2: 5 },
-          { name: "PENTHOUSE BEDROOM", type: "bedroom", x1: 1, y1: 9, x2: 6, y2: 13 },
-          { name: "LAUNDRY & LINEN", type: "laundry", x1: 15, y1: 9, x2: 20, y2: 13 }
-        ],
-        closets: [
-          { x: 2.2, y: 1.6, w: -1.0, loot: "key", opened: false, taken: false },
-          { x: 4.8, y: 1.6, w: 1.0, loot: "key", opened: false, taken: false },
-          { x: 16.5, y: 1.6, w: 0.9, loot: "battery", opened: false, taken: false },
-          { x: 19.2, y: 3.2, w: 1.0, loot: "key", opened: false, taken: false },
-          { x: 2.2, y: 12.2, w: -0.9, loot: "key", opened: false, taken: false },
-          { x: 4.8, y: 12.2, w: -1.0, loot: "battery", opened: false, taken: false },
-          { x: 16.5, y: 12.2, w: 1.0, loot: "empty", opened: false, taken: false },
-          { x: 19.2, y: 10.5, w: -1.0, loot: "key", opened: false, taken: false }
-        ],
-        props: [
-          { x: 3.6, y: 3.3, w: -1.0, kind: "island" },
-          { x: 2.0, y: 3.8, w: -1.0, kind: "stove" },
-          { x: 5.5, y: 2.0, w: -1.0, kind: "fridge" },
-          { x: 3.5, y: 1.4, w: -1.0, kind: "upperCabinet" },
-          { x: 17.8, y: 2.0, w: 1.0, kind: "sink" },
-          { x: 18.8, y: 4.2, w: 1.0, kind: "tub" },
-          { x: 16.0, y: 4.2, w: 1.0, kind: "towelBar" },
-          { x: 3.6, y: 10.5, w: -0.9, kind: "bed" },
-          { x: 5.2, y: 9.8, w: -0.9, kind: "nightstand" },
-          { x: 2.0, y: 12.0, w: -0.9, kind: "dresser" },
-          { x: 17.6, y: 10.2, w: 0.9, kind: "washer" },
-          { x: 18.8, y: 10.2, w: 0.9, kind: "dryer" },
-          { x: 16.4, y: 9.8, w: 0.9, kind: "rack" },
-          { x: 18.2, y: 12.4, w: 0.9, kind: "detergentShelf" }
-        ],
-        looseItems: [
-          { x: 11.0, y: 7.0, w: 0.0, type: "battery", taken: false },
-          { x: 3.5, y: 7.0, w: 1.0, type: "battery", taken: false }
-        ],
-        map: [
-          [1,1,1,1,1,1,1,1,1,1,1,2,1,1,1,1,1,1,1,1,1,1],
+          [1,1,1,1,1,1,1,1,0,0,0,0,0,0,1,1,1,1,1,1,1,1],
           [1,4,4,4,4,4,4,1,0,0,0,0,0,0,1,4,4,4,4,4,4,1],
-          [1,4,5,5,5,5,4,1,0,0,0,0,0,0,1,4,5,5,5,5,4,1],
-          [1,4,5,5,5,5,3,0,0,0,0,0,0,0,0,3,5,5,5,5,4,1],
-          [1,4,5,5,5,5,4,1,0,0,0,0,0,0,1,4,5,5,5,5,4,1],
-          [1,4,4,3,4,4,4,1,0,0,1,1,0,0,1,4,4,4,3,4,4,1],
-          [1,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,1],
-          [1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],
-          [1,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,1],
-          [1,4,4,3,4,4,4,1,0,0,1,1,0,0,1,4,4,4,3,4,4,1],
-          [1,4,5,5,5,5,4,1,0,0,0,0,0,0,1,4,5,5,5,5,4,1],
           [1,4,5,5,5,5,3,0,0,0,0,0,0,0,0,3,5,5,5,5,4,1],
           [1,4,5,5,5,5,4,1,0,0,0,0,0,0,1,4,5,5,5,5,4,1],
           [1,4,4,4,4,4,4,1,0,0,0,0,0,0,1,4,4,4,4,4,4,1],
-          [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+          [1,1,1,1,1,1,1,1,0,0,0,0,0,0,1,1,1,1,1,1,1,1],
+          [1,4,4,4,4,4,4,1,0,0,0,0,0,0,1,4,4,4,4,4,4,1],
+          [1,4,5,5,5,5,3,0,0,0,0,0,0,0,0,3,5,5,5,5,4,1],
+          [1,4,5,5,5,5,4,1,0,0,0,0,0,0,1,4,5,5,5,5,4,1],
+          [1,4,4,4,4,4,4,1,0,0,0,0,0,0,1,4,4,4,4,4,4,1],
+          [1,1,1,1,1,1,1,1,1,1,1,6,1,1,1,1,1,1,1,1,1,1]
         ]
       }
     ];
 
-    let sectorIndex = 0;
+    const MASTER_KEYS_NEEDED = 3;
+    let floorStates = [];
+    let currentFloor = 0;
     let running = false;
     let levelFinished = false;
     let pendingOverlayMode = null;
@@ -1000,60 +1154,57 @@
     let jumpscareTimer = 0;
     let pulseWaveTimer = 0;
     let keysDown = {};
-    let mapGrid = [];
-    let doorStates = {};
-    let closets = [];
-    let props = [];
-    let sprites = [];
-    let player, monster, keysCollected, isHiding = false, bobTimer = 0, footstepTimer = 0, monsterStepTimer = 0, wSoundTimer = 0;
+
+    let player, monster;
+    let doorKeys = 1;
+    let masterKeys = 0;
+    let hasCrowbar = false;
+    let hasHelipadCard = false;
+    let isHiding = false, bobTimer = 0, footstepTimer = 0, monsterStepTimer = 0, wSoundTimer = 0;
     let activeInteraction = null;
 
-    function loadSector(idx, preserveBattery = true) {
-      sectorIndex = idx;
-      const sec = SECTORS[idx];
-      const prevBat = preserveBattery && player ? Math.max(35, player.battery) : 100;
-
-      mapGrid = sec.map.map(row => [...row]);
-      doorStates = {};
-      for (let r = 0; r < mapGrid.length; r++) {
-        for (let c = 0; c < mapGrid[0].length; c++) {
-          if (mapGrid[r][c] === 3) {
-            doorStates[`${c},${r}`] = { open: false, progress: 0, cooldown: 0 };
+    function buildFloorState(cfg) {
+      const grid = cfg.map.map(row => [...row]);
+      const lockedSet = new Set(cfg.lockedDoors || []);
+      const doors = {};
+      for (let r = 0; r < grid.length; r++) {
+        for (let c = 0; c < grid[0].length; c++) {
+          if (grid[r][c] === 3) {
+            const key = `${c},${r}`;
+            doors[key] = {
+              locked: lockedSet.has(key),
+              open: false,
+              progress: 0,
+              cooldown: 0
+            };
           }
         }
       }
-
-      player = {
-        x: sec.playerStart.x,
-        y: sec.playerStart.y,
-        angle: sec.playerStart.angle,
-        w: sec.playerStart.w ?? -1.0,
-        walkSpeed: 2.5,
-        sprintSpeed: 4.0,
-        stamina: 100,
-        flashlight: true,
-        battery: prevBat,
-        pulseCooldown: 0
+      return {
+        id: cfg.id,
+        shortLabel: cfg.shortLabel,
+        name: cfg.name,
+        stairLabel: cfg.stairLabel,
+        rooms: cfg.rooms,
+        mapGrid: grid,
+        doorStates: doors,
+        closets: cfg.closets.map(c => ({ ...c })),
+        props: cfg.props.map(p => ({ ...p })),
+        looseItems: cfg.looseItems.map(it => ({ ...it }))
       };
+    }
 
-      monster = {
-        x: sec.monsterStart.x,
-        y: sec.monsterStart.y,
-        w: sec.monsterStart.w ?? -0.8,
-        patrolSpeed: sec.patrolSpeed,
-        chaseSpeed: sec.chaseSpeed,
-        chasing: false,
-        memoryTimer: 0,
-        stunTimer: 0,
-        targetX: 11.0,
-        targetY: 7.0
-      };
+    function getActiveFloor() {
+      return floorStates[currentFloor];
+    }
 
-      closets = sec.closets.map(c => ({ ...c, openAnim: 0 }));
-      props = (sec.props || []).map(p => ({ ...p }));
-      sprites = sec.looseItems.map(it => ({ ...it }));
-
-      keysCollected = 0;
+    function initNewGame() {
+      floorStates = FLOOR_CONFIGS.map(cfg => buildFloorState(cfg));
+      currentFloor = 0;
+      doorKeys = 1;
+      masterKeys = 0;
+      hasCrowbar = false;
+      hasHelipadCard = false;
       isHiding = false;
       levelFinished = false;
       pendingOverlayMode = null;
@@ -1061,43 +1212,93 @@
       pulseWaveTimer = 0;
       activeInteraction = null;
       promptEl.style.display = "none";
+
+      player = {
+        x: 11.0,
+        y: 18.5,
+        angle: -Math.PI / 2,
+        w: -1.0,
+        walkSpeed: 2.6,
+        sprintSpeed: 4.15,
+        stamina: 100,
+        flashlight: true,
+        battery: 100,
+        pulseCooldown: 0
+      };
+
+      monster = {
+        floor: 0,
+        x: 11.0,
+        y: 2.5,
+        w: -0.85,
+        patrolSpeed: 1.45,
+        chaseSpeed: 3.3,
+        chasing: false,
+        memoryTimer: 0,
+        stunTimer: 0,
+        targetX: 11.0,
+        targetY: 10.0
+      };
+
       resetTouchControls();
       updateHUD();
     }
 
-    function getKeysNeeded() { return SECTORS[sectorIndex].keysNeeded; }
+    function switchFloor(targetFloor) {
+      currentFloor = targetFloor;
+      player.x = 11.0;
+      player.y = 19.2;
+      player.angle = -Math.PI / 2;
+      isHiding = false;
+      activeInteraction = null;
+      promptEl.style.display = "none";
+
+      // Monster follows you to the new floor after a short delay at the north end
+      monster.floor = targetFloor;
+      monster.x = 11.0;
+      monster.y = 2.5;
+      monster.chasing = false;
+      monster.memoryTimer = 0;
+      monster.targetX = 11.0;
+      monster.targetY = 10.0;
+
+      playStairSound(targetFloor === 1);
+      showToast(targetFloor === 1 ? "ARRIVED AT FLOOR 2 (UPPER LEVEL)" : "RETURNED TO FLOOR 1 (GROUND)");
+      updateHUD();
+    }
 
     function getCurrentRoom() {
-      const sec = SECTORS[sectorIndex];
-      for (const rm of sec.rooms) {
+      const fl = getActiveFloor();
+      for (const rm of fl.rooms) {
         if (player.x >= rm.x1 && player.x <= rm.x2 + 1 && player.y >= rm.y1 && player.y <= rm.y2 + 1) return rm;
       }
       return null;
     }
 
     function getCurrentRoomName() {
+      const fl = getActiveFloor();
       const rm = getCurrentRoom();
       const phaseLabel = player.w < -0.35 ? "ALPHA-W" : (player.w > 0.35 ? "BETA-W" : "BRIDGE-W");
-      return `${rm ? rm.name : "MAIN CORRIDOR"} // ${phaseLabel}`;
+      return `${rm ? rm.name : fl.shortLabel + " MAIN CORRIDOR"} // ${phaseLabel}`;
     }
 
-    // --- Alternate Ending Trigger: 4D Core Overload (W >= +0.85 + Pulse inside a Room) ---
+    // --- Ending 2: 4D Core Overload (W >= +0.85 + Pulse inside a Floor 1 Room) ---
     function triggerPulse() {
       if (!running || player.pulseCooldown > 0) return;
       player.pulseCooldown = 10;
       pulseWaveTimer = 0.65;
       playPulseSound();
 
-      if (getCurrentRoom() && player.w >= 0.85) {
+      if (currentFloor === 0 && getCurrentRoom() && player.w >= 0.85) {
         running = false;
-        pendingOverlayMode = "coreOverload";
+        pendingOverlayMode = "endingCoreOverload";
         return;
       }
 
       showToast("4D EMP PULSE FIRED!");
       const dist = Math.hypot(player.x - monster.x, player.y - monster.y);
       const wDiff = Math.abs(player.w - monster.w);
-      if (dist < 6.8 && wDiff < 1.2) {
+      if (monster.floor === currentFloor && dist < 6.8 && wDiff < 1.2) {
         monster.stunTimer = 2.8;
         monster.chasing = false;
         monster.memoryTimer = 0;
@@ -1107,21 +1308,29 @@
     }
 
     function findLookTarget() {
+      const fl = getActiveFloor();
       const cos = Math.cos(player.angle);
       const sin = Math.sin(player.angle);
 
-      for (const cl of closets) {
+      // 1. Check nearby closets/lockers
+      for (const cl of fl.closets) {
         if (getPhaseVisibility(cl.w, player.w) <= 0.15) continue;
         const dx = cl.x - player.x;
         const dy = cl.y - player.y;
         const dist = Math.hypot(dx, dy);
-        if (dist < 1.75) {
+        if (dist < 1.8) {
           const dot = (dx / dist) * cos + (dy / dist) * sin;
           if (dot > 0.72) {
-            if (!cl.opened) return { type: "closet", obj: cl, label: "OPEN CABINET / CLOSET" };
+            if (!cl.opened) return { type: "closet", obj: cl, label: "OPEN LOCKER / CLOSET" };
             if (!cl.taken && cl.loot !== "empty") {
-              const itemName = cl.loot === "key" ? "TAKE SECURITY KEY" : "TAKE BATTERY";
-              return { type: "closetLoot", obj: cl, label: itemName };
+              const names = {
+                doorKey: "TAKE DOOR KEY",
+                masterKey: "TAKE MASTER EXIT KEY",
+                crowbar: "TAKE CROWBAR",
+                helipadCard: "TAKE HELIPAD KEYCARD",
+                battery: "TAKE BATTERY"
+              };
+              return { type: "closetLoot", obj: cl, label: names[cl.loot] || "TAKE ITEM" };
             }
             if (cl.loot === "empty") {
               return { type: "hideToggle", obj: cl, label: isHiding ? "STEP OUT OF CLOSET" : "HIDE IN CLOSET" };
@@ -1130,19 +1339,59 @@
         }
       }
 
-      for (let step = 0.55; step <= 1.85; step += 0.2) {
+      // 2. Check doors, stairs, escape window, and helipad door
+      for (let step = 0.55; step <= 1.9; step += 0.2) {
         const tx = Math.floor(player.x + cos * step);
         const ty = Math.floor(player.y + sin * step);
-        if (mapGrid[ty] && mapGrid[ty][tx] === 3) {
-          const dState = doorStates[`${tx},${ty}`];
+        const cell = fl.mapGrid[ty] && fl.mapGrid[ty][tx];
+        if (!cell) continue;
+
+        if (cell === 3) {
+          const dState = fl.doorStates[`${tx},${ty}`];
           if (!dState) continue;
           if (Math.floor(player.x) === tx && Math.floor(player.y) === ty) return null;
+          if (dState.locked) {
+            return {
+              type: "door",
+              gx: tx,
+              gy: ty,
+              state: dState,
+              label: doorKeys > 0 ? "UNLOCK ROOM DOOR (1 D-KEY)" : "LOCKED ROOM (NEED DOOR KEY)"
+            };
+          }
           return {
             type: "door",
             gx: tx,
             gy: ty,
             state: dState,
             label: dState.open ? "CLOSE ROOM DOOR" : "OPEN ROOM DOOR"
+          };
+        }
+
+        if (cell === 6) {
+          return { type: "stairs", label: fl.stairLabel };
+        }
+
+        if (cell === 7 && currentFloor === 1) {
+          return {
+            type: "windowEscape",
+            label: hasCrowbar ? "PRY OPEN WINDOW & ESCAPE!" : "REINFORCED WINDOW (NEED CROWBAR)"
+          };
+        }
+
+        if (cell === 8 && currentFloor === 1) {
+          return {
+            type: "helipadEscape",
+            label: hasHelipadCard ? "UNLOCK ROOF & BOARD HELICOPTER!" : "HELIPAD DOOR (NEED KEYCARD)"
+          };
+        }
+
+        if (cell === 2 && currentFloor === 0) {
+          return {
+            type: "exitGate",
+            label: masterKeys >= MASTER_KEYS_NEEDED
+              ? "OPEN MAIN EXIT GATE!"
+              : `EXIT GATE LOCKED (${masterKeys}/${MASTER_KEYS_NEEDED} M-KEYS)`
           };
         }
       }
@@ -1156,24 +1405,83 @@
       if (activeInteraction.type === "door") {
         const st = activeInteraction.state;
         if (st.cooldown > 0) return;
+        if (st.locked) {
+          if (doorKeys > 0) {
+            doorKeys--;
+            st.locked = false;
+            st.open = true;
+            st.cooldown = 0.28;
+            playDoorSound(true);
+            showToast("DOOR UNLOCKED & OPENED!");
+            updateHUD();
+          } else {
+            playLockedSound();
+            showToast("LOCKED! FIND A DOOR KEY IN LOCKERS");
+          }
+          return;
+        }
         st.open = !st.open;
         st.cooldown = 0.28;
         playDoorSound(st.open);
         showToast(st.open ? "ROOM DOOR OPENED" : "ROOM DOOR CLOSED");
+      } else if (activeInteraction.type === "stairs") {
+        switchFloor(currentFloor === 0 ? 1 : 0);
+      } else if (activeInteraction.type === "windowEscape") {
+        if (hasCrowbar) {
+          running = false;
+          pendingOverlayMode = "endingWindow";
+        } else {
+          playLockedSound();
+          showToast("WINDOW SEALED! FIND THE CROWBAR ON 2F");
+        }
+      } else if (activeInteraction.type === "helipadEscape") {
+        if (hasHelipadCard) {
+          running = false;
+          pendingOverlayMode = "endingHelicopter";
+        } else {
+          playLockedSound();
+          showToast("ACCESS DENIED! FIND THE HELIPAD KEYCARD ON 2F");
+        }
+      } else if (activeInteraction.type === "exitGate") {
+        if (masterKeys >= MASTER_KEYS_NEEDED) {
+          running = false;
+          pendingOverlayMode = "endingExitGate";
+        } else {
+          playLockedSound();
+          showToast(`NEED ${MASTER_KEYS_NEEDED} MASTER EXIT KEYS!`);
+        }
       } else if (activeInteraction.type === "closet") {
         const cl = activeInteraction.obj;
         cl.opened = true;
         playClosetCreak();
-        if (cl.loot === "empty") showToast("EMPTY INSIDE (CAN HIDE)");
-        else if (cl.loot === "key") showToast("SECURITY KEY INSIDE!");
-        else showToast("BATTERY INSIDE!");
+        const msgs = {
+          empty: "EMPTY INSIDE (CAN HIDE)",
+          doorKey: "DOOR KEY INSIDE!",
+          masterKey: "MASTER EXIT KEY INSIDE!",
+          crowbar: "HEAVY CROWBAR INSIDE!",
+          helipadCard: "HELIPAD KEYCARD INSIDE!",
+          battery: "BATTERY PACK INSIDE!"
+        };
+        showToast(msgs[cl.loot] || "OPENED!");
       } else if (activeInteraction.type === "closetLoot") {
         const cl = activeInteraction.obj;
         cl.taken = true;
-        if (cl.loot === "key") {
-          keysCollected++;
-          playTone(660, "sine", 0.25, 0.22);
-          showToast(`KEY COLLECTED (${keysCollected}/${getKeysNeeded()})`);
+        if (cl.loot === "doorKey") {
+          doorKeys++;
+          playTone(620, "sine", 0.22, 0.22);
+          showToast(`DOOR KEY COLLECTED (TOTAL: ${doorKeys})`);
+        } else if (cl.loot === "masterKey") {
+          masterKeys++;
+          playTone(740, "sine", 0.26, 0.24);
+          showToast(`MASTER EXIT KEY (${masterKeys}/${MASTER_KEYS_NEEDED})`);
+        } else if (cl.loot === "crowbar") {
+          hasCrowbar = true;
+          playTone(480, "sawtooth", 0.25, 0.22);
+          showToast("ACQUIRED CROWBAR! (USE ON 2F WINDOW)");
+        } else if (cl.loot === "helipadCard") {
+          hasHelipadCard = true;
+          playTone(820, "triangle", 0.25, 0.22);
+          showToast("ACQUIRED HELIPAD KEYCARD! (USE ON 2F ROOF DOOR)");
         } else if (cl.loot === "battery") {
           player.battery = Math.min(100, player.battery + 45);
           playTone(440, "triangle", 0.2, 0.22);
@@ -1193,11 +1501,21 @@
     }
 
     function updateHUD() {
-      const needed = getKeysNeeded();
-      secUi.textContent = `${sectorIndex + 1}/${SECTORS.length}`;
+      const fl = getActiveFloor();
+      flrUi.textContent = fl.shortLabel;
       wUi.textContent = `${player.w >= 0 ? "+" : ""}${player.w.toFixed(2)}`;
-      keysUi.textContent = `${keysCollected}/${needed}`;
-      keysUi.className = keysCollected >= needed ? "good" : "warn";
+
+      dkeysUi.textContent = `${doorKeys}`;
+      dkeysUi.className = doorKeys > 0 ? "good" : "warn";
+
+      mkeysUi.textContent = `${masterKeys}/${MASTER_KEYS_NEEDED}`;
+      mkeysUi.className = masterKeys >= MASTER_KEYS_NEEDED ? "good" : "warn";
+
+      const gearList = [];
+      if (hasCrowbar) gearList.push("CROWBAR");
+      if (hasHelipadCard) gearList.push("HELIPAD");
+      gearUi.textContent = gearList.length ? gearList.join("+") : "NONE";
+      gearUi.className = gearList.length ? "good" : "gear-tag";
 
       const b = Math.ceil(player.battery);
       batUi.textContent = `${b}%`;
@@ -1217,16 +1535,17 @@
     }
 
     function isBlocked(x, y, isMonster = false, checkW = player.w) {
+      const fl = getActiveFloor();
       const gx = Math.floor(x);
       const gy = Math.floor(y);
-      if (gy < 0 || gy >= mapGrid.length || gx < 0 || gx >= mapGrid[0].length) return true;
-      const cell = mapGrid[gy][gx];
-      if (cell === 1 || cell === 4) return true;
-      if (cell === 2 && keysCollected < getKeysNeeded()) return true;
+      if (gy < 0 || gy >= fl.mapGrid.length || gx < 0 || gx >= fl.mapGrid[0].length) return true;
+      const cell = fl.mapGrid[gy][gx];
+      if (cell === 1 || cell === 4 || cell === 6 || cell === 7 || cell === 8) return true;
+      if (cell === 2 && masterKeys < MASTER_KEYS_NEEDED) return true;
       if (cell === 3) {
-        const dState = doorStates[`${gx},${gy}`];
+        const dState = fl.doorStates[`${gx},${gy}`];
         if (dState && !dState.open) {
-          if (isMonster && monster.chasing) {
+          if (isMonster && monster.chasing && !dState.locked) {
             dState.open = true;
             dState.cooldown = 0.3;
             playDoorSound(true);
@@ -1235,10 +1554,10 @@
           return true;
         }
       }
-      for (const cl of closets) {
+      for (const cl of fl.closets) {
         if (getPhaseVisibility(cl.w, checkW) > 0.15 && Math.hypot(x - cl.x, y - cl.y) < 0.32) return true;
       }
-      for (const pr of props) {
+      for (const pr of fl.props) {
         if (getPhaseVisibility(pr.w, checkW) > 0.15 && Math.hypot(x - pr.x, y - pr.y) < 0.32) return true;
       }
       return false;
@@ -1256,15 +1575,16 @@
     }
 
     function hasLineOfSight(x1, y1, x2, y2) {
+      const fl = getActiveFloor();
       const dist = Math.hypot(x2 - x1, y2 - y1);
       const steps = Math.ceil(dist * 6);
       for (let i = 1; i < steps; i++) {
         const t = i / steps;
         const cx = Math.floor(x1 + (x2 - x1) * t);
         const cy = Math.floor(y1 + (y2 - y1) * t);
-        const cell = mapGrid[cy] && mapGrid[cy][cx];
-        if (cell === 1 || cell === 4) return false;
-        if (cell === 3 && doorStates[`${cx},${cy}`] && !doorStates[`${cx},${cy}`].open) return false;
+        const cell = fl.mapGrid[cy] && fl.mapGrid[cy][cx];
+        if (cell === 1 || cell === 4 || cell === 6 || cell === 7 || cell === 8) return false;
+        if (cell === 3 && fl.doorStates[`${cx},${cy}`] && !fl.doorStates[`${cx},${cy}`].open) return false;
       }
       return true;
     }
@@ -1279,34 +1599,35 @@
         try { document.exitPointerLock(); } catch (_) {}
       }
 
-      if (mode === "coreOverload") {
-        playCoreOverloadSound();
-        ovTitle.textContent = "ENDING 2/2: 4D CORE OVERLOAD";
-        ovTitle.style.color = "#38bdf8";
-        ovDesc.innerHTML = `You detonated a <b>4D EMP Pulse</b> at <b>W ≥ +0.85</b> inside a room, collapsing the dimensional rift and trapping the 4D stalker in BETA-W!<br><br><b>Alternate Ending Unlocked!</b>`;
-        startBtn.textContent = "PLAY FULL RUN AGAIN";
-        startBtn.dataset.action = "restartAll";
-      } else if (mode === "nextSector") {
-        playSectorClear();
-        const nextIdx = sectorIndex + 1;
-        ovTitle.textContent = `${SECTORS[sectorIndex].name} CLEARED`;
-        ovTitle.style.color = "#2dd4bf";
-        ovDesc.innerHTML = `You unlocked the sector exit.<br><br>Next up: <b>${SECTORS[nextIdx].name}</b> (${SECTORS[nextIdx].keysNeeded} keys across furnished rooms &amp; W-phases).`;
-        startBtn.textContent = `ENTER SECTOR ${nextIdx + 1}`;
-        startBtn.dataset.action = "nextSector";
-      } else if (mode === "wonAll") {
-        playSectorClear();
-        ovTitle.textContent = "ENDING 1/2: 4D FACILITY ESCAPED";
+      if (mode === "endingExitGate") {
+        playVictoryFanfare();
+        ovTitle.textContent = "ENDING 1/4: MAIN GATE ESCAPE";
         ovTitle.style.color = "#4ade80";
-        ovDesc.innerHTML = "You collected every key and escaped all 3 sectors through the exit gate!<br><br><b>Classic Escape Ending Unlocked!</b>";
-        startBtn.textContent = "PLAY FULL RUN AGAIN";
-        startBtn.dataset.action = "restartAll";
+        ovDesc.innerHTML = "You unlocked all 3 Master Exit Keys across Floor 1 and escaped through the ground-level blast gate!<br><br><b>Ending 1 of 4 Unlocked!</b>";
+        startBtn.textContent = "PLAY AGAIN";
+      } else if (mode === "endingCoreOverload") {
+        playCoreOverloadSound();
+        ovTitle.textContent = "ENDING 2/4: 4D CORE OVERLOAD";
+        ovTitle.style.color = "#38bdf8";
+        ovDesc.innerHTML = "You detonated a <b>4D EMP Pulse</b> at <b>W ≥ +0.85</b> inside a Floor 1 room, collapsing the dimensional rift and sealing the stalker inside BETA-W!<br><br><b>Ending 2 of 4 Unlocked!</b>";
+        startBtn.textContent = "PLAY AGAIN";
+      } else if (mode === "endingWindow") {
+        playVictoryFanfare();
+        ovTitle.textContent = "ENDING 3/4: UPPER WINDOW ESCAPE";
+        ovTitle.style.color = "#facc15";
+        ovDesc.innerHTML = "On <b>Floor 2</b>, you recovered the heavy <b>Crowbar</b>, pried open the reinforced Observation Lounge window, and rappelled into the night!<br><br><b>Ending 3 of 4 Unlocked!</b>";
+        startBtn.textContent = "PLAY AGAIN";
+      } else if (mode === "endingHelicopter") {
+        playVictoryFanfare();
+        ovTitle.textContent = "ENDING 4/4: HELICOPTER EXTRACTION";
+        ovTitle.style.color = "#c084fc";
+        ovDesc.innerHTML = "On <b>Floor 2</b>, you retrieved the <b>Helipad Keycard</b>, unlocked the roof access door, and lifted off aboard the rescue helicopter!<br><br><b>Ending 4 of 4 Unlocked!</b>";
+        startBtn.textContent = "PLAY AGAIN";
       } else {
         ovTitle.textContent = "IT CAUGHT YOU";
         ovTitle.style.color = "#f87171";
-        ovDesc.innerHTML = `You fell in <b>${SECTORS[sectorIndex].name}</b>.<br><br>Tip: Shift <b>W</b> to slip into another 4D phase, hide in empty closets, or fire <b>PULSE</b> at <b>W ≥ +0.85</b> inside a room for Ending 2.`;
-        startBtn.textContent = `RETRY SECTOR ${sectorIndex + 1}`;
-        startBtn.dataset.action = "retrySector";
+        ovDesc.innerHTML = "The 4D Stalker caught you.<br><br><b>Tips:</b> Open corridor lockers for <b>Door Keys</b>, shift <b>W</b> to phase past threats, and use the south stairwell to explore <b>Floor 1</b> and <b>Floor 2</b> for all 4 endings.";
+        startBtn.textContent = "TRY AGAIN";
       }
 
       overlay.style.display = "flex";
@@ -1314,7 +1635,7 @@
 
     function update(dt) {
       for (const m of dustMotes) {
-        m.x = (m.x + m.vx * dt + 920) % 920;
+        m.x = (m.x + m.vx * dt + 960) % 960;
         m.y = (m.y + m.vy * dt + 540) % 540;
         m.phase += dt * 2.5;
       }
@@ -1333,8 +1654,10 @@
       }
       if (!running || levelFinished) return;
 
-      for (const key in doorStates) {
-        const d = doorStates[key];
+      const fl = getActiveFloor();
+
+      for (const key in fl.doorStates) {
+        const d = fl.doorStates[key];
         if (d.cooldown > 0) d.cooldown = Math.max(0, d.cooldown - dt);
         const target = d.open ? 0.85 : 0;
         d.progress += (target - d.progress) * Math.min(1, dt * 11);
@@ -1410,22 +1733,16 @@
       }
 
       if (player.flashlight && player.battery > 0 && !isHiding) {
-        player.battery = Math.max(0, player.battery - dt * 1.9);
+        player.battery = Math.max(0, player.battery - dt * 1.8);
         if (player.battery === 0) player.flashlight = false;
       }
 
-      sprites.forEach(sp => {
+      fl.looseItems.forEach(sp => {
         if (!sp.taken && getPhaseVisibility(sp.w, player.w) > 0.25 && Math.hypot(player.x - sp.x, player.y - sp.y) < 0.65) {
           sp.taken = true;
-          if (sp.type === "key") {
-            keysCollected++;
-            playTone(660, "sine", 0.25, 0.2);
-            showToast(`KEY COLLECTED (${keysCollected}/${getKeysNeeded()})`);
-          } else {
-            player.battery = Math.min(100, player.battery + 45);
-            playTone(440, "triangle", 0.2, 0.2);
-            showToast("BATTERY +45%");
-          }
+          player.battery = Math.min(100, player.battery + 45);
+          playTone(440, "triangle", 0.2, 0.2);
+          showToast("BATTERY +45%");
         }
       });
 
@@ -1439,14 +1756,16 @@
         promptEl.style.display = "none";
       }
 
+      // Check 1F Exit Gate walk-through when unlocked
       const gx = Math.floor(player.x);
       const gy = Math.floor(player.y);
-      if (mapGrid[gy] && mapGrid[gy][gx] === 2 && keysCollected >= getKeysNeeded()) {
+      if (currentFloor === 0 && fl.mapGrid[gy] && fl.mapGrid[gy][gx] === 2 && masterKeys >= MASTER_KEYS_NEEDED) {
         running = false;
-        pendingOverlayMode = (sectorIndex + 1 < SECTORS.length) ? "nextSector" : "wonAll";
+        pendingOverlayMode = "endingExitGate";
         return;
       }
 
+      // Monster AI on current floor
       const dist = Math.hypot(player.x - monster.x, player.y - monster.y);
       const wDiff = Math.abs(player.w - monster.w);
 
@@ -1461,7 +1780,7 @@
         if (los && dist < detectRange && wDiff < 0.85) {
           if (!monster.chasing) playShriek();
           monster.chasing = true;
-          monster.memoryTimer = 3.5 + sectorIndex * 0.35;
+          monster.memoryTimer = 3.8;
           monster.targetX = player.x;
           monster.targetY = player.y;
         } else if (monster.chasing) {
@@ -1472,14 +1791,14 @@
         if (monster.chasing) {
           monster.w += Math.sign(player.w - monster.w) * Math.min(Math.abs(player.w - monster.w), 0.7 * dt);
         } else {
-          monster.w = Math.sin(performance.now() * 0.0007 + sectorIndex) * 1.0;
+          monster.w = Math.sin(performance.now() * 0.0007 + currentFloor) * 1.0;
         }
 
         if (!monster.chasing && Math.hypot(monster.targetX - monster.x, monster.targetY - monster.y) < 0.5) {
           let rx, ry, tries = 0;
           do {
-            rx = Math.floor(Math.random() * (mapGrid[0].length - 2)) + 1.5;
-            ry = Math.floor(Math.random() * (mapGrid.length - 2)) + 1.5;
+            rx = Math.floor(Math.random() * (fl.mapGrid[0].length - 2)) + 1.5;
+            ry = Math.floor(Math.random() * (fl.mapGrid.length - 2)) + 1.5;
             tries++;
           } while (isBlocked(rx, ry, false, monster.w) && tries < 60);
           monster.targetX = rx;
@@ -1519,12 +1838,13 @@
     }
 
     function renderRadar() {
+      const fl = getActiveFloor();
       const rw = radarCanvas.width;
       const rh = radarCanvas.height;
       const cx = rw / 2;
       const cy = rh / 2;
       const radius = rw / 2 - 4;
-      const scale = 9;
+      const scale = 8.5;
 
       rCtx.clearRect(0, 0, rw, rh);
       rCtx.save();
@@ -1559,24 +1879,25 @@
         };
       }
 
-      closets.forEach(cl => {
+      fl.closets.forEach(cl => {
         if (cl.taken) return;
         const vis = getPhaseVisibility(cl.w, player.w);
         const pt = toRadar(cl.x, cl.y);
         if (vis > 0.15) {
-          rCtx.fillStyle = cl.opened && cl.loot === "key" ? "#facc15" : "#2dd4bf";
-          rCtx.fillRect(pt.x - 2.3, pt.y - 2.3, 4.6, 4.6);
+          rCtx.fillStyle = cl.opened && cl.loot !== "empty" ? "#facc15" : "#2dd4bf";
+          rCtx.fillRect(pt.x - 2.2, pt.y - 2.2, 4.4, 4.4);
         } else {
           rCtx.strokeStyle = "rgba(45, 212, 191, 0.35)";
           rCtx.strokeRect(pt.x - 1.8, pt.y - 1.8, 3.6, 3.6);
         }
       });
 
-      for (let r = 0; r < mapGrid.length; r++) {
-        for (let c = 0; c < mapGrid[0].length; c++) {
-          if (mapGrid[r][c] === 2) {
+      for (let r = 0; r < fl.mapGrid.length; r++) {
+        for (let c = 0; c < fl.mapGrid[0].length; c++) {
+          const cell = fl.mapGrid[r][c];
+          if (cell === 2 || cell === 6 || cell === 7 || cell === 8) {
             const pt = toRadar(c + 0.5, r + 0.5);
-            rCtx.fillStyle = keysCollected >= getKeysNeeded() ? "#4ade80" : "#71717a";
+            rCtx.fillStyle = cell === 6 ? "#38bdf8" : (cell === 7 ? "#facc15" : (cell === 8 ? "#c084fc" : "#4ade80"));
             rCtx.fillRect(pt.x - 3, pt.y - 3, 6, 6);
           }
         }
@@ -1600,20 +1921,15 @@
       rCtx.restore();
     }
 
-    // --- True Perspective-Anchored 3D Furniture & Architectural Volumes ---
-    // Anchored cleanly to perspective floorY & ceilY (no floating 2D sprites)
+    // --- Perspective-Grounded 3D Furniture & Architectural Volumes ---
     function renderProp3D(pr, screenX, dist, bobOffset, H, light) {
       const projH = Math.min(H * 3.2, H / Math.max(0.22, dist));
       const floorY = H / 2 + projH * 0.5 + bobOffset;
       const ceilY = H / 2 - projH * 0.5 + bobOffset;
       const spanY = floorY - ceilY;
 
-      function yAt(hRatio) {
-        return floorY - hRatio * spanY;
-      }
-      function wAt(wRatio) {
-        return Math.max(3, projH * wRatio);
-      }
+      function yAt(hRatio) { return floorY - hRatio * spanY; }
+      function wAt(wRatio) { return Math.max(3, projH * wRatio); }
       function shadeHex(hex, factor) {
         const v = parseInt(hex.slice(1), 16);
         const r = Math.min(255, Math.max(0, Math.round(((v >> 16) & 255) * factor)));
@@ -1622,10 +1938,9 @@
         return `rgb(${r},${g},${b})`;
       }
 
-      // Ground contact shadow on perspective floor
       const shW = wAt(0.46);
       const shH = Math.max(2, spanY * 0.045);
-      ctx.fillStyle = "rgba(0, 0, 0, 0.62)";
+      ctx.fillStyle = "rgba(0, 0, 0, 0.65)";
       ctx.beginPath();
       ctx.ellipse(screenX, floorY + shH * 0.35, shW, shH, 0, 0, Math.PI * 2);
       ctx.fill();
@@ -1638,7 +1953,6 @@
         const dShift = wAt(depthRatio) * 0.35;
         const lx = cx - wPx / 2;
 
-        // Side depth volume
         ctx.fillStyle = shadeHex(sideHex, 0.85);
         ctx.beginPath();
         ctx.moveTo(lx + wPx, topPx);
@@ -1648,7 +1962,6 @@
         ctx.closePath();
         ctx.fill();
 
-        // Top perspective face
         if (topHex) {
           ctx.fillStyle = shadeHex(topHex, 1.08);
           ctx.beginPath();
@@ -1660,7 +1973,6 @@
           ctx.fill();
         }
 
-        // Front face
         ctx.fillStyle = faceHex;
         ctx.fillRect(lx, topPx, wPx, hPx);
         ctx.strokeStyle = "rgba(0,0,0,0.45)";
@@ -1670,7 +1982,6 @@
       }
 
       if (pr.kind === "bed") {
-        // Wooden headboard + frame + mattress + pillows
         draw3DBox(screenX, 0.0, 0.58, 0.78, 0.14, "#4a2c18", "#2d1a0d", "#5e381f");
         const m = draw3DBox(screenX, 0.06, 0.32, 0.76, 0.42, "#cbd5e1", "#94a3b8", "#f1f5f9");
         ctx.fillStyle = "#334155";
@@ -1681,12 +1992,12 @@
       } else if (pr.kind === "nightstand") {
         const n = draw3DBox(screenX, 0.0, 0.30, 0.26, 0.22, "#4a3020", "#2c1b11", "#63412b");
         draw3DBox(screenX, 0.30, 0.42, 0.12, 0.12, "#eab308", "#a16207", "#fef08a");
-        const g = ctx.createRadialGradient(screenX, yAt(0.42), 1, screenX, yAt(0.42), n.wPx * 0.9);
-        g.addColorStop(0, "rgba(251, 191, 36, 0.65)");
+        const g = ctx.createRadialGradient(screenX, yAt(0.42), 1, screenX, yAt(0.42), n.wPx * 0.95);
+        g.addColorStop(0, "rgba(251, 191, 36, 0.7)");
         g.addColorStop(1, "rgba(251, 191, 36, 0)");
         ctx.fillStyle = g;
         ctx.beginPath();
-        ctx.arc(screenX, yAt(0.42), n.wPx * 0.9, 0, Math.PI * 2);
+        ctx.arc(screenX, yAt(0.42), n.wPx * 0.95, 0, Math.PI * 2);
         ctx.fill();
       } else if (pr.kind === "dresser") {
         const dr = draw3DBox(screenX, 0.0, 0.46, 0.56, 0.24, "#4a2f1d", "#29180e", "#613e26");
@@ -1724,8 +2035,6 @@
         const tb = draw3DBox(screenX, 0.0, 0.34, 0.76, 0.36, "#f1f5f9", "#94a3b8", "#ffffff");
         ctx.fillStyle = "#0284c7";
         ctx.fillRect(tb.lx + 3, tb.topPx + 2, tb.wPx - 6, Math.max(2, tb.hPx * 0.35));
-      } else if (pr.kind === "towelBar") {
-        draw3DBox(screenX, 0.42, 0.64, 0.32, 0.14, "#38bdf8", "#0369a1", "#cbd5e1");
       } else if (pr.kind === "dryer" || pr.kind === "washer") {
         const isW = pr.kind === "washer";
         const bx = draw3DBox(screenX, 0.0, 0.44, 0.42, 0.32, isW ? "#f8fafc" : "#e2e8f0", "#64748b", "#ffffff");
@@ -1744,12 +2053,13 @@
         draw3DBox(screenX - wAt(0.12), 0.63, 0.75, 0.10, 0.12, "#38bdf8", "#0284c7", "#7dd3fc");
       }
 
-      const darkness = Math.max(0, Math.min(0.95, 1 - light * 1.15));
+      const darkness = Math.max(0, Math.min(0.94, 1 - light * 1.18));
       ctx.fillStyle = `rgba(3, 4, 7, ${darkness})`;
       ctx.fillRect(screenX - wAt(0.45), ceilY, wAt(0.9), spanY);
     }
 
     function render3D() {
+      const fl = getActiveFloor();
       const W = canvas.width;
       const H = canvas.height;
 
@@ -1783,17 +2093,18 @@
         ? (player.battery < 18 && Math.random() < 0.25 ? 0.45 : 1)
         : 0;
 
+      // Ceiling with recessed fluorescent panel lines
       const roofGrad = ctx.createLinearGradient(0, 0, 0, horizonY);
-      roofGrad.addColorStop(0, flicker > 0 ? "#182830" : "#07090e");
+      roofGrad.addColorStop(0, flicker > 0 ? "#1b2e38" : "#07090e");
       roofGrad.addColorStop(1, "#020204");
       ctx.fillStyle = roofGrad;
       ctx.fillRect(0, 0, W, horizonY);
 
       if (horizonY > 12) {
-        ctx.strokeStyle = "rgba(255, 255, 255, 0.04)";
+        ctx.strokeStyle = "rgba(56, 189, 248, 0.08)";
         ctx.lineWidth = 1;
-        for (let r = 1; r <= 4; r++) {
-          const cy = horizonY - Math.pow(r / 4, 1.55) * horizonY;
+        for (let r = 1; r <= 5; r++) {
+          const cy = horizonY - Math.pow(r / 5, 1.55) * horizonY;
           ctx.beginPath();
           ctx.moveTo(0, cy);
           ctx.lineTo(W, cy);
@@ -1801,33 +2112,34 @@
         }
       }
 
+      // Floor with polished tile reflection & room-specific materials
       const floorGrad = ctx.createLinearGradient(0, horizonY, 0, H);
       if (curRoom && curRoom.type === "kitchen") {
         floorGrad.addColorStop(0, "#0e1014");
-        floorGrad.addColorStop(1, flicker > 0 ? "#333a44" : "#111419");
+        floorGrad.addColorStop(1, flicker > 0 ? "#363e4a" : "#111419");
       } else if (curRoom && curRoom.type === "bedroom") {
         floorGrad.addColorStop(0, "#140d09");
-        floorGrad.addColorStop(1, flicker > 0 ? "#452c1c" : "#1c120b");
+        floorGrad.addColorStop(1, flicker > 0 ? "#4a3020" : "#1c120b");
       } else if (curRoom && curRoom.type === "bathroom") {
         floorGrad.addColorStop(0, "#0b141a");
-        floorGrad.addColorStop(1, flicker > 0 ? "#25414f" : "#0d1a20");
+        floorGrad.addColorStop(1, flicker > 0 ? "#284757" : "#0d1a20");
       } else if (curRoom && curRoom.type === "laundry") {
         floorGrad.addColorStop(0, "#101216");
-        floorGrad.addColorStop(1, flicker > 0 ? "#2c323d" : "#12151a");
+        floorGrad.addColorStop(1, flicker > 0 ? "#2f3642" : "#12151a");
       } else {
-        floorGrad.addColorStop(0, "#040507");
-        floorGrad.addColorStop(1, flicker > 0 ? "#1b2c33" : "#090b10");
+        floorGrad.addColorStop(0, "#05070a");
+        floorGrad.addColorStop(1, flicker > 0 ? "#1f323b" : "#090b10");
       }
       ctx.fillStyle = floorGrad;
       ctx.fillRect(0, horizonY, W, H - horizonY);
 
       if (horizonY < H - 4) {
         ctx.strokeStyle = curRoom && curRoom.type === "bedroom"
-          ? "rgba(0, 0, 0, 0.35)"
-          : "rgba(255, 255, 255, 0.055)";
+          ? "rgba(0, 0, 0, 0.38)"
+          : "rgba(255, 255, 255, 0.065)";
         ctx.lineWidth = 1;
-        for (let row = 1; row <= 7; row++) {
-          const fy = horizonY + Math.pow(row / 7, 1.6) * (H - horizonY);
+        for (let row = 1; row <= 8; row++) {
+          const fy = horizonY + Math.pow(row / 8, 1.6) * (H - horizonY);
           ctx.beginPath();
           ctx.moveTo(0, fy);
           ctx.lineTo(W, fy);
@@ -1850,7 +2162,7 @@
       const planeX = -dirY * Math.tan(FOV / 2);
       const planeY = dirX * Math.tan(FOV / 2);
 
-      const NUM_RAYS = 460;
+      const NUM_RAYS = 480;
       const stripW = W / NUM_RAYS;
       const zBuffer = new Array(NUM_RAYS);
 
@@ -1882,7 +2194,7 @@
           sideDistY = (mapY + 1.0 - player.y) * deltaDistY;
         }
 
-        let hit = 0, side = 0, perpDist = 0, wallX = 0, guard = 0;
+        let hit = 0, side = 0, perpDist = 0, wallX = 0, guard = 0, hitDoorLocked = false;
         while (hit === 0 && guard < 120) {
           guard++;
           if (sideDistX < sideDistY) {
@@ -1894,22 +2206,23 @@
             mapY += stepY;
             side = 1;
           }
-          const cell = mapGrid[mapY] && mapGrid[mapY][mapX];
+          const cell = fl.mapGrid[mapY] && fl.mapGrid[mapY][mapX];
           if (cell === undefined) {
             hit = 1;
             perpDist = 10;
-          } else if (cell === 1 || cell === 2 || cell === 4) {
+          } else if (cell === 1 || cell === 2 || cell === 4 || cell === 6 || cell === 7 || cell === 8) {
             hit = cell;
             perpDist = side === 0 ? (sideDistX - deltaDistX) : (sideDistY - deltaDistY);
             wallX = side === 0 ? player.y + perpDist * rayDirY : player.x + perpDist * rayDirX;
             wallX -= Math.floor(wallX);
           } else if (cell === 3) {
-            const dState = doorStates[`${mapX},${mapY}`];
+            const dState = fl.doorStates[`${mapX},${mapY}`];
             const distToDoor = side === 0 ? (sideDistX - deltaDistX) : (sideDistY - deltaDistY);
             let wx = side === 0 ? player.y + distToDoor * rayDirY : player.x + distToDoor * rayDirX;
             wx -= Math.floor(wx);
             if (dState && wx >= dState.progress) {
               hit = 3;
+              hitDoorLocked = dState.locked;
               perpDist = distToDoor;
               wallX = wx - dState.progress;
             }
@@ -1923,17 +2236,23 @@
         const drawStart = (H - lineHeight) / 2 + bobOffset;
 
         const centerFocus = Math.max(0, 1 - Math.abs(rayScreenPos) * 2.0);
-        const beamLight = flicker * Math.pow(centerFocus, 1.15) * Math.max(0, 1 - safeDist / 7.8);
-        const ambientLight = Math.max(0, 0.25 - safeDist * 0.075);
-        const light = Math.min(1, beamLight + ambientLight) * (side === 1 ? 0.8 : 1);
+        const beamLight = flicker * Math.pow(centerFocus, 1.12) * Math.max(0, 1 - safeDist / 8.2);
+        const ambientLight = (hit === 6 || hit === 7 || hit === 8) ? 0.55 : Math.max(0, 0.27 - safeDist * 0.072);
+        const light = Math.min(1, beamLight + ambientLight) * (side === 1 ? 0.82 : 1);
 
         let texSource;
         if (hit === 2) {
-          texSource = keysCollected >= getKeysNeeded() ? exitUnlockedTex : exitLockedTex;
+          texSource = masterKeys >= MASTER_KEYS_NEEDED ? exitUnlockedTex : exitLockedTex;
         } else if (hit === 3) {
-          texSource = doorTex;
+          texSource = hitDoorLocked ? doorLockedTex : doorUnlockedTex;
         } else if (hit === 4) {
           texSource = roomWallTex;
+        } else if (hit === 6) {
+          texSource = stairTex;
+        } else if (hit === 7) {
+          texSource = windowEscapeTex;
+        } else if (hit === 8) {
+          texSource = helipadDoorTex;
         } else {
           texSource = hallWallTex;
         }
@@ -1945,8 +2264,9 @@
           i * stripW, drawStart, stripW + 0.65, lineHeight
         );
 
+        // Ceiling & floor ambient occlusion contact shadows
         const aoH = Math.min(lineHeight * 0.14, 24);
-        ctx.fillStyle = "rgba(0, 0, 0, 0.42)";
+        ctx.fillStyle = "rgba(0, 0, 0, 0.44)";
         ctx.fillRect(i * stripW, drawStart, stripW + 0.65, aoH);
         ctx.fillRect(i * stripW, drawStart + lineHeight - aoH, stripW + 0.65, aoH);
 
@@ -1955,21 +2275,21 @@
           ctx.fillRect(i * stripW, drawStart, stripW + 0.65, lineHeight);
         }
 
-        const darkness = Math.max(0, Math.min(0.97, 1 - light * 1.2));
+        const darkness = Math.max(0, Math.min(0.96, 1 - light * 1.22));
         ctx.fillStyle = `rgba(3, 4, 7, ${darkness})`;
         ctx.fillRect(i * stripW, drawStart, stripW + 0.65, lineHeight);
       }
 
       const renderList = [];
-      closets.forEach(cl => {
+      fl.closets.forEach(cl => {
         const vis = getPhaseVisibility(cl.w, player.w);
         if (vis > 0.05) renderList.push({ x: cl.x, y: cl.y, kind: "closet", data: cl, phaseVis: vis });
       });
-      props.forEach(pr => {
+      fl.props.forEach(pr => {
         const vis = getPhaseVisibility(pr.w, player.w);
         if (vis > 0.05) renderList.push({ x: pr.x, y: pr.y, kind: "prop", data: pr, phaseVis: vis });
       });
-      sprites.forEach(sp => {
+      fl.looseItems.forEach(sp => {
         const vis = getPhaseVisibility(sp.w, player.w);
         if (!sp.taken && vis > 0.1) renderList.push({ x: sp.x, y: sp.y, kind: sp.type, phaseVis: vis });
       });
@@ -2004,7 +2324,7 @@
 
         const normScreen = (screenX / W) - 0.5;
         const centerFocus = Math.max(0, 1 - Math.abs(normScreen) * 2.0);
-        const light = Math.min(1, flicker * centerFocus * Math.max(0, 1 - transformY / 7.8) + Math.max(0, 0.25 - transformY * 0.08));
+        const light = Math.min(1, flicker * centerFocus * Math.max(0, 1 - transformY / 8.0) + Math.max(0, 0.27 - transformY * 0.075));
 
         ctx.save();
         ctx.globalAlpha = Math.min(1, obj.phaseVis ?? 1);
@@ -2019,7 +2339,7 @@
           const leftX = screenX - cW / 2;
           const topY = floorY - cH;
 
-          ctx.fillStyle = "rgba(0, 0, 0, 0.55)";
+          ctx.fillStyle = "rgba(0, 0, 0, 0.58)";
           ctx.beginPath();
           ctx.ellipse(screenX, floorY + 2, cW * 0.56, Math.max(2, projH * 0.045), 0, 0, Math.PI * 2);
           ctx.fill();
@@ -2038,14 +2358,12 @@
             ctx.fillStyle = "#422c1e";
             ctx.fillRect(leftX + 3, topY + 3, cW / 2 - 4, cH - 6);
             ctx.fillRect(screenX + 1, topY + 3, cW / 2 - 4, cH - 6);
-
             ctx.fillStyle = "#facc15";
             ctx.fillRect(screenX - 5, topY + cH * 0.48, 2.5, 9);
             ctx.fillRect(screenX + 2.5, topY + cH * 0.48, 2.5, 9);
           } else {
             ctx.fillStyle = "#090605";
             ctx.fillRect(leftX + 5, topY + 5, cW - 10, cH - 10);
-
             ctx.fillStyle = "#2b1d14";
             ctx.fillRect(leftX + 5, topY + cH * 0.56, cW - 10, 4);
 
@@ -2057,22 +2375,30 @@
             if (!cl.taken && cl.loot !== "empty") {
               const itemR = Math.max(5, spriteSize * 0.11);
               const itemY = topY + cH * 0.46;
-              const glow = ctx.createRadialGradient(screenX, itemY, 1, screenX, itemY, itemR * 2.4);
-              glow.addColorStop(0, cl.loot === "key" ? "rgba(250, 204, 21, 0.9)" : "rgba(56, 189, 248, 0.9)");
+              const colors = {
+                doorKey: "#4ade80",
+                masterKey: "#facc15",
+                crowbar: "#fb923c",
+                helipadCard: "#c084fc",
+                battery: "#38bdf8"
+              };
+              const col = colors[cl.loot] || "#fef08a";
+              const glow = ctx.createRadialGradient(screenX, itemY, 1, screenX, itemY, itemR * 2.5);
+              glow.addColorStop(0, col);
               glow.addColorStop(1, "rgba(0, 0, 0, 0)");
               ctx.fillStyle = glow;
               ctx.beginPath();
-              ctx.arc(screenX, itemY, itemR * 2.4, 0, Math.PI * 2);
+              ctx.arc(screenX, itemY, itemR * 2.5, 0, Math.PI * 2);
               ctx.fill();
 
-              ctx.fillStyle = cl.loot === "key" ? "#fef08a" : "#7dd3fc";
+              ctx.fillStyle = "#ffffff";
               ctx.beginPath();
-              ctx.arc(screenX, itemY, itemR, 0, Math.PI * 2);
+              ctx.arc(screenX, itemY, itemR * 0.65, 0, Math.PI * 2);
               ctx.fill();
             }
           }
 
-          const darkness = Math.max(0, Math.min(0.95, 1 - light * 1.15));
+          const darkness = Math.max(0, Math.min(0.94, 1 - light * 1.18));
           ctx.fillStyle = `rgba(3, 4, 7, ${darkness})`;
           ctx.fillRect(leftX - cW * 0.15, topY, cW * 1.3, cH);
 
@@ -2111,14 +2437,14 @@
           const itemR = Math.max(4, spriteSize * 0.14);
           const itemY = H / 2 + spriteSize * 0.22 + bobOffset + Math.sin(performance.now() * 0.005) * 6;
           const glow = ctx.createRadialGradient(screenX, itemY, 1, screenX, itemY, itemR * 2.5);
-          glow.addColorStop(0, obj.kind === "key" ? "rgba(250, 204, 21, 0.85)" : "rgba(56, 189, 248, 0.85)");
+          glow.addColorStop(0, "rgba(56, 189, 248, 0.85)");
           glow.addColorStop(1, "rgba(0, 0, 0, 0)");
           ctx.fillStyle = glow;
           ctx.beginPath();
           ctx.arc(screenX, itemY, itemR * 2.5, 0, Math.PI * 2);
           ctx.fill();
 
-          ctx.fillStyle = obj.kind === "key" ? "#fef08a" : "#7dd3fc";
+          ctx.fillStyle = "#7dd3fc";
           ctx.beginPath();
           ctx.arc(screenX, itemY, itemR, 0, Math.PI * 2);
           ctx.fill();
@@ -2129,8 +2455,8 @@
 
       if (flicker > 0 && !isHiding) {
         const beamGrad = ctx.createRadialGradient(W / 2, H / 2, 18, W / 2, H / 2, W * 0.44);
-        beamGrad.addColorStop(0, `rgba(224, 242, 254, ${0.11 * flicker})`);
-        beamGrad.addColorStop(0.55, `rgba(186, 230, 253, ${0.04 * flicker})`);
+        beamGrad.addColorStop(0, `rgba(224, 242, 254, ${0.12 * flicker})`);
+        beamGrad.addColorStop(0.55, `rgba(186, 230, 253, ${0.045 * flicker})`);
         beamGrad.addColorStop(1, "rgba(0, 0, 0, 0)");
         ctx.fillStyle = beamGrad;
         ctx.fillRect(0, 0, W, H);
@@ -2138,7 +2464,7 @@
         for (const m of dustMotes) {
           const dCenter = Math.hypot(m.x - W / 2, m.y - H / 2);
           if (dCenter < W * 0.34) {
-            const alpha = (1 - dCenter / (W * 0.34)) * 0.32 * (0.6 + 0.4 * Math.sin(m.phase)) * flicker;
+            const alpha = (1 - dCenter / (W * 0.34)) * 0.34 * (0.6 + 0.4 * Math.sin(m.phase)) * flicker;
             ctx.fillStyle = `rgba(224, 242, 254, ${alpha})`;
             ctx.beginPath();
             ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
@@ -2149,15 +2475,15 @@
 
       const vig = ctx.createRadialGradient(W / 2, H / 2, W * 0.28, W / 2, H / 2, W * 0.65);
       vig.addColorStop(0, "rgba(0, 0, 0, 0)");
-      vig.addColorStop(1, "rgba(0, 0, 0, 0.58)");
+      vig.addColorStop(1, "rgba(0, 0, 0, 0.56)");
       ctx.fillStyle = vig;
       ctx.fillRect(0, 0, W, H);
 
       const barH = 124;
       const barTop = H / 2 - barH / 2;
-      ctx.fillStyle = "rgba(10, 14, 20, 0.82)";
+      ctx.fillStyle = "rgba(10, 14, 20, 0.84)";
       ctx.fillRect(14, barTop, 8, barH);
-      ctx.strokeStyle = "rgba(45, 212, 191, 0.35)";
+      ctx.strokeStyle = "rgba(45, 212, 191, 0.38)";
       ctx.strokeRect(14, barTop, 8, barH);
       const markerY = barTop + ((1 - player.w) * 0.5) * barH;
       ctx.fillStyle = "#2dd4bf";
@@ -2207,20 +2533,12 @@
 
       initAudio();
       tryLockLandscape();
-      const action = startBtn.dataset.action || "start";
-      if (action === "nextSector") {
-        loadSector(sectorIndex + 1, true);
-      } else if (action === "retrySector") {
-        loadSector(sectorIndex, false);
-      } else {
-        loadSector(0, false);
-      }
+      initNewGame();
 
-      startBtn.dataset.action = "start";
       lastTime = performance.now();
       overlay.style.display = "none";
       running = true;
-      showToast(SECTORS[sectorIndex].name);
+      showToast("FLOOR 1 // 8 ROOMS & 4 ENDINGS");
 
       if (!document.body.classList.contains("touch-mode") && canvas.requestPointerLock) {
         try {
@@ -2266,14 +2584,13 @@
       }
     });
 
-    startBtn.dataset.action = "start";
     startBtn.addEventListener("click", e => {
       e.preventDefault();
       e.stopPropagation();
       beginGameSession();
     });
 
-    loadSector(0, false);
+    initNewGame();
     lastTime = performance.now();
     requestAnimationFrame(loop);
   </script>
