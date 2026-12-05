@@ -2,498 +2,379 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>LIGHTS OUT 3D // Quests, Hints &amp; 5 Endings</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>3D Survival Horror // Concrete Facility</title>
+  <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
   <style>
-    * {
-      box-sizing: border-box;
+    * { box-sizing: border-box; user-select: none; -webkit-user-select: none; }
+    html, body {
       margin: 0;
       padding: 0;
-      user-select: none;
-      -webkit-user-select: none;
-      -webkit-tap-highlight-color: transparent;
-    }
-    html, body {
       width: 100%;
       height: 100%;
-      background: radial-gradient(circle at center, #0b0f17 0%, #020305 100%);
-      color: #e4e4e7;
-      font-family: 'Courier New', Courier, monospace;
+      background: #04070d;
+      color: #e2e8f0;
+      font-family: "Courier New", monospace;
       overflow: hidden;
-      touch-action: none;
     }
-    body {
+    #app {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 6px;
+      background: #050811;
     }
-    body.touch-mode {
-      padding: 0;
-      width: 100dvw;
-      height: 100dvh;
-      justify-content: flex-start;
-    }
-    #hud {
-      width: min(980px, 100%);
+    #hud-top {
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
       align-items: center;
-      gap: 4px 8px;
+      justify-content: space-between;
+      gap: 8px;
       padding: 8px 12px;
-      background: linear-gradient(180deg, rgba(17, 22, 33, 0.97), rgba(8, 11, 17, 0.99));
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-bottom: none;
-      border-radius: 6px 6px 0 0;
-      font-size: clamp(0.56rem, 1.45vw, 0.74rem);
-      letter-spacing: 0.35px;
-      box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.65);
-      z-index: 10;
+      background: rgba(10, 15, 28, 0.92);
+      border-bottom: 1px solid #1e293b;
+      z-index: 15;
+      font-size: 12px;
     }
-    body.touch-mode #hud {
-      width: 100%;
-      border-radius: 0;
-      border-left: none;
-      border-right: none;
-      border-top: none;
-      padding: 4px 8px;
-      gap: 3px 6px;
-      font-size: 0.52rem;
+    .hud-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
     }
-    .danger { color: #f87171; font-weight: bold; text-shadow: 0 0 8px rgba(239, 68, 68, 0.55); }
-    .good { color: #4ade80; text-shadow: 0 0 6px rgba(34, 197, 94, 0.4); }
-    .warn { color: #facc15; text-shadow: 0 0 6px rgba(234, 179, 8, 0.4); }
-    .sector-tag { color: #c084fc; font-weight: bold; }
-    .pulse-ready { color: #38bdf8; font-weight: bold; text-shadow: 0 0 8px rgba(56, 189, 248, 0.5); }
-    .hide-tag { color: #a78bfa; font-weight: bold; }
-    .gear-tag { color: #fb923c; font-weight: bold; }
-    .noise-tag { color: #f472b6; font-weight: bold; }
-    .quest-tag { color: #34d399; font-weight: bold; }
+    .stat { color: #94a3b8; }
+    .stat span { font-weight: bold; }
+    .good { color: #4ade80; }
+    .warn { color: #facc15; }
+    .danger { color: #f87171; }
+    .quest-tag { color: #34d399; }
+    .gear-tag { color: #fb923c; }
+    .noise-tag { color: #f472b6; }
+    .hide-tag { color: #a78bfa; }
+    .pulse-ready { color: #38bdf8; }
+
+    #quest-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 11px;
+      color: #cbd5e1;
+    }
+    .q-active { color: #facc15; }
+    .q-done { color: #4ade80; text-decoration: line-through; opacity: 0.85; }
+
+    #top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .top-btn {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      border-radius: 5px;
+      padding: 4px 9px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .top-btn:hover { background: #334155; }
 
     #wrap {
       position: relative;
-      width: min(980px, 100%);
-      aspect-ratio: 980 / 550;
-      max-height: calc(100dvh - 76px);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 0 0 6px 6px;
-      box-shadow: 0 18px 65px rgba(0, 0, 0, 0.98), 0 0 32px rgba(56, 189, 248, 0.12);
-      overflow: hidden;
-      background: #000;
-    }
-    body.touch-mode #wrap {
-      width: 100vw;
-      height: calc(100dvh - 28px);
-      max-width: none;
-      max-height: none;
-      aspect-ratio: auto;
-      border: none;
-      border-radius: 0;
-      box-shadow: none;
       flex: 1;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #020409;
     }
-    #stage-3d {
+    #stage-3d, #fx-canvas {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
-      z-index: 1;
     }
-    #fx-canvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 3;
-    }
+    #fx-canvas { pointer-events: none; z-index: 4; }
+
     #crosshair {
       position: absolute;
-      top: 50%;
       left: 50%;
-      width: 8px;
-      height: 8px;
-      border: 1.5px solid rgba(255, 255, 255, 0.8);
-      box-shadow: 0 0 6px rgba(0, 0, 0, 0.95);
+      top: 50%;
+      width: 10px;
+      height: 10px;
+      margin-left: -5px;
+      margin-top: -5px;
+      border: 1.5px solid rgba(226, 232, 240, 0.75);
       border-radius: 50%;
-      transform: translate(-50%, -50%);
       pointer-events: none;
-      z-index: 4;
+      z-index: 6;
     }
+
+    #room-banner {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(15, 23, 42, 0.82);
+      border: 1px solid #334155;
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 11px;
+      color: #7dd3fc;
+      pointer-events: none;
+      z-index: 6;
+    }
+
+    #radar-canvas {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 118px;
+      height: 118px;
+      border-radius: 50%;
+      border: 2px solid rgba(56, 189, 248, 0.5);
+      background: rgba(5, 10, 14, 0.85);
+      pointer-events: none;
+      z-index: 6;
+    }
+
     #object-tag {
       position: absolute;
-      top: 41%;
       left: 50%;
+      top: calc(50% + 18px);
       transform: translateX(-50%);
-      background: rgba(9, 13, 20, 0.9);
-      border: 1px solid rgba(56, 189, 248, 0.65);
-      color: #bae6fd;
-      padding: 3px 10px;
-      font-size: clamp(0.62rem, 1.7vw, 0.76rem);
-      letter-spacing: 1px;
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid #475569;
       border-radius: 4px;
-      pointer-events: none;
+      padding: 3px 8px;
+      font-size: 11px;
+      color: #e2e8f0;
       display: none;
-      z-index: 5;
-      white-space: nowrap;
+      pointer-events: none;
+      z-index: 7;
     }
+
     #prompt {
       position: absolute;
-      top: 57%;
       left: 50%;
+      bottom: 86px;
       transform: translateX(-50%);
-      background: rgba(10, 12, 18, 0.92);
-      backdrop-filter: blur(4px);
-      border: 1px solid rgba(250, 204, 21, 0.65);
-      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.85);
-      color: #fef08a;
-      padding: 6px 14px;
-      font-size: clamp(0.7rem, 2vw, 0.84rem);
-      letter-spacing: 0.9px;
-      border-radius: 4px;
-      pointer-events: none;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid #38bdf8;
+      border-radius: 6px;
+      padding: 7px 14px;
+      font-size: 12px;
+      font-weight: bold;
+      color: #f8fafc;
       display: none;
-      z-index: 6;
-      white-space: nowrap;
-    }
-    #quest-box {
-      position: absolute;
-      top: 42px;
-      left: 12px;
-      max-width: 310px;
-      background: rgba(8, 12, 19, 0.84);
-      border: 1px solid rgba(52, 211, 153, 0.35);
-      border-radius: 5px;
-      padding: 6px 9px;
-      font-size: clamp(0.56rem, 1.4vw, 0.68rem);
-      line-height: 1.38;
-      color: #d1fae5;
       pointer-events: none;
-      z-index: 5;
+      z-index: 7;
+      text-align: center;
     }
-    body.touch-mode #quest-box {
-      top: 32px;
-      left: 8px;
-      max-width: 205px;
-      padding: 4px 6px;
-      font-size: 0.5rem;
-    }
-    .q-done { color: #4ade80; text-decoration: line-through; opacity: 0.85; }
-    .q-active { color: #fef08a; }
 
     #toast {
       position: absolute;
-      bottom: 14px;
       left: 50%;
+      top: 52px;
       transform: translateX(-50%);
-      background: rgba(12, 16, 24, 0.95);
-      backdrop-filter: blur(4px);
-      border: 1px solid rgba(74, 222, 128, 0.65);
-      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.85);
-      color: #bbf7d0;
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid #facc15;
+      border-radius: 6px;
       padding: 6px 14px;
-      font-size: clamp(0.64rem, 1.75vw, 0.78rem);
-      border-radius: 4px;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.25s;
-      z-index: 6;
-      max-width: 90%;
-      text-align: center;
-    }
-    #room-banner {
-      position: absolute;
-      top: 10px;
-      left: 12px;
-      background: rgba(10, 12, 18, 0.86);
-      backdrop-filter: blur(4px);
-      border-left: 3px solid #38bdf8;
-      padding: 4px 10px;
-      font-size: clamp(0.6rem, 1.6vw, 0.75rem);
-      color: #f4f4f5;
-      letter-spacing: 0.8px;
-      border-radius: 0 4px 4px 0;
-      pointer-events: none;
-      z-index: 5;
-    }
-    #hint-btn {
-      position: absolute;
-      top: 10px;
-      right: 84px;
-      background: rgba(16, 24, 38, 0.92);
-      color: #fde047;
-      border: 1px solid rgba(250, 204, 21, 0.55);
-      padding: 4px 9px;
-      font-family: inherit;
-      font-size: 0.64rem;
+      font-size: 12px;
       font-weight: bold;
-      letter-spacing: 1px;
-      cursor: pointer;
-      z-index: 8;
-      border-radius: 4px;
-      touch-action: manipulation;
-    }
-    #touch-toggle {
-      position: absolute;
-      top: 10px;
-      right: 12px;
-      background: rgba(16, 18, 26, 0.9);
-      color: #a1a1aa;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      padding: 4px 9px;
-      font-family: inherit;
-      font-size: 0.64rem;
-      letter-spacing: 1px;
-      cursor: pointer;
-      z-index: 8;
-      border-radius: 4px;
-      touch-action: manipulation;
-    }
-    #touch-toggle.active {
-      color: #4ade80;
-      border-color: #4ade80;
-    }
-    #radar {
-      position: absolute;
-      right: 14px;
-      bottom: 14px;
-      width: clamp(86px, 13vw, 116px);
-      height: clamp(86px, 13vw, 116px);
-      border-radius: 50%;
-      background: rgba(6, 10, 14, 0.88);
-      border: 1.5px solid rgba(56, 189, 248, 0.55);
-      box-shadow: 0 0 22px rgba(0, 0, 0, 0.92), inset 0 0 14px rgba(56, 189, 248, 0.16);
+      color: #fef08a;
+      opacity: 0;
+      transition: opacity 0.2s ease;
       pointer-events: none;
-      z-index: 5;
-    }
-    body.touch-mode #radar {
-      top: 36px;
-      bottom: auto;
-      right: 10px;
-      width: 60px;
-      height: 60px;
+      z-index: 9;
+      text-align: center;
+      max-width: 90vw;
     }
 
     #mobile-controls {
+      display: none;
       position: absolute;
       inset: 0;
       pointer-events: none;
-      display: none;
-      z-index: 7;
+      z-index: 8;
     }
-    body.touch-mode #mobile-controls {
-      display: block;
-    }
+    body.touch-mode #mobile-controls { display: block; }
+
     #joy-base {
       position: absolute;
-      left: 14px;
-      bottom: 14px;
-      width: 90px;
-      height: 90px;
+      left: 22px;
+      bottom: 22px;
+      width: 116px;
+      height: 116px;
       border-radius: 50%;
-      background: rgba(20, 24, 34, 0.44);
-      border: 1.5px solid rgba(255, 255, 255, 0.24);
-      box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.65);
+      background: rgba(15, 23, 42, 0.55);
+      border: 2px solid rgba(148, 163, 184, 0.45);
       pointer-events: auto;
+      touch-action: none;
     }
     #joy-stick {
       position: absolute;
       left: 50%;
       top: 50%;
-      width: 34px;
-      height: 34px;
-      margin-left: -17px;
-      margin-top: -17px;
+      width: 44px;
+      height: 44px;
+      margin-left: -22px;
+      margin-top: -22px;
       border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.92), rgba(148, 163, 184, 0.55));
-      border: 1px solid rgba(255, 255, 255, 0.8);
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.75);
+      background: rgba(56, 189, 248, 0.78);
+      border: 2px solid #e0f2fe;
       pointer-events: none;
     }
+
     #mobile-buttons {
       position: absolute;
-      right: 12px;
-      bottom: 12px;
+      right: 16px;
+      bottom: 18px;
       display: grid;
-      grid-template-columns: repeat(3, 42px);
-      gap: 5px;
+      grid-template-columns: repeat(3, 56px);
+      gap: 6px;
       pointer-events: auto;
     }
     .m-btn {
-      width: 42px;
-      height: 36px;
-      border-radius: 7px;
-      background: rgba(16, 18, 26, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.26);
-      color: #f4f4f5;
+      height: 44px;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.78);
+      color: #f8fafc;
+      border: 1px solid rgba(148, 163, 184, 0.5);
       font-family: inherit;
-      font-size: 0.52rem;
+      font-size: 10px;
       font-weight: bold;
-      letter-spacing: 0.2px;
-      line-height: 1.05;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 2px;
-      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.65);
+      cursor: pointer;
       touch-action: manipulation;
     }
-    .m-btn:active, .m-btn.pressed {
-      background: rgba(239, 68, 68, 0.82);
-      border-color: #ef4444;
-      transform: scale(0.95);
-    }
-    #btn-interact { border-color: rgba(250, 204, 21, 0.75); color: #fef08a; }
-    #btn-pulse { border-color: rgba(56, 189, 248, 0.75); color: #7dd3fc; }
-    #btn-noise { border-color: rgba(244, 114, 182, 0.75); color: #f9a8d4; }
+    .m-btn.pressed { background: rgba(56, 189, 248, 0.55); border-color: #38bdf8; }
 
     #overlay {
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at center, rgba(10, 14, 22, 0.95), rgba(3, 4, 7, 0.98));
+      background: rgba(3, 6, 14, 0.92);
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      text-align: center;
-      padding: 14px 18px;
+      padding: 20px;
       z-index: 20;
     }
-    #overlay h1 {
-      font-size: clamp(1.3rem, 4.6vw, 2.35rem);
-      color: #38bdf8;
-      letter-spacing: 3.5px;
-      margin-bottom: 8px;
-      text-shadow: 0 0 22px rgba(56, 189, 248, 0.65);
+    #overlay-card {
+      max-width: 540px;
+      width: 100%;
+      background: #0b1120;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 24px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
     }
-    #overlay p {
-      max-width: 760px;
-      line-height: 1.44;
+    #ov-title {
+      margin: 0 0 10px;
+      font-size: 22px;
+      color: #38bdf8;
+    }
+    #ov-desc {
+      margin: 0 0 20px;
+      font-size: 13px;
+      line-height: 1.55;
       color: #cbd5e1;
-      margin-bottom: 14px;
-      font-size: clamp(0.66rem, 2vw, 0.84rem);
     }
     #start-btn {
-      flex-shrink: 0;
-      min-width: min(340px, 84%);
-      background: linear-gradient(180deg, #4ade80, #16a34a);
-      color: #03150a;
-      border: 2px solid #bbf7d0;
-      padding: 15px 36px;
-      font-family: inherit;
-      font-weight: 900;
-      font-size: clamp(1rem, 4vw, 1.3rem);
-      letter-spacing: 2.2px;
-      cursor: pointer;
+      background: #0284c7;
+      color: #ffffff;
+      border: none;
       border-radius: 8px;
-      touch-action: manipulation;
-      box-shadow: 0 0 34px rgba(74, 222, 128, 0.6);
+      padding: 12px 24px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
     }
-    #start-btn:hover, #start-btn:active {
-      filter: brightness(1.12);
-      transform: scale(1.03);
-    }
-    #controls {
-      width: min(980px, 100%);
-      text-align: center;
-      margin-top: 8px;
-      font-size: 0.7rem;
-      color: #94a3b8;
-    }
-    body.touch-mode #controls {
-      display: none;
-    }
+    #start-btn:hover { background: #0369a1; }
   </style>
-  <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
 </head>
 <body>
-  <div id="hud">
-    <div>FLR: <span id="flr-ui" class="sector-tag">1F</span></div>
-    <div>SIDE-Q: <span id="sideq-ui" class="quest-tag">0/3</span></div>
-    <div>D-KEYS: <span id="dkeys-ui" class="warn">1</span></div>
-    <div>M-KEYS: <span id="mkeys-ui" class="warn">0/3</span></div>
-    <div>GEAR: <span id="gear-ui" class="gear-tag">NONE</span></div>
-    <div>DECOY: <span id="noise-ui" class="noise-tag">2</span></div>
-    <div>BAT: <span id="bat-ui" class="good">100%</span></div>
-    <div>STAM: <span id="stam-ui" class="good">100%</span></div>
-    <div>PULSE: <span id="pulse-ui" class="pulse-ready">READY</span></div>
-    <div><span id="status-ui">QUIET</span></div>
-  </div>
-
-  <div id="wrap">
-    <div id="stage-3d"></div>
-    <canvas id="fx-canvas" width="980" height="550"></canvas>
-    <div id="room-banner">1F MAIN CORRIDOR</div>
-    <div id="quest-box">
-      <div style="font-weight:bold;color:#34d399;margin-bottom:2px;">QUESTS &amp; OBJECTIVES</div>
-      <div id="q-main" class="q-active">• Main: Escape (3 M-Keys / Room Pulse / 2F)</div>
-      <div id="q-side1" class="q-active">• Side 1 [Echo]: Use 2 Decoys (0/2)</div>
-      <div id="q-side2" class="q-active">• Side 2 [Searcher]: Open 6 Closets (0/6)</div>
-      <div id="q-side3" class="q-active">• Side 3 [Cells]: Take 2 Batteries (0/2)</div>
-    </div>
-    <button id="hint-btn" type="button">HINT [H]</button>
-    <button id="touch-toggle" type="button">TOUCH UI</button>
-    <div id="object-tag">3D FLOOR LAMP</div>
-    <div id="prompt">[R / CLICK] OPEN DOOR</div>
-    <div id="toast">3D DECOY DEPLOYED</div>
-    <canvas id="radar" width="116" height="116"></canvas>
-    <div id="crosshair"></div>
-
-    <div id="mobile-controls">
-      <div id="joy-base">
-        <div id="joy-stick"></div>
+  <div id="app">
+    <div id="hud-top">
+      <div class="hud-group">
+        <div class="stat">FLR: <span id="flr-ui" class="good">1F</span></div>
+        <div class="stat">STATUS: <span id="status-ui">QUIET</span></div>
+        <div class="stat">D-KEYS: <span id="dkeys-ui" class="good">1</span></div>
+        <div class="stat">M-KEYS: <span id="mkeys-ui" class="warn">0/3</span></div>
+        <div class="stat">GEAR: <span id="gear-ui" class="gear-tag">NONE</span></div>
+        <div class="stat">DECOYS: <span id="noise-ui" class="noise-tag">2</span></div>
+        <div class="stat">BAT: <span id="bat-ui" class="good">100%</span></div>
+        <div class="stat">STAM: <span id="stam-ui" class="good">100%</span></div>
+        <div class="stat">PULSE: <span id="pulse-ui" class="pulse-ready">READY</span></div>
+        <div class="stat">SIDE-Q: <span id="sideq-ui" class="quest-tag">0/3</span></div>
       </div>
-      <div id="mobile-buttons">
-        <button id="btn-interact" class="m-btn" type="button">OPEN/<br>TAKE</button>
-        <button id="btn-noise" class="m-btn" type="button">NOISE</button>
-        <button id="btn-pulse" class="m-btn" type="button">PULSE</button>
-        <button id="btn-sprint" class="m-btn" type="button">RUN</button>
-        <button id="btn-light" class="m-btn" type="button">LIGHT</button>
-        <button id="btn-look-left" class="m-btn" type="button">TURN L</button>
-        <button id="btn-look-right" class="m-btn" type="button">TURN R</button>
-        <button id="btn-duck" class="m-btn" type="button">HIDE</button>
+
+      <div id="quest-box">
+        <span id="q-side-1" class="q-active">• Side 1 [Echo]: Use 2 Decoys (0/2)</span>
+        <span id="q-side-2" class="q-active">• Side 2 [Searcher]: Open 6 Closets (0/6)</span>
+        <span id="q-side-3" class="q-active">• Side 3 [Cells]: Take 2 Batteries (0/2)</span>
+        <span id="q-main" class="q-active">• Main: Escape (0/3 Keys / Room Pulse / 2F)</span>
+      </div>
+
+      <div id="top-actions">
+        <button id="hint-btn" class="top-btn" type="button">HINT [H]</button>
+        <button id="touch-toggle" class="top-btn" type="button">TOUCH: AUTO</button>
       </div>
     </div>
 
-    <div id="overlay">
-      <h1 id="ov-title">LIGHTS OUT 3D</h1>
-      <p id="ov-desc">
-        Enter the <b>Real-Time 3D Facility</b> with <b>Grey Concrete Floors</b>, <b>2 Floors &amp; 16 Furnished Rooms</b>, <b>Main &amp; Side Quests</b>, and <b>Hints (H)</b>.<br>
-        Battery lasts longer: <b>-20% every 2 minutes</b> while flashlight is on.<br><br>
-        <b>5 Animated Endings:</b><br>
-        • <b>1. Main Gate:</b> 3 Master Keys &nbsp;|&nbsp; • <b>2. Core Overload:</b> <b>PULSE</b> in a 1F room (Absolute Cinema / Samrtness)<br>
-        • <b>3. 2F Window:</b> <b>Crowbar</b> &nbsp;|&nbsp; • <b>4. 2F Helicopter:</b> <b>Helipad Keycard</b> &nbsp;|&nbsp; • <b>5. Side-Quest Ascension:</b> Complete all 3 Side Quests!
-      </p>
-      <button id="start-btn" type="button">ENTER 3D FACILITY (1F)</button>
+    <div id="wrap">
+      <div id="stage-3d"></div>
+      <canvas id="fx-canvas"></canvas>
+      <div id="crosshair"></div>
+      <div id="room-banner">1F MAIN CORRIDOR</div>
+      <canvas id="radar-canvas" width="118" height="118"></canvas>
+      <div id="object-tag"></div>
+      <div id="prompt"></div>
+      <div id="toast"></div>
+
+      <div id="mobile-controls">
+        <div id="joy-base">
+          <div id="joy-stick"></div>
+        </div>
+        <div id="mobile-buttons">
+          <button id="btn-interact" class="m-btn" type="button">ACT</button>
+          <button id="btn-light" class="m-btn" type="button">LIGHT</button>
+          <button id="btn-sprint" class="m-btn" type="button">SPRINT</button>
+          <button id="btn-noise" class="m-btn" type="button">DECOY</button>
+          <button id="btn-pulse" class="m-btn" type="button">PULSE</button>
+          <button id="btn-duck" class="m-btn" type="button">HIDE</button>
+          <button id="btn-look-left" class="m-btn" type="button">TURN L</button>
+          <button id="btn-look-right" class="m-btn" type="button">TURN R</button>
+        </div>
+      </div>
+
+      <div id="overlay">
+        <div id="overlay-card">
+          <h1 id="ov-title">CONCRETE FACILITY // 3D SURVIVAL</h1>
+          <p id="ov-desc">
+            Move with <b>WASD / Arrows</b>, look with <b>Mouse</b> (click canvas to lock), interact with <b>R / Click</b>,
+            toggle flashlight with <b>F</b>, sprint with <b>Shift</b>, deploy decoys with <b>G</b>, and fire pulse with <b>E</b>.<br><br>
+            Explore both floors, search lockers, evade the Stalker, and uncover all <b>5 endings</b>.
+          </p>
+          <button id="start-btn" type="button">ENTER 3D FACILITY (1F)</button>
+        </div>
+      </div>
     </div>
   </div>
-
-  <div id="controls">MOVE: WASD &nbsp;|&nbsp; LOOK: Mouse &nbsp;|&nbsp; OPEN / TAKE / STAIRS: R or Click &nbsp;|&nbsp; SPRINT: Shift &nbsp;|&nbsp; DECOY: G &nbsp;|&nbsp; PULSE: E &nbsp;|&nbsp; LIGHT: F &nbsp;|&nbsp; HINT: H</div>
 
   <script>
+    const wrap = document.getElementById("wrap");
     const stage3D = document.getElementById("stage-3d");
     const fxCanvas = document.getElementById("fx-canvas");
     const fxCtx = fxCanvas.getContext("2d");
-    const wrap = document.getElementById("wrap");
-    const radarCanvas = document.getElementById("radar");
+    const radarCanvas = document.getElementById("radar-canvas");
     const rCtx = radarCanvas.getContext("2d");
 
-    const overlay = document.getElementById("overlay");
-    const ovTitle = document.getElementById("ov-title");
-    const ovDesc = document.getElementById("ov-desc");
-    const startBtn = document.getElementById("start-btn");
-    const objectTagEl = document.getElementById("object-tag");
-    const promptEl = document.getElementById("prompt");
-    const toastEl = document.getElementById("toast");
-    const roomBannerEl = document.getElementById("room-banner");
-    const hintBtn = document.getElementById("hint-btn");
-    const touchToggleBtn = document.getElementById("touch-toggle");
-
     const flrUi = document.getElementById("flr-ui");
-    const sideqUi = document.getElementById("sideq-ui");
+    const statusUi = document.getElementById("status-ui");
     const dkeysUi = document.getElementById("dkeys-ui");
     const mkeysUi = document.getElementById("mkeys-ui");
     const gearUi = document.getElementById("gear-ui");
@@ -501,12 +382,23 @@
     const batUi = document.getElementById("bat-ui");
     const stamUi = document.getElementById("stam-ui");
     const pulseUi = document.getElementById("pulse-ui");
-    const statusUi = document.getElementById("status-ui");
+    const sideqUi = document.getElementById("sideq-ui");
 
+    const qSide1El = document.getElementById("q-side-1");
+    const qSide2El = document.getElementById("q-side-2");
+    const qSide3El = document.getElementById("q-side-3");
     const qMainEl = document.getElementById("q-main");
-    const qSide1El = document.getElementById("q-side1");
-    const qSide2El = document.getElementById("q-side2");
-    const qSide3El = document.getElementById("q-side3");
+
+    const roomBannerEl = document.getElementById("room-banner");
+    const objectTagEl = document.getElementById("object-tag");
+    const promptEl = document.getElementById("prompt");
+    const toastEl = document.getElementById("toast");
+    const overlay = document.getElementById("overlay");
+    const ovTitle = document.getElementById("ov-title");
+    const ovDesc = document.getElementById("ov-desc");
+    const startBtn = document.getElementById("start-btn");
+    const touchToggleBtn = document.getElementById("touch-toggle");
+    const hintBtn = document.getElementById("hint-btn");
 
     let toastTimeout = null;
     function showToast(msg) {
@@ -518,15 +410,7 @@
       }, 2400);
     }
 
-    // --- Mobile Detection, Landscape Lock & Toggle ---
-    const isTouchDevice = ("ontouchstart" in window) || (navigator.maxTouchPoints > 0);
-    if (isTouchDevice) {
-      document.body.classList.add("touch-mode");
-      touchToggleBtn.classList.add("active");
-    }
-
     function tryLockLandscape() {
-      if (!document.body.classList.contains("touch-mode")) return;
       try {
         if (screen.orientation && typeof screen.orientation.lock === "function") {
           const p = screen.orientation.lock("landscape");
@@ -535,32 +419,35 @@
       } catch (_) {}
     }
 
+    let touchModePref = "auto";
+    function detectTouchDevice() {
+      return ("ontouchstart" in window) || (navigator.maxTouchPoints && navigator.maxTouchPoints > 0);
+    }
+    function applyTouchMode() {
+      const enabled = touchModePref === "on" || (touchModePref === "auto" && detectTouchDevice());
+      document.body.classList.toggle("touch-mode", enabled);
+      touchToggleBtn.textContent = `TOUCH: ${touchModePref.toUpperCase()}`;
+    }
     touchToggleBtn.addEventListener("click", e => {
+      e.preventDefault();
       e.stopPropagation();
-      const active = document.body.classList.toggle("touch-mode");
-      touchToggleBtn.classList.toggle("active", active);
-      if (active) {
-        tryLockLandscape();
-        if (document.pointerLockElement && document.exitPointerLock) {
-          try { document.exitPointerLock(); } catch (_) {}
-        }
-      }
-      resizeRenderer();
+      touchModePref = touchModePref === "auto" ? "on" : (touchModePref === "on" ? "off" : "auto");
+      applyTouchMode();
     });
+    applyTouchMode();
 
-    // --- Virtual Joystick & Touch Look ---
+    let keysDown = {};
     const joyBase = document.getElementById("joy-base");
     const joyStick = document.getElementById("joy-stick");
     const joyState = { active: false, id: null, x: 0, y: 0 };
     const lookTouch = { active: false, id: null, lastX: 0 };
     let touchSprinting = false;
     let touchTurnDir = 0;
-    let keysDown = {};
 
     function updateJoystickVisual(dx, dy, maxR) {
       const dist = Math.hypot(dx, dy);
-      const clamped = Math.min(dist, maxR);
       const ang = Math.atan2(dy, dx);
+      const clamped = Math.min(dist, maxR);
       const kx = dist > 0 ? Math.cos(ang) * clamped : 0;
       const ky = dist > 0 ? Math.sin(ang) * clamped : 0;
       joyStick.style.transform = `translate(${kx}px, ${ky}px)`;
@@ -768,137 +655,6 @@
     function playJumpscare() {
       [48, 55, 92, 138, 220, 440].forEach(f => playTone(f, "sawtooth", 1.1, 0.28));
     }
-
-    // --- Three.js 3D Scene Setup ---
-    const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x05070c);
-    scene.fog = new THREE.FogExp2(0x060911, 0.085);
-
-    const camera = new THREE.PerspectiveCamera(72, 980 / 550, 0.08, 42);
-    camera.rotation.order = "YXZ";
-
-    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    renderer.setSize(wrap.clientWidth || 980, wrap.clientHeight || 550);
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.15;
-    stage3D.appendChild(renderer.domElement);
-
-    function resizeRenderer() {
-      const w = wrap.clientWidth || 980;
-      const h = wrap.clientHeight || 550;
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
-      renderer.setSize(w, h);
-      fxCanvas.width = w;
-      fxCanvas.height = h;
-    }
-    window.addEventListener("resize", resizeRenderer);
-
-    const ambientLight = new THREE.AmbientLight(0x334155, 0.95);
-    scene.add(ambientLight);
-
-    const hemiLight = new THREE.HemisphereLight(0x64748b, 0x1e293b, 0.65);
-    scene.add(hemiLight);
-
-    const flashLight = new THREE.SpotLight(0xe0f2fe, 5.2, 15.5, Math.PI * 0.24, 0.55, 1.3);
-    flashLight.position.set(0, 0, 0);
-    flashLight.target.position.set(0, -0.08, -6);
-    camera.add(flashLight);
-    camera.add(flashLight.target);
-    scene.add(camera);
-
-    const viewmodelGroup = new THREE.Group();
-    viewmodelGroup.position.set(0.28, -0.24, -0.45);
-    const vmBody = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.032, 0.038, 0.26, 12),
-      new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.4, metalness: 0.7 })
-    );
-    vmBody.rotation.x = Math.PI * 0.48;
-    viewmodelGroup.add(vmBody);
-
-    const vmLens = new THREE.Mesh(
-      new THREE.CircleGeometry(0.028, 12),
-      new THREE.MeshBasicMaterial({ color: 0x7dd3fc })
-    );
-    vmLens.position.set(0, 0.004, -0.132);
-    vmLens.rotation.y = Math.PI;
-    viewmodelGroup.add(vmLens);
-
-    const vmCrowbar = new THREE.Mesh(
-      new THREE.BoxGeometry(0.022, 0.022, 0.34),
-      new THREE.MeshStandardMaterial({ color: 0xf97316, roughness: 0.35, metalness: 0.6 })
-    );
-    vmCrowbar.position.set(-0.04, 0.03, -0.06);
-    vmCrowbar.visible = false;
-    viewmodelGroup.add(vmCrowbar);
-    camera.add(viewmodelGroup);
-
-    const concreteFloorMat = new THREE.MeshStandardMaterial({
-      color: 0x64748b,
-      roughness: 0.88,
-      metalness: 0.08
-    });
-    const concreteGridLineMat = new THREE.LineBasicMaterial({
-      color: 0x334155,
-      transparent: true,
-      opacity: 0.35
-    });
-    const ceilingMat = new THREE.MeshStandardMaterial({
-      color: 0x0f172a,
-      roughness: 0.95,
-      metalness: 0.05
-    });
-    const hallWallMat = new THREE.MeshStandardMaterial({
-      color: 0x293548,
-      roughness: 0.78,
-      metalness: 0.15
-    });
-    const roomWallMat = new THREE.MeshStandardMaterial({
-      color: 0x1f423f,
-      roughness: 0.82,
-      metalness: 0.1
-    });
-    const doorUnlockedMat = new THREE.MeshStandardMaterial({
-      color: 0x4c3629,
-      roughness: 0.65,
-      metalness: 0.12
-    });
-    const doorLockedMat = new THREE.MeshStandardMaterial({
-      color: 0x7f1d1d,
-      roughness: 0.55,
-      metalness: 0.25
-    });
-    const exitLockedMat = new THREE.MeshStandardMaterial({
-      color: 0x991b1b,
-      emissive: 0x450a0a,
-      roughness: 0.4,
-      metalness: 0.6
-    });
-    const exitUnlockedMat = new THREE.MeshStandardMaterial({
-      color: 0x16a34a,
-      emissive: 0x14532d,
-      roughness: 0.35,
-      metalness: 0.6
-    });
-    const stairMat = new THREE.MeshStandardMaterial({
-      color: 0x0284c7,
-      emissive: 0x0c4a6e,
-      roughness: 0.45,
-      metalness: 0.4
-    });
-    const windowEscapeMat = new THREE.MeshStandardMaterial({
-      color: 0x38bdf8,
-      emissive: 0x0369a1,
-      roughness: 0.25,
-      metalness: 0.3
-    });
-    const helipadDoorMat = new THREE.MeshStandardMaterial({
-      color: 0xeab308,
-      emissive: 0x713f12,
-      roughness: 0.4,
-      metalness: 0.5
-    });
 
     const PROP_NAMES = {
       floorLamp: "3D FLOOR LAMP",
@@ -1112,7 +868,6 @@
     let jumpscareTimer = 0;
     let pulseWaveTimer = 0;
     let escapeAnim = null;
-    let keysDown = {};
 
     let player, monster;
     let doorKeys = 1;
@@ -1129,6 +884,7 @@
     let activeInteraction = null;
     let lookedPropName = null;
 
+    // --- Three.js 3D Scene Setup ---
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0x05070c);
     scene.fog = new THREE.FogExp2(0x060911, 0.085);
@@ -1258,24 +1014,6 @@
       roughness: 0.4,
       metalness: 0.5
     });
-
-    const PROP_NAMES = {
-      floorLamp: "3D FLOOR LAMP",
-      roundRug: "3D FLOOR RUG",
-      stool: "3D STOOL",
-      teddyBear: "3D TEDDY BEAR",
-      bookshelf: "3D BOOKSHELF",
-      bed: "3D BED",
-      island: "3D KITCHEN ISLAND",
-      stove: "3D STOVE",
-      fridge: "3D REFRIGERATOR",
-      sink: "3D SINK",
-      tub: "3D BATHTUB",
-      washer: "3D WASHING MACHINE",
-      dryer: "3D DRYER",
-      rack: "3D STORAGE RACK",
-      detergentShelf: "3D SUPPLY SHELF"
-    };
 
     const worldGroup = new THREE.Group();
     scene.add(worldGroup);
@@ -2132,7 +1870,7 @@
       overlay.style.display = "flex";
     }
 
-    function renderEscapeCutscene(dt) {
+    function renderEscapeCutscene() {
       const W = fxCanvas.width;
       const H = fxCanvas.height;
       const t = escapeAnim.timer;
@@ -2659,274 +2397,4 @@
             rx = Math.floor(Math.random() * (fl.mapGrid[0].length - 2)) + 1.5;
             ry = Math.floor(Math.random() * (fl.mapGrid.length - 2)) + 1.5;
             tries++;
-          } while (isBlocked(rx, ry, false) && tries < 60);
-          monster.targetX = rx;
-          monster.targetY = ry;
-        }
-
-        const mSpd = monster.chasing ? monster.chaseSpeed : monster.patrolSpeed;
-        const mAng = Math.atan2(monster.targetY - monster.y, monster.targetX - monster.x);
-        moveWithSlide(monster, Math.cos(mAng) * mSpd * dt, Math.sin(mAng) * mSpd * dt, 0.2, true);
-
-        if (dist < 6.8 || monster.chasing) {
-          monsterStepTimer -= dt * (monster.chasing ? 4.4 : 1.9);
-          if (monsterStepTimer <= 0) {
-            const vol = Math.min(0.28, (6.8 / Math.max(1, dist)) * 0.14);
-            playTone(52, "sine", 0.14, vol);
-            monsterStepTimer = 1;
-          }
-          statusUi.textContent = monster.chasing ? "RUN!" : "NEARBY";
-          statusUi.className = "danger";
-        } else if (isHiding) {
-          statusUi.textContent = "HIDDEN";
-          statusUi.className = "hide-tag";
-        } else {
-          statusUi.textContent = "QUIET";
-          statusUi.className = "";
-        }
-
-        if (dist < 0.52) {
-          running = false;
-          jumpscareTimer = 0.85;
-          playJumpscare();
-          return;
-        }
-      }
-
-      updateHUD();
-    }
-
-    function renderRadar() {
-      const fl = getActiveFloor();
-      const rw = radarCanvas.width;
-      const rh = radarCanvas.height;
-      const cx = rw / 2;
-      const cy = rh / 2;
-      const radius = rw / 2 - 4;
-      const scale = 8.5;
-
-      rCtx.clearRect(0, 0, rw, rh);
-      rCtx.save();
-      rCtx.beginPath();
-      rCtx.arc(cx, cy, radius, 0, Math.PI * 2);
-      rCtx.clip();
-
-      rCtx.fillStyle = "rgba(5, 10, 14, 0.92)";
-      rCtx.fillRect(0, 0, rw, rh);
-
-      const sweep = (performance.now() * 0.0025) % (Math.PI * 2);
-      rCtx.strokeStyle = "rgba(56, 189, 248, 0.35)";
-      rCtx.beginPath();
-      rCtx.moveTo(cx, cy);
-      rCtx.lineTo(cx + Math.cos(sweep) * radius, cy + Math.sin(sweep) * radius);
-      rCtx.stroke();
-
-      rCtx.strokeStyle = "rgba(56, 189, 248, 0.2)";
-      rCtx.beginPath();
-      rCtx.arc(cx, cy, radius * 0.5, 0, Math.PI * 2);
-      rCtx.stroke();
-
-      const cos = Math.cos(-player.angle - Math.PI / 2);
-      const sin = Math.sin(-player.angle - Math.PI / 2);
-
-      function toRadar(wx, wy) {
-        const dx = wx - player.x;
-        const dy = wy - player.y;
-        return {
-          x: cx + (dx * cos - dy * sin) * scale,
-          y: cy + (dx * sin + dy * cos) * scale
-        };
-      }
-
-      fl.closets.forEach(cl => {
-        if (cl.taken) return;
-        const pt = toRadar(cl.x, cl.y);
-        rCtx.fillStyle = cl.opened && cl.loot !== "empty" ? "#facc15" : "#38bdf8";
-        rCtx.fillRect(pt.x - 2.2, pt.y - 2.2, 4.4, 4.4);
-      });
-
-      activeDecoys.forEach(dec => {
-        const pt = toRadar(dec.x, dec.y);
-        rCtx.fillStyle = "#f472b6";
-        rCtx.beginPath();
-        rCtx.arc(pt.x, pt.y, 3.2, 0, Math.PI * 2);
-        rCtx.fill();
-      });
-
-      for (let r = 0; r < fl.mapGrid.length; r++) {
-        for (let c = 0; c < fl.mapGrid[0].length; c++) {
-          const cell = fl.mapGrid[r][c];
-          if (cell === 2 || cell === 6 || cell === 7 || cell === 8) {
-            const pt = toRadar(c + 0.5, r + 0.5);
-            rCtx.fillStyle = cell === 6 ? "#38bdf8" : (cell === 7 ? "#facc15" : (cell === 8 ? "#c084fc" : "#4ade80"));
-            rCtx.fillRect(pt.x - 3, pt.y - 3, 6, 6);
-          }
-        }
-      }
-
-      const mDist = Math.hypot(monster.x - player.x, monster.y - player.y);
-      if (mDist < 7.5 || monster.chasing) {
-        const mPt = toRadar(monster.x, monster.y);
-        rCtx.fillStyle = monster.stunTimer > 0 ? "#38bdf8" : "#ef4444";
-        rCtx.beginPath();
-        rCtx.arc(mPt.x, mPt.y, 4, 0, Math.PI * 2);
-        rCtx.fill();
-      }
-
-      rCtx.fillStyle = isHiding ? "#a78bfa" : "#ffffff";
-      rCtx.beginPath();
-      rCtx.arc(cx, cy, 3, 0, Math.PI * 2);
-      rCtx.fill();
-
-      rCtx.restore();
-    }
-
-    function renderFrame(dt) {
-      if (escapeAnim) {
-        renderEscapeCutscene(dt);
-        return;
-      }
-
-      fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
-
-      if (jumpscareTimer > 0) {
-        const W = fxCanvas.width;
-        const H = fxCanvas.height;
-        fxCtx.fillStyle = Math.random() < 0.5 ? "#7f1d1d" : "#09090b";
-        fxCtx.fillRect(0, 0, W, H);
-        const shakeX = (Math.random() - 0.5) * 44;
-        const shakeY = (Math.random() - 0.5) * 44;
-
-        fxCtx.fillStyle = "#000";
-        fxCtx.beginPath();
-        fxCtx.arc(W / 2 + shakeX, H / 2 + shakeY, 190, 0, Math.PI * 2);
-        fxCtx.fill();
-
-        fxCtx.fillStyle = "#38bdf8";
-        fxCtx.beginPath();
-        fxCtx.arc(W / 2 - 65 + shakeX, H / 2 - 35 + shakeY, 26, 0, Math.PI * 2);
-        fxCtx.arc(W / 2 + 65 + shakeX, H / 2 - 35 + shakeY, 26, 0, Math.PI * 2);
-        fxCtx.fill();
-
-        fxCtx.fillStyle = "#ef4444";
-        fxCtx.fillRect(W / 2 - 75 + shakeX, H / 2 + 45 + shakeY, 150, 55);
-        return;
-      }
-
-      const bobY = Math.sin(bobTimer) * 0.045;
-      const bobRoll = Math.cos(bobTimer * 0.5) * 0.015;
-      camera.position.set(player.x, (isHiding ? 1.05 : 1.52) + bobY, player.y);
-      camera.rotation.y = -player.angle + Math.PI / 2;
-      camera.rotation.z = bobRoll;
-
-      const flicker = player.flashlight && player.battery > 0 && !isHiding
-        ? (player.battery < 18 && Math.random() < 0.25 ? 2.2 : 5.4)
-        : 0;
-      flashLight.intensity = flicker;
-      vmLens.material.color.setHex(flicker > 0 ? 0x7dd3fc : 0x1e293b);
-      viewmodelGroup.position.y = -0.24 + Math.sin(bobTimer) * 0.012;
-
-      monsterGroup.position.set(monster.x, 0, monster.y);
-      monsterGroup.rotation.y = Math.atan2(player.x - monster.x, player.y - monster.y);
-      eyeMat.color.setHex(monster.stunTimer > 0 ? 0x38bdf8 : (monster.chasing ? 0xef4444 : 0xfacc15));
-
-      renderer.render(scene, camera);
-
-      const W = fxCanvas.width;
-      const H = fxCanvas.height;
-
-      if (pulseWaveTimer > 0) {
-        const alpha = pulseWaveTimer / 0.7;
-        fxCtx.strokeStyle = `rgba(56, 189, 248, ${alpha * 0.85})`;
-        fxCtx.lineWidth = 5;
-        fxCtx.beginPath();
-        fxCtx.arc(W / 2, H / 2, (1 - alpha) * 340 + 30, 0, Math.PI * 2);
-        fxCtx.stroke();
-      }
-
-      if (monster.chasing && monster.stunTimer <= 0) {
-        const dist = Math.hypot(player.x - monster.x, player.y - monster.y);
-        const pulse = 0.25 + Math.max(0, (5 - dist) / 5) * 0.35;
-        const grad = fxCtx.createRadialGradient(W / 2, H / 2, W * 0.25, W / 2, H / 2, W * 0.65);
-        grad.addColorStop(0, "rgba(220, 38, 38, 0)");
-        grad.addColorStop(1, `rgba(220, 38, 38, ${pulse})`);
-        fxCtx.fillStyle = grad;
-        fxCtx.fillRect(0, 0, W, H);
-      }
-
-      renderRadar();
-    }
-
-    let lastTime = performance.now();
-    function loop(ts) {
-      const dt = Math.min(0.05, Math.max(0, (ts - lastTime) / 1000));
-      lastTime = ts;
-      update(dt);
-      renderFrame(dt);
-      requestAnimationFrame(loop);
-    }
-
-    function beginGameSession() {
-      initAudio();
-      tryLockLandscape();
-      resizeRenderer();
-      initNewGame();
-
-      overlay.style.display = "none";
-      running = true;
-      lastTime = performance.now();
-      showToast("ENTERED 3D FACILITY (1F) // PRESS [H] FOR HINTS");
-    }
-
-    window.addEventListener("keydown", e => {
-      const k = e.key.toLowerCase();
-      keysDown[k] = true;
-      if (!running && (k === "enter" || k === " ") && overlay.style.display !== "none") {
-        e.preventDefault();
-        beginGameSession();
-        return;
-      }
-      if (k === "h" && running) giveHint();
-      if (k === "f" && running && player.battery > 0 && !isHiding) {
-        player.flashlight = !player.flashlight;
-        playTone(900, "square", 0.04, 0.1);
-        showToast(player.flashlight ? "FLASHLIGHT ON" : "FLASHLIGHT OFF");
-      }
-      if (k === "g" && running) deployNoiseDecoy();
-      if (k === "e" && running) triggerPulse();
-      if (k === "r" && running) interact();
-    });
-    window.addEventListener("keyup", e => keysDown[e.key.toLowerCase()] = false);
-
-    document.addEventListener("mousemove", e => {
-      if (document.pointerLockElement === renderer.domElement && running) {
-        player.angle -= e.movementX * 0.0028;
-      }
-    });
-
-    wrap.addEventListener("click", e => {
-      if (e.target.closest("#touch-toggle") || e.target.closest("#hint-btn") || e.target.closest("#mobile-controls") || e.target.closest("#overlay")) return;
-      if (!running || document.body.classList.contains("touch-mode")) return;
-      if (document.pointerLockElement !== renderer.domElement && renderer.domElement.requestPointerLock) {
-        try {
-          const res = renderer.domElement.requestPointerLock();
-          if (res && typeof res.catch === "function") res.catch(() => {});
-        } catch (_) {}
-      } else {
-        interact();
-      }
-    });
-
-    startBtn.addEventListener("click", e => {
-      e.preventDefault();
-      e.stopPropagation();
-      beginGameSession();
-    });
-
-    resizeRenderer();
-    initNewGame();
-    lastTime = performance.now();
-    requestAnimationFrame(loop);
-  </script>
-</body>
-</html>
+          } while (isBlocked(rx, ry, false) && tries < 60
