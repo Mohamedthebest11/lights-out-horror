@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>LIGHTS OUT 3D // Full 3D Facility, New Gear &amp; Cutscenes</title>
+  <title>LIGHTS OUT 3D // Quests, Hints &amp; 5 Endings</title>
   <style>
     * {
       box-sizing: border-box;
@@ -47,8 +47,8 @@
       border: 1px solid rgba(255, 255, 255, 0.14);
       border-bottom: none;
       border-radius: 6px 6px 0 0;
-      font-size: clamp(0.58rem, 1.5vw, 0.76rem);
-      letter-spacing: 0.4px;
+      font-size: clamp(0.56rem, 1.45vw, 0.74rem);
+      letter-spacing: 0.35px;
       box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.65);
       z-index: 10;
     }
@@ -60,7 +60,7 @@
       border-top: none;
       padding: 4px 8px;
       gap: 3px 6px;
-      font-size: 0.54rem;
+      font-size: 0.52rem;
     }
     .danger { color: #f87171; font-weight: bold; text-shadow: 0 0 8px rgba(239, 68, 68, 0.55); }
     .good { color: #4ade80; text-shadow: 0 0 6px rgba(34, 197, 94, 0.4); }
@@ -70,6 +70,7 @@
     .hide-tag { color: #a78bfa; font-weight: bold; }
     .gear-tag { color: #fb923c; font-weight: bold; }
     .noise-tag { color: #f472b6; font-weight: bold; }
+    .quest-tag { color: #34d399; font-weight: bold; }
 
     #wrap {
       position: relative;
@@ -123,7 +124,7 @@
     }
     #object-tag {
       position: absolute;
-      top: 42%;
+      top: 41%;
       left: 50%;
       transform: translateX(-50%);
       background: rgba(9, 13, 20, 0.9);
@@ -157,24 +158,50 @@
       z-index: 6;
       white-space: nowrap;
     }
+    #quest-box {
+      position: absolute;
+      top: 42px;
+      left: 12px;
+      max-width: 310px;
+      background: rgba(8, 12, 19, 0.84);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      border-radius: 5px;
+      padding: 6px 9px;
+      font-size: clamp(0.56rem, 1.4vw, 0.68rem);
+      line-height: 1.38;
+      color: #d1fae5;
+      pointer-events: none;
+      z-index: 5;
+    }
+    body.touch-mode #quest-box {
+      top: 32px;
+      left: 8px;
+      max-width: 205px;
+      padding: 4px 6px;
+      font-size: 0.5rem;
+    }
+    .q-done { color: #4ade80; text-decoration: line-through; opacity: 0.85; }
+    .q-active { color: #fef08a; }
+
     #toast {
       position: absolute;
       bottom: 14px;
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(12, 16, 24, 0.94);
+      background: rgba(12, 16, 24, 0.95);
       backdrop-filter: blur(4px);
-      border: 1px solid rgba(74, 222, 128, 0.6);
+      border: 1px solid rgba(74, 222, 128, 0.65);
       box-shadow: 0 4px 18px rgba(0, 0, 0, 0.85);
       color: #bbf7d0;
-      padding: 5px 14px;
-      font-size: clamp(0.66rem, 1.8vw, 0.8rem);
+      padding: 6px 14px;
+      font-size: clamp(0.64rem, 1.75vw, 0.78rem);
       border-radius: 4px;
       pointer-events: none;
       opacity: 0;
       transition: opacity 0.25s;
       z-index: 6;
-      white-space: nowrap;
+      max-width: 90%;
+      text-align: center;
     }
     #room-banner {
       position: absolute;
@@ -190,6 +217,23 @@
       border-radius: 0 4px 4px 0;
       pointer-events: none;
       z-index: 5;
+    }
+    #hint-btn {
+      position: absolute;
+      top: 10px;
+      right: 84px;
+      background: rgba(16, 24, 38, 0.92);
+      color: #fde047;
+      border: 1px solid rgba(250, 204, 21, 0.55);
+      padding: 4px 9px;
+      font-family: inherit;
+      font-size: 0.64rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+      cursor: pointer;
+      z-index: 8;
+      border-radius: 4px;
+      touch-action: manipulation;
     }
     #touch-toggle {
       position: absolute;
@@ -326,11 +370,11 @@
       text-shadow: 0 0 22px rgba(56, 189, 248, 0.65);
     }
     #overlay p {
-      max-width: 740px;
+      max-width: 760px;
       line-height: 1.44;
       color: #cbd5e1;
       margin-bottom: 14px;
-      font-size: clamp(0.68rem, 2.1vw, 0.86rem);
+      font-size: clamp(0.66rem, 2vw, 0.84rem);
     }
     #start-btn {
       flex-shrink: 0;
@@ -368,6 +412,7 @@
 <body>
   <div id="hud">
     <div>FLR: <span id="flr-ui" class="sector-tag">1F</span></div>
+    <div>SIDE-Q: <span id="sideq-ui" class="quest-tag">0/3</span></div>
     <div>D-KEYS: <span id="dkeys-ui" class="warn">1</span></div>
     <div>M-KEYS: <span id="mkeys-ui" class="warn">0/3</span></div>
     <div>GEAR: <span id="gear-ui" class="gear-tag">NONE</span></div>
@@ -382,6 +427,14 @@
     <div id="stage-3d"></div>
     <canvas id="fx-canvas" width="980" height="550"></canvas>
     <div id="room-banner">1F MAIN CORRIDOR</div>
+    <div id="quest-box">
+      <div style="font-weight:bold;color:#34d399;margin-bottom:2px;">QUESTS &amp; OBJECTIVES</div>
+      <div id="q-main" class="q-active">• Main: Escape (3 M-Keys / Room Pulse / 2F)</div>
+      <div id="q-side1" class="q-active">• Side 1 [Echo]: Use 2 Decoys (0/2)</div>
+      <div id="q-side2" class="q-active">• Side 2 [Searcher]: Open 6 Closets (0/6)</div>
+      <div id="q-side3" class="q-active">• Side 3 [Cells]: Take 2 Batteries (0/2)</div>
+    </div>
+    <button id="hint-btn" type="button">HINT [H]</button>
     <button id="touch-toggle" type="button">TOUCH UI</button>
     <div id="object-tag">3D FLOOR LAMP</div>
     <div id="prompt">[R / CLICK] OPEN DOOR</div>
@@ -408,17 +461,17 @@
     <div id="overlay">
       <h1 id="ov-title">LIGHTS OUT 3D</h1>
       <p id="ov-desc">
-        Full <b>Real-Time 3D Facility</b> with <b>Grey Concrete Floors</b>, <b>2 Floors &amp; 16 Furnished Rooms</b>, dynamic spotlighting, and <b>3D Noise Decoys (G)</b> to lure the Stalker away.<br>
+        Enter the <b>Real-Time 3D Facility</b> with <b>Grey Concrete Floors</b>, <b>2 Floors &amp; 16 Furnished Rooms</b>, <b>Main &amp; Side Quests</b>, and <b>Hints (H)</b>.<br>
         Battery lasts longer: <b>-20% every 2 minutes</b> while flashlight is on.<br><br>
-        <b>4 Animated Endings:</b><br>
-        • <b>1F Exit Gate:</b> 3 Master Keys &nbsp;|&nbsp; • <b>1F Core Overload:</b> <b>PULSE</b> inside a room on 1F (Absolute Cinema / Samrtness)<br>
-        • <b>2F Window Escape:</b> Find <b>Crowbar</b> &amp; pry open window &nbsp;|&nbsp; • <b>2F Helicopter:</b> Find <b>Helipad Keycard</b> &amp; board chopper
+        <b>5 Animated Endings:</b><br>
+        • <b>1. Main Gate:</b> 3 Master Keys &nbsp;|&nbsp; • <b>2. Core Overload:</b> <b>PULSE</b> in a 1F room (Absolute Cinema / Samrtness)<br>
+        • <b>3. 2F Window:</b> <b>Crowbar</b> &nbsp;|&nbsp; • <b>4. 2F Helicopter:</b> <b>Helipad Keycard</b> &nbsp;|&nbsp; • <b>5. Side-Quest Ascension:</b> Complete all 3 Side Quests!
       </p>
       <button id="start-btn" type="button">ENTER 3D FACILITY (1F)</button>
     </div>
   </div>
 
-  <div id="controls">MOVE: WASD &nbsp;|&nbsp; LOOK: Mouse &nbsp;|&nbsp; OPEN / TAKE / STAIRS: R or Click &nbsp;|&nbsp; SPRINT: Shift &nbsp;|&nbsp; DECOY: G &nbsp;|&nbsp; PULSE: E &nbsp;|&nbsp; LIGHT: F</div>
+  <div id="controls">MOVE: WASD &nbsp;|&nbsp; LOOK: Mouse &nbsp;|&nbsp; OPEN / TAKE / STAIRS: R or Click &nbsp;|&nbsp; SPRINT: Shift &nbsp;|&nbsp; DECOY: G &nbsp;|&nbsp; PULSE: E &nbsp;|&nbsp; LIGHT: F &nbsp;|&nbsp; HINT: H</div>
 
   <script>
     const stage3D = document.getElementById("stage-3d");
@@ -436,9 +489,11 @@
     const promptEl = document.getElementById("prompt");
     const toastEl = document.getElementById("toast");
     const roomBannerEl = document.getElementById("room-banner");
+    const hintBtn = document.getElementById("hint-btn");
     const touchToggleBtn = document.getElementById("touch-toggle");
 
     const flrUi = document.getElementById("flr-ui");
+    const sideqUi = document.getElementById("sideq-ui");
     const dkeysUi = document.getElementById("dkeys-ui");
     const mkeysUi = document.getElementById("mkeys-ui");
     const gearUi = document.getElementById("gear-ui");
@@ -448,6 +503,11 @@
     const pulseUi = document.getElementById("pulse-ui");
     const statusUi = document.getElementById("status-ui");
 
+    const qMainEl = document.getElementById("q-main");
+    const qSide1El = document.getElementById("q-side1");
+    const qSide2El = document.getElementById("q-side2");
+    const qSide3El = document.getElementById("q-side3");
+
     let toastTimeout = null;
     function showToast(msg) {
       toastEl.textContent = msg;
@@ -455,7 +515,7 @@
       clearTimeout(toastTimeout);
       toastTimeout = setTimeout(() => {
         toastEl.style.opacity = "0";
-      }, 1900);
+      }, 2400);
     }
 
     // --- Mobile Detection, Landscape Lock & Toggle ---
@@ -564,7 +624,7 @@
       if (!running) return;
       for (let i = 0; i < e.changedTouches.length; i++) {
         const t = e.changedTouches[i];
-        if (t.target.closest("#joy-base") || t.target.closest("#mobile-buttons") || t.target.closest("#touch-toggle") || t.target.closest("#overlay")) continue;
+        if (t.target.closest("#joy-base") || t.target.closest("#mobile-buttons") || t.target.closest("#touch-toggle") || t.target.closest("#hint-btn") || t.target.closest("#overlay")) continue;
         if (!lookTouch.active) {
           lookTouch.active = true;
           lookTouch.id = t.identifier;
@@ -607,6 +667,7 @@
 
     btnInteract.addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); interact(); });
     btnNoise.addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); deployNoiseDecoy(); });
+    hintBtn.addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); giveHint(); });
     btnLight.addEventListener("click", e => {
       e.preventDefault(); e.stopPropagation();
       if (running && player.battery > 0 && !isHiding) {
@@ -698,6 +759,9 @@
     function playVictoryFanfare() {
       [330, 440, 554, 659].forEach((f, idx) => setTimeout(() => playTone(f, "triangle", 0.28, 0.17), idx * 90));
     }
+    function playAscensionChord() {
+      [261.6, 392.0, 523.25, 659.25, 783.99].forEach((f, idx) => setTimeout(() => playTone(f, "sine", 0.45, 0.16), idx * 80));
+    }
     function playCoreOverloadSound() {
       [220, 330, 494, 660, 880].forEach((f, idx) => setTimeout(() => playTone(f, "sawtooth", 0.35, 0.18), idx * 75));
     }
@@ -731,7 +795,6 @@
     }
     window.addEventListener("resize", resizeRenderer);
 
-    // Lights
     const ambientLight = new THREE.AmbientLight(0x334155, 0.95);
     scene.add(ambientLight);
 
@@ -745,7 +808,6 @@
     camera.add(flashLight.target);
     scene.add(camera);
 
-    // 3D First-person viewmodel (flashlight / crowbar)
     const viewmodelGroup = new THREE.Group();
     viewmodelGroup.position.set(0.28, -0.24, -0.45);
     const vmBody = new THREE.Mesh(
@@ -772,7 +834,6 @@
     viewmodelGroup.add(vmCrowbar);
     camera.add(viewmodelGroup);
 
-    // Shared 3D Materials
     const concreteFloorMat = new THREE.MeshStandardMaterial({
       color: 0x64748b,
       roughness: 0.88,
@@ -857,7 +918,6 @@
       detergentShelf: "3D SUPPLY SHELF"
     };
 
-    // --- 2 Full Floors, Each with 8 Furnished Rooms ---
     const FLOOR_CONFIGS = [
       {
         id: 0,
@@ -1049,7 +1109,6 @@
     let running = false;
     let levelFinished = false;
     let pendingOverlayMode = null;
-    let startingLock = false;
     let jumpscareTimer = 0;
     let pulseWaveTimer = 0;
     let escapeAnim = null;
@@ -1059,6 +1118,10 @@
     let doorKeys = 1;
     let masterKeys = 0;
     let noiseDecoys = 2;
+    let decoysUsed = 0;
+    let closetsOpened = 0;
+    let batteriesCollected = 0;
+    let sideQuestAscensionTriggered = false;
     let activeDecoys = [];
     let hasCrowbar = false;
     let hasHelipadCard = false;
@@ -1066,11 +1129,9 @@
     let activeInteraction = null;
     let lookedPropName = null;
 
-    // 3D dynamic world group
     const worldGroup = new THREE.Group();
     scene.add(worldGroup);
 
-    // 3D Monster rig
     const monsterGroup = new THREE.Group();
     const monsterBody = new THREE.Mesh(
       new THREE.CapsuleGeometry(0.28, 0.95, 8, 16),
@@ -1097,10 +1158,7 @@
     function createProp3D(kind) {
       const g = new THREE.Group();
       if (kind === "roundRug") {
-        const rug = new THREE.Mesh(
-          new THREE.CylinderGeometry(0.62, 0.62, 0.02, 24),
-          new THREE.MeshStandardMaterial({ color: 0x6b21a8, roughness: 0.9 })
-        );
+        const rug = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.62, 0.02, 24), new THREE.MeshStandardMaterial({ color: 0x6b21a8, roughness: 0.9 }));
         rug.position.y = 0.01;
         g.add(rug);
       } else if (kind === "floorLamp") {
@@ -1173,37 +1231,23 @@
       const cols = fl.mapGrid[0].length;
       const wallHeight = 2.4;
 
-      // Grey concrete floor across Floor 1 and Floor 2
-      const floorPlane = new THREE.Mesh(
-        new THREE.PlaneGeometry(cols, rows),
-        concreteFloorMat
-      );
+      const floorPlane = new THREE.Mesh(new THREE.PlaneGeometry(cols, rows), concreteFloorMat);
       floorPlane.rotation.x = -Math.PI / 2;
       floorPlane.position.set(cols / 2, 0, rows / 2);
       worldGroup.add(floorPlane);
 
-      // Subtle concrete slab grid lines
       const gridPoints = [];
-      for (let c = 0; c <= cols; c++) {
-        gridPoints.push(c, 0.005, 0, c, 0.005, rows);
-      }
-      for (let r = 0; r <= rows; r++) {
-        gridPoints.push(0, 0.005, r, cols, 0.005, r);
-      }
+      for (let c = 0; c <= cols; c++) gridPoints.push(c, 0.005, 0, c, 0.005, rows);
+      for (let r = 0; r <= rows; r++) gridPoints.push(0, 0.005, r, cols, 0.005, r);
       const gridGeo = new THREE.BufferGeometry();
       gridGeo.setAttribute("position", new THREE.Float32BufferAttribute(gridPoints, 3));
       worldGroup.add(new THREE.LineSegments(gridGeo, concreteGridLineMat));
 
-      // Ceiling
-      const ceilPlane = new THREE.Mesh(
-        new THREE.PlaneGeometry(cols, rows),
-        ceilingMat
-      );
+      const ceilPlane = new THREE.Mesh(new THREE.PlaneGeometry(cols, rows), ceilingMat);
       ceilPlane.rotation.x = Math.PI / 2;
       ceilPlane.position.set(cols / 2, wallHeight, rows / 2);
       worldGroup.add(ceilPlane);
 
-      // Walls, doors & portals
       const wallBoxGeo = new THREE.BoxGeometry(1, wallHeight, 1);
       const doorBoxGeo = new THREE.BoxGeometry(0.92, wallHeight * 0.92, 0.22);
 
@@ -1244,14 +1288,12 @@
         }
       }
 
-      // 3D Props
       fl.props.forEach(pr => {
         const p3 = createProp3D(pr.kind);
         p3.position.set(pr.x, 0, pr.y);
         worldGroup.add(p3);
       });
 
-      // 3D Closets & Loot Beacons
       fl.closets.forEach(cl => {
         const cg = new THREE.Group();
         cg.position.set(cl.x, 0, cl.y);
@@ -1286,13 +1328,12 @@
             new THREE.MeshBasicMaterial({ color: colors[cl.loot] || 0xfef08a })
           );
           orb.position.set(cl.x, 0.95, cl.y);
-          orb.visible = false;
+          orb.visible = cl.opened;
           worldGroup.add(orb);
           lootMeshes.push({ data: cl, mesh: orb });
         }
       });
 
-      // Loose battery pickups
       fl.looseItems.forEach(sp => {
         if (sp.taken) return;
         const orb = new THREE.Mesh(
@@ -1352,9 +1393,14 @@
       doorKeys = 1;
       masterKeys = 0;
       noiseDecoys = 2;
+      decoysUsed = 0;
+      closetsOpened = 0;
+      batteriesCollected = 0;
+      sideQuestAscensionTriggered = false;
       clearDecoyMeshes();
       hasCrowbar = false;
       hasHelipadCard = false;
+      vmCrowbar.visible = false;
       isHiding = false;
       levelFinished = false;
       pendingOverlayMode = null;
@@ -1396,6 +1442,49 @@
       updateHUD();
     }
 
+    function getSideQuestsCompleted() {
+      let done = 0;
+      if (decoysUsed >= 2) done++;
+      if (closetsOpened >= 6) done++;
+      if (batteriesCollected >= 2) done++;
+      return done;
+    }
+
+    function checkSideQuestAscension() {
+      if (sideQuestAscensionTriggered) return false;
+      if (getSideQuestsCompleted() >= 3) {
+        sideQuestAscensionTriggered = true;
+        startEscapeAnimation("sideQuestAscension", "endingSideQuestAscension");
+        return true;
+      }
+      return false;
+    }
+
+    function giveHint() {
+      if (!running) return;
+      if (decoysUsed < 2) {
+        showToast("HINT: Press [G] twice to deploy 2 Noise Decoys for Side Quest 1!");
+        return;
+      }
+      if (closetsOpened < 6) {
+        showToast(`HINT: Open closets/lockers with [R] (${closetsOpened}/6 opened for Side Quest 2).`);
+        return;
+      }
+      if (batteriesCollected < 2) {
+        showToast(`HINT: Collect 2 Batteries from closets or hallway (${batteriesCollected}/2 for Side Quest 3).`);
+        return;
+      }
+      if (currentFloor === 0 && masterKeys < MASTER_KEYS_NEEDED) {
+        showToast("HINT: Head south to stairs (y=20, x=11) for 2F Crowbar/Keycard, or grab 3 Master Keys!");
+        return;
+      }
+      if (currentFloor === 1 && !hasCrowbar && !hasHelipadCard) {
+        showToast("HINT: Check 2F Tool Workshop (left-middle) for Crowbar or 2F Helipad Control (top-right) for Keycard!");
+        return;
+      }
+      showToast("HINT: Use [E] PULSE inside a 1F room for Core Overload, or reach your matching exit!");
+    }
+
     function switchFloor(targetFloor) {
       currentFloor = targetFloor;
       player.x = 11.0;
@@ -1435,8 +1524,12 @@
     }
 
     function deployNoiseDecoy() {
-      if (!running || noiseDecoys <= 0) return;
+      if (!running || noiseDecoys <= 0) {
+        if (running) showToast("NO DECOYS LEFT!");
+        return;
+      }
       noiseDecoys--;
+      decoysUsed++;
       const dx = player.x + Math.cos(player.angle) * 1.4;
       const dy = player.y + Math.sin(player.angle) * 1.4;
       const tx = isBlocked(dx, dy, false) ? player.x : dx;
@@ -1452,7 +1545,7 @@
       decoyMeshes.push(mesh);
 
       playNoiseDecoySound();
-      showToast("3D SOUND DECOY DEPLOYED!");
+      showToast(`3D SOUND DECOY DEPLOYED! (Echo Quest: ${Math.min(2, decoysUsed)}/2)`);
 
       if (monster.floor === currentFloor && monster.stunTimer <= 0) {
         const dDecoy = Math.hypot(monster.x - tx, monster.y - ty);
@@ -1464,6 +1557,7 @@
         }
       }
       updateHUD();
+      checkSideQuestAscension();
     }
 
     function startEscapeAnimation(animType, endingMode) {
@@ -1476,6 +1570,8 @@
       }
       if (animType === "coreOverload") {
         playCoreOverloadSound();
+      } else if (animType === "sideQuestAscension") {
+        playAscensionChord();
       } else {
         playVictoryFanfare();
       }
@@ -1483,7 +1579,7 @@
         type: animType,
         endingMode,
         timer: 0,
-        duration: 2.85
+        duration: 3.1
       };
     }
 
@@ -1671,7 +1767,10 @@
         }
       } else if (activeInteraction.type === "closet") {
         const cl = activeInteraction.obj;
-        cl.opened = true;
+        if (!cl.opened) {
+          cl.opened = true;
+          closetsOpened++;
+        }
         playClosetCreak();
         const itemEntry = lootMeshes.find(entry => entry.data === cl);
         if (itemEntry && !cl.taken) itemEntry.mesh.visible = true;
@@ -1683,7 +1782,9 @@
           helipadCard: "HELIPAD KEYCARD INSIDE!",
           battery: "BATTERY PACK INSIDE!"
         };
-        showToast(msgs[cl.loot] || "OPENED!");
+        showToast(`${msgs[cl.loot] || "OPENED!"} (${Math.min(6, closetsOpened)}/6 closets)`);
+        updateHUD();
+        if (checkSideQuestAscension()) return;
       } else if (activeInteraction.type === "closetLoot") {
         const cl = activeInteraction.obj;
         cl.taken = true;
@@ -1712,10 +1813,12 @@
           showToast("ACQUIRED HELIPAD KEYCARD! (USE ON 2F ROOF DOOR)");
         } else if (cl.loot === "battery") {
           player.battery = Math.min(100, player.battery + 45);
+          batteriesCollected++;
           playTone(440, "triangle", 0.2, 0.22);
-          showToast("BATTERY +45%");
+          showToast(`BATTERY +45% (Cells Quest: ${Math.min(2, batteriesCollected)}/2)`);
         }
         updateHUD();
+        checkSideQuestAscension();
       } else if (activeInteraction.type === "hideToggle") {
         isHiding = !isHiding;
         playClosetCreak();
@@ -1731,6 +1834,21 @@
     function updateHUD() {
       const fl = getActiveFloor();
       flrUi.textContent = fl.shortLabel;
+
+      const sideDone = getSideQuestsCompleted();
+      sideqUi.textContent = `${sideDone}/3`;
+      sideqUi.className = sideDone >= 3 ? "good" : "quest-tag";
+
+      qSide1El.textContent = `• Side 1 [Echo]: Use 2 Decoys (${Math.min(2, decoysUsed)}/2)`;
+      qSide1El.className = decoysUsed >= 2 ? "q-done" : "q-active";
+
+      qSide2El.textContent = `• Side 2 [Searcher]: Open 6 Closets (${Math.min(6, closetsOpened)}/6)`;
+      qSide2El.className = closetsOpened >= 6 ? "q-done" : "q-active";
+
+      qSide3El.textContent = `• Side 3 [Cells]: Take 2 Batteries (${Math.min(2, batteriesCollected)}/2)`;
+      qSide3El.className = batteriesCollected >= 2 ? "q-done" : "q-active";
+
+      qMainEl.textContent = `• Main: Escape (${masterKeys}/3 Keys / Room Pulse / 2F)`;
 
       dkeysUi.textContent = `${doorKeys}`;
       dkeysUi.className = doorKeys > 0 ? "good" : "warn";
@@ -1832,29 +1950,34 @@
       }
 
       if (mode === "endingExitGate") {
-        ovTitle.textContent = "ENDING 1/4: MAIN GATE ESCAPE";
+        ovTitle.textContent = "ENDING 1/5: MAIN GATE ESCAPE";
         ovTitle.style.color = "#4ade80";
-        ovDesc.innerHTML = "You unlocked all 3 Master Exit Keys across the 3D grey-concrete facility and escaped through the blast gate!<br><br><b>Ending 1 of 4 Unlocked!</b>";
+        ovDesc.innerHTML = "You unlocked all 3 Master Exit Keys across the 3D grey-concrete facility and escaped through the blast gate!<br><br><b>Ending 1 of 5 Unlocked!</b>";
         startBtn.textContent = "PLAY AGAIN";
       } else if (mode === "endingCoreOverload") {
-        ovTitle.textContent = "ENDING 2/4: Samrtness — ABSOLUTE CINEMA";
+        ovTitle.textContent = "ENDING 2/5: Samrtness — ABSOLUTE CINEMA";
         ovTitle.style.color = "#38bdf8";
         ovDesc.innerHTML = "<b>Samrtness</b> // You triggered a Core Overload inside a room on Floor 1!<br><br><b>ABSOLUTE CINEMA</b>";
         startBtn.textContent = "PLAY AGAIN";
       } else if (mode === "endingWindow") {
-        ovTitle.textContent = "ENDING 3/4: UPPER WINDOW ESCAPE";
+        ovTitle.textContent = "ENDING 3/5: UPPER WINDOW ESCAPE";
         ovTitle.style.color = "#facc15";
-        ovDesc.innerHTML = "On <b>Floor 2</b>, you pried open the reinforced window with your <b>Crowbar</b> and rappelled down into the night!<br><br><b>Ending 3 of 4 Unlocked!</b>";
+        ovDesc.innerHTML = "On <b>Floor 2</b>, you pried open the reinforced window with your <b>Crowbar</b> and rappelled down into the night!<br><br><b>Ending 3 of 5 Unlocked!</b>";
         startBtn.textContent = "PLAY AGAIN";
       } else if (mode === "endingHelicopter") {
-        ovTitle.textContent = "ENDING 4/4: HELICOPTER EXTRACTION";
+        ovTitle.textContent = "ENDING 4/5: HELICOPTER EXTRACTION";
         ovTitle.style.color = "#c084fc";
-        ovDesc.innerHTML = "On <b>Floor 2</b>, you unlocked the roof helipad and lifted off aboard the rescue helicopter!<br><br><b>Ending 4 of 4 Unlocked!</b>";
+        ovDesc.innerHTML = "On <b>Floor 2</b>, you unlocked the roof helipad and lifted off aboard the rescue helicopter!<br><br><b>Ending 4 of 5 Unlocked!</b>";
+        startBtn.textContent = "PLAY AGAIN";
+      } else if (mode === "endingSideQuestAscension") {
+        ovTitle.textContent = "ENDING 5/5: SIDE-QUEST ASCENSION";
+        ovTitle.style.color = "#34d399";
+        ovDesc.innerHTML = "You completed all <b>3 Side Quests</b> (Echo Decoys, Closet Searcher, and Battery Cells) and opened a radiant rift out of the facility!<br><br><b>Secret Side-Quest Ending Unlocked!</b>";
         startBtn.textContent = "PLAY AGAIN";
       } else {
         ovTitle.textContent = "IT CAUGHT YOU";
         ovTitle.style.color = "#f87171";
-        ovDesc.innerHTML = "The Stalker caught you in the dark.<br><br><b>Tips:</b> Deploy <b>3D Noise Decoys (G)</b> to distract it, hide inside empty closets, and check both floors.";
+        ovDesc.innerHTML = "The Stalker caught you in the dark.<br><br><b>Tips:</b> Press <b>H</b> for hints, deploy <b>3D Noise Decoys (G)</b>, and complete side quests for the 5th ending.";
         startBtn.textContent = "TRY AGAIN";
       }
 
@@ -1870,7 +1993,62 @@
 
       fxCtx.clearRect(0, 0, W, H);
 
-      if (escapeAnim.type === "coreOverload") {
+      if (escapeAnim.type === "sideQuestAscension") {
+        const bg = fxCtx.createRadialGradient(W * 0.5, H * 0.45, 10, W * 0.5, H * 0.45, W * 0.7);
+        bg.addColorStop(0, "#a7f3d0");
+        bg.addColorStop(0.32, "#10b981");
+        bg.addColorStop(0.68, "#064e3b");
+        bg.addColorStop(1, "#020617");
+        fxCtx.fillStyle = bg;
+        fxCtx.fillRect(0, 0, W, H);
+
+        // Starlight ascendant rays
+        fxCtx.save();
+        fxCtx.translate(W * 0.5, H * 0.44);
+        fxCtx.rotate(t * 0.55);
+        for (let r = 0; r < 12; r++) {
+          fxCtx.rotate(Math.PI / 6);
+          fxCtx.fillStyle = "rgba(167, 243, 208, 0.14)";
+          fxCtx.beginPath();
+          fxCtx.moveTo(0, 0);
+          fxCtx.lineTo(-18, -W * 0.65);
+          fxCtx.lineTo(18, -W * 0.65);
+          fxCtx.closePath();
+          fxCtx.fill();
+        }
+        fxCtx.restore();
+
+        // Expanding rings + rising figure
+        for (let i = 0; i < 4; i++) {
+          const ringR = ((t * 140 + i * 55) % 240) + 18;
+          fxCtx.strokeStyle = `rgba(209, 250, 229, ${Math.max(0.12, 1 - ringR / 260)})`;
+          fxCtx.lineWidth = 3;
+          fxCtx.beginPath();
+          fxCtx.arc(W * 0.5, H * 0.44 - ease * 35, ringR, 0, Math.PI * 2);
+          fxCtx.stroke();
+        }
+
+        const fy = H * 0.52 - ease * 95 + Math.sin(t * 8) * 5;
+        fxCtx.strokeStyle = "#ecfdf5";
+        fxCtx.fillStyle = "#ecfdf5";
+        fxCtx.lineWidth = 5;
+        fxCtx.beginPath();
+        fxCtx.arc(W * 0.5, fy - 24, 12, 0, Math.PI * 2);
+        fxCtx.fill();
+        fxCtx.beginPath();
+        fxCtx.moveTo(W * 0.5, fy - 12);
+        fxCtx.lineTo(W * 0.5, fy + 22);
+        fxCtx.moveTo(W * 0.5 - 34, fy - 22);
+        fxCtx.lineTo(W * 0.5, fy + 2);
+        fxCtx.lineTo(W * 0.5 + 34, fy - 22);
+        fxCtx.stroke();
+
+        fxCtx.fillStyle = "#ecfdf5";
+        fxCtx.font = "900 26px 'Courier New', monospace";
+        fxCtx.textAlign = "center";
+        fxCtx.fillText("SIDE-QUEST ASCENSION // ALL 3 QUESTS COMPLETE", W * 0.5, H * 0.86);
+
+      } else if (escapeAnim.type === "coreOverload") {
         const shake = Math.sin(t * 50) * (1 - p) * 16;
         const bg = fxCtx.createRadialGradient(W * 0.5 + shake, H * 0.44, 18, W * 0.5, H * 0.44, W * 0.68);
         bg.addColorStop(0, "#7dd3fc");
@@ -1936,7 +2114,6 @@
         fxCtx.fillStyle = sky;
         fxCtx.fillRect(0, 0, W, H);
 
-        // Daylight / freedom horizon glow opening behind sliding doors
         const openGlow = fxCtx.createRadialGradient(W * 0.5, H * 0.5, 10, W * 0.5, H * 0.5, W * 0.45);
         openGlow.addColorStop(0, `rgba(134, 239, 172, ${0.45 * ease})`);
         openGlow.addColorStop(1, "rgba(134, 239, 172, 0)");
@@ -1990,7 +2167,6 @@
         fxCtx.fillStyle = sky;
         fxCtx.fillRect(0, 0, W, H);
 
-        // Drifting night clouds
         fxCtx.fillStyle = "rgba(148, 163, 184, 0.14)";
         for (let cl = 0; cl < 4; cl++) {
           const cxCloud = ((cl * 260 + t * 28) % (W + 160)) - 80;
@@ -2173,7 +2349,6 @@
 
       const fl = getActiveFloor();
 
-      // Update sliding 3D doors
       for (const key in fl.doorStates) {
         const d = fl.doorStates[key];
         if (d.cooldown > 0) d.cooldown = Math.max(0, d.cooldown - dt);
@@ -2189,7 +2364,6 @@
         }
       }
 
-      // Update active noise decoys
       for (let i = activeDecoys.length - 1; i >= 0; i--) {
         const dec = activeDecoys[i];
         dec.timer -= dt;
@@ -2204,7 +2378,6 @@
         }
       }
 
-      // Spin visible loot orbs
       lootMeshes.forEach(entry => {
         if (entry.mesh.visible) {
           entry.mesh.rotation.y += dt * 2.6;
@@ -2252,7 +2425,6 @@
         const clampedMag = Math.min(1, inputMag);
         const nf = (fwd / inputMag) * clampedMag;
         const ns = (strafe / inputMag) * clampedMag;
-        // Forward along (cos, sin), right-hand strafe along (sin, -cos)
         const vx = cos * nf + sin * ns;
         const vy = sin * nf - cos * ns;
         moveWithSlide(player, vx * speed * dt, vy * speed * dt, 0.21, false);
@@ -2267,22 +2439,24 @@
         bobTimer = 0;
       }
 
-      // Battery lasts longer: 20% every 2 minutes (120 seconds)
       if (player.flashlight && player.battery > 0 && !isHiding) {
         player.battery = Math.max(0, player.battery - dt * (20 / 120));
         if (player.battery === 0) player.flashlight = false;
       }
 
-      fl.looseItems.forEach(sp => {
+      for (const sp of fl.looseItems) {
         if (!sp.taken && Math.hypot(player.x - sp.x, player.y - sp.y) < 0.65) {
           sp.taken = true;
           player.battery = Math.min(100, player.battery + 45);
+          batteriesCollected++;
           const entry = lootMeshes.find(item => item.data === sp);
           if (entry) entry.mesh.visible = false;
           playTone(440, "triangle", 0.2, 0.2);
-          showToast("BATTERY +45%");
+          showToast(`BATTERY +45% (Cells Quest: ${Math.min(2, batteriesCollected)}/2)`);
+          updateHUD();
+          if (checkSideQuestAscension()) return;
         }
-      });
+      }
 
       roomBannerEl.textContent = getCurrentRoomName();
       activeInteraction = findLookTarget();
@@ -2547,10 +2721,6 @@
     }
 
     function beginGameSession() {
-      if (startingLock) return;
-      startingLock = true;
-      setTimeout(() => { startingLock = false; }, 220);
-
       initAudio();
       tryLockLandscape();
       resizeRenderer();
@@ -2559,14 +2729,7 @@
       lastTime = performance.now();
       overlay.style.display = "none";
       running = true;
-      showToast("3D FLOOR 1 // GREY CONCRETE & 8 ROOMS");
-
-      if (!document.body.classList.contains("touch-mode") && renderer.domElement.requestPointerLock) {
-        try {
-          const res = renderer.domElement.requestPointerLock();
-          if (res && typeof res.catch === "function") res.catch(() => {});
-        } catch (_) {}
-      }
+      showToast("ENTERED 3D FLOOR 1 // PRESS [H] FOR HINTS");
     }
 
     window.addEventListener("keydown", e => {
@@ -2577,6 +2740,7 @@
         beginGameSession();
         return;
       }
+      if (k === "h" && running) giveHint();
       if (k === "f" && running && player.battery > 0 && !isHiding) {
         player.flashlight = !player.flashlight;
         playTone(900, "square", 0.04, 0.1);
@@ -2595,7 +2759,7 @@
     });
 
     wrap.addEventListener("click", e => {
-      if (e.target.closest("#touch-toggle") || e.target.closest("#mobile-controls") || e.target.closest("#overlay")) return;
+      if (e.target.closest("#touch-toggle") || e.target.closest("#hint-btn") || e.target.closest("#mobile-controls") || e.target.closest("#overlay")) return;
       if (!running || document.body.classList.contains("touch-mode")) return;
       if (document.pointerLockElement !== renderer.domElement && renderer.domElement.requestPointerLock) {
         try {
@@ -2612,6 +2776,11 @@
       e.stopPropagation();
       beginGameSession();
     });
+    startBtn.addEventListener("touchend", e => {
+      e.preventDefault();
+      e.stopPropagation();
+      beginGameSession();
+    }, { passive: false });
 
     resizeRenderer();
     initNewGame();
